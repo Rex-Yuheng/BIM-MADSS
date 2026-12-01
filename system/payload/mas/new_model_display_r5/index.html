@@ -418,6 +418,8 @@ body{font-size:14px;line-height:1.5}
 main{padding-block:var(--s5) var(--s6)}
 .lead-row{margin-bottom:var(--s4);gap:var(--s4)}
 .lead-row h1{font-size:24px;font-weight:600}
+#project .lead-row .pd-proj{color:var(--ink-2);font-size:14px}
+#project .lead-row #pd-projects{margin-left:auto}
 .block{margin-bottom:var(--s5)}
 .block-head{margin-bottom:var(--s2)}
 .block-head h2,.pblock-head h2,.dsec-head h2{font-size:18px;font-weight:600}
@@ -1229,6 +1231,7 @@ body:has(#assess-empty:not([hidden])) #v30-connection{display:none}
 import {createGeometryCache} from './geometry-cache.mjs';
 import {createAssessmentDetailSelection} from './assessment-view.mjs';
 import {rateSelection} from './project-scenario.mjs';
+import {desktopWorkspaceCapability, desktopOpenProjectChooser} from './desktop-channel.mjs';
 const V30DATA = (() => {
 // Live MAS data for the v30 pages: reads the original assessment view and turns it into
 // the plain rows the pages draw. Values stay exactly as MAS stores them; only sums are
@@ -2249,6 +2252,7 @@ const {mountThermal, renderOptLimit} = V30THERMAL;
 
 
 
+
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
 const nf = (v, d = 2) => v == null || !Number.isFinite(Number(v)) ? '—' : Number(v).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -2646,6 +2650,7 @@ document.addEventListener('mas:view', e => {
   comps = components(view); cats = categories(comps); bld = building(view, comps);
   $('brand-proj').textContent = view.project_name ?? view.snapshot_display_name ?? '';
   if ($('brand-proj').textContent) document.title = 'MAS · ' + $('brand-proj').textContent;
+  $('pd-proj').textContent = view.project_name ? 'Project: ' + view.project_name : '';
   renderChips();
   if (first) { compId = [...comps].sort((a, b) => (b.g ?? 0) - (a.g ?? 0))[0]?.id ?? null; }
   setCat(cat, true);
@@ -2887,6 +2892,14 @@ document.querySelectorAll('.pd-nav button').forEach(b => b.onclick = () => showP
 document.querySelectorAll('.pd-pane [data-next]').forEach(b => b.onclick = async () => { if (b.dataset.next === 'scaf') await saveEcon(); showPane(b.dataset.next); });
 
 /* 1 · Revit model */
+// Projects: one installation holds several projects (scenarios), each with its own settings, model
+// and saved results. MAS.exe owns the project chooser (open an existing project or create an empty
+// one); switching restarts the runtime for that project, no reinstall. Only shown inside MAS.exe.
+desktopWorkspaceCapability(window).then(cap => {
+  if (!cap?.installation_id) return;
+  $('pd-projects').hidden = false;
+  $('pd-projects').onclick = () => desktopOpenProjectChooser(window);
+});
 $('pd-switch-btn').onclick = () => { $('pd-switch').hidden = !$('pd-switch').hidden; if (!$('pd-switch').hidden) $('pd-path').focus(); };
 for (const [id, legacyId] of [['pd-open', 'revit-live-open'], ['pd-new', 'revit-live-new']]) $(id).onclick = () => {
   const path = $('pd-path').value.trim(); if (!path) { say('pd-revit-msg', 'Enter the path of a Revit file (.rvt).'); return; }
@@ -2919,6 +2932,12 @@ async function ensureDocument(say2 = () => {}) {
 }
 async function readFromRevit(kind, after) {
   const msg = kind === 'model' ? 'pd-revit-msg' : 'pd-scaf-msg', say2 = text => say(msg, text);
+  // Once the model is read, the facades are part of this project's saved model: a second facade
+  // capture can never be confirmed and used to leave Revit actions blocked. Point to the way out.
+  if (kind === 'facades' && modelRead()) {
+    say2('The facades are saved with this project\'s model. For other facades or another building, open or create a project (top of this page); a changed model is read again in step 4.');
+    return;
+  }
   await ensureDocument(say2);
   const button = kind === 'model' ? $('native-preview-scope') : [...$('desktop-native-actions').querySelectorAll('button')].find(b => /Preview scaffold facades/.test(b.textContent));
   if (!button || button.disabled) { say2('Revit is not connected. Open the project in Revit first.'); return; }
@@ -3713,7 +3732,7 @@ window.__v30 = {model, get view() { return view; }, RV};
 
 <!-- ============ PROJECT & DATA ============ -->
 <section class="page" id="project" aria-label="Project and data">
-  <div class="lead-row"><h1>Project &amp; Data</h1></div>
+  <div class="lead-row"><h1>Project &amp; Data</h1><span class="pd-proj" id="pd-proj"></span><button class="btn" type="button" id="pd-projects" hidden title="Open another project with its saved results, or create an empty project for a new scenario">Open or create project…</button></div>
   <div class="pd">
     <nav class="pd-nav" aria-label="Project setup">
       <button type="button" data-p="data" aria-current="true"><i>1</i><span><b>Data packages</b><em id="st-data"></em></span></button>

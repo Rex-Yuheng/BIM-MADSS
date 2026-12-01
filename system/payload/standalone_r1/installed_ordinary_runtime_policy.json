@@ -10,7 +10,7 @@
   "lifecycle_profile_ref": {
     "bytes": 183272,
     "relative_path": "standalone_r1/installation_lifecycle_profile.json",
-    "sha256": "4a64a1f0d1128c082f1150fa98723ada59cde5bdf0e86cf6f076426f8ced9f2f"
+    "sha256": "51c4c9af2adc430d6132ced9bfdc00c87e19c33ccc3de1f99ff22d64150f91eb"
   },
   "ordinary_runtime_ports": [
     "analyze_assessment",
@@ -1132,9 +1132,9 @@
           "sha256": "e9a061815bd00923c699470961770385ec4286b1dc2b191fdf0f6e59de949b82"
         },
         {
-          "bytes": 333948,
+          "bytes": 335412,
           "relative_path": "mas/new_model_display_r5/index.html",
-          "sha256": "9ab08ef44efd9484df85005958be09d2cac44d3f36f3394a39755d9b94d3b339"
+          "sha256": "d5a3ffb904f9f9741e27de495b7fa68bfc77b68733a52d898777211e44722120"
         },
         {
           "bytes": 78060,
@@ -2858,9 +2858,9 @@
       "sha256": "e9a061815bd00923c699470961770385ec4286b1dc2b191fdf0f6e59de949b82"
     },
     {
-      "bytes": 333948,
+      "bytes": 335412,
       "relative_path": "mas/new_model_display_r5/index.html",
-      "sha256": "9ab08ef44efd9484df85005958be09d2cac44d3f36f3394a39755d9b94d3b339"
+      "sha256": "d5a3ffb904f9f9741e27de495b7fa68bfc77b68733a52d898777211e44722120"
     },
     {
       "bytes": 78060,
@@ -6666,9 +6666,9 @@
       "sha256": "e9a061815bd00923c699470961770385ec4286b1dc2b191fdf0f6e59de949b82"
     },
     {
-      "bytes": 333948,
+      "bytes": 335412,
       "relative_path": "mas/new_model_display_r5/index.html",
-      "sha256": "9ab08ef44efd9484df85005958be09d2cac44d3f36f3394a39755d9b94d3b339"
+      "sha256": "d5a3ffb904f9f9741e27de495b7fa68bfc77b68733a52d898777211e44722120"
     },
     {
       "bytes": 78060,

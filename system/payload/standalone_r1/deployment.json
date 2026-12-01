@@ -13,12 +13,12 @@
     "lifecycle_profile_ref": {
       "bytes": 183272,
       "relative_path": "standalone_r1/installation_lifecycle_profile.json",
-      "sha256": "4a64a1f0d1128c082f1150fa98723ada59cde5bdf0e86cf6f076426f8ced9f2f"
+      "sha256": "51c4c9af2adc430d6132ced9bfdc00c87e19c33ccc3de1f99ff22d64150f91eb"
     },
     "ordinary_runtime_profile_ref": {
       "bytes": 719427,
       "relative_path": "standalone_r1/installed_ordinary_runtime_policy.json",
-      "sha256": "e05ad0e5915ced643f5031c081c974901d44cf32c8cfeb3428fb73b9a3937277"
+      "sha256": "4122f0164f0ff536e6d0d33f706cfa2353736d10ac3239c100eb2b265fe17e04"
     },
     "schema_version": "mas-owner-cold-start-binding/1.2"
   },

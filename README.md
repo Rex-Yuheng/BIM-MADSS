@@ -45,6 +45,7 @@ The release `thesis-2026-12-01` provides a ready installer (`BIM-MADSS_Setup.zip
 1. Unpack the installer to a short folder such as `C:\BIM-MADSS_Setup` and run `Setup MAS.cmd`. Some bundled paths are long, so a deep folder can exceed the Windows path limit of 260 characters unless long paths are enabled. The default install folder is `%LOCALAPPDATA%\MAS`.
 2. Close Revit and run `revit_addin\Install-RevitAddin.ps1` from the installer zip with PowerShell 7. Then open a Revit model and run the installed MAS graph in Dynamo once. The MAS client opens.
 3. Load a material, a removal and disposal and a scaffolding package in step 1 of the client, then follow steps 2 to 4 and start an assessment.
+4. For another scenario (other economic rates, another model or a design variant), use **Open or create project…** at the top of Project & Data. One installation holds several projects, each with its own settings, model and saved results. Switching takes one to two minutes and needs no reinstall. Imported data packages stay in the shared library and are loaded into the new project in step 1.
 
 `samples/README.md` walks through a full run with the synthetic samples and describes how to convert your own data into the three package formats and into a Revit material library.
 
