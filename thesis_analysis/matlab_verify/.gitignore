@@ -1,0 +1,6 @@
+data/
+out/**/*_result.json
+out/run_all_log.txt
+standards/
+
+out/

@@ -1,0 +1,154 @@
+{
+  "schema_version": "mas-unified-assessment-catalogue/1.0",
+  "catalogue_id": "FORMAL22-ROOF-SPLIT-V1.7-20261120-R1",
+  "main_components": [
+    "foundation",
+    "external_wall",
+    "internal_wall",
+    "floor",
+    "roof",
+    "window"
+  ],
+  "material_slot_count": 22,
+  "material_slots": [
+    {
+      "slot_id": "foundation_loadbearing_structure",
+      "main_component_id": "foundation",
+      "display_name": "Foundation Loadbearing Structure",
+      "permanent_id_prefix": "FN-STR"
+    },
+    {
+      "slot_id": "foundation_insulation",
+      "main_component_id": "foundation",
+      "display_name": "Foundation Insulation",
+      "permanent_id_prefix": "FN-INSL"
+    },
+    {
+      "slot_id": "floor_screed",
+      "main_component_id": "foundation",
+      "display_name": "Floor Screed",
+      "permanent_id_prefix": "FN-SCRD"
+    },
+    {
+      "slot_id": "floor_covering",
+      "main_component_id": "foundation",
+      "display_name": "Floor Covering",
+      "permanent_id_prefix": "FN-UFIN"
+    },
+    {
+      "slot_id": "external_wall_interior_finish",
+      "main_component_id": "external_wall",
+      "display_name": "External Wall Interior Finish",
+      "permanent_id_prefix": "EW-INTF"
+    },
+    {
+      "slot_id": "external_wall_core_structure",
+      "main_component_id": "external_wall",
+      "display_name": "External Wall Core Structure",
+      "permanent_id_prefix": "EW-CORE"
+    },
+    {
+      "slot_id": "external_wall_insulation",
+      "main_component_id": "external_wall",
+      "display_name": "External Wall Insulation",
+      "permanent_id_prefix": "EW-INSL"
+    },
+    {
+      "slot_id": "external_wall_exterior_finish",
+      "main_component_id": "external_wall",
+      "display_name": "External Wall Exterior Finish",
+      "permanent_id_prefix": "EW-EXTF"
+    },
+    {
+      "slot_id": "internal_wall_finish_side_a",
+      "main_component_id": "internal_wall",
+      "display_name": "Internal Wall Finish Side A",
+      "permanent_id_prefix": "IW-FINA"
+    },
+    {
+      "slot_id": "internal_wall_core_structure",
+      "main_component_id": "internal_wall",
+      "display_name": "Internal Wall Core Structure",
+      "permanent_id_prefix": "IW-CORE"
+    },
+    {
+      "slot_id": "internal_wall_finish_side_b",
+      "main_component_id": "internal_wall",
+      "display_name": "Internal Wall Finish Side B",
+      "permanent_id_prefix": "IW-FINB"
+    },
+    {
+      "slot_id": "floor_upper_finish",
+      "main_component_id": "floor",
+      "display_name": "Floor Upper Finish",
+      "permanent_id_prefix": "FL-UFIN"
+    },
+    {
+      "slot_id": "floor_screed_load_distribution",
+      "main_component_id": "floor",
+      "display_name": "Floor Screed Load Distribution",
+      "permanent_id_prefix": "FL-SCRD"
+    },
+    {
+      "slot_id": "floor_insulation",
+      "main_component_id": "floor",
+      "display_name": "Floor Insulation",
+      "permanent_id_prefix": "FL-INSL"
+    },
+    {
+      "slot_id": "floor_loadbearing_structure",
+      "main_component_id": "floor",
+      "display_name": "Floor Loadbearing Structure",
+      "permanent_id_prefix": "FL-STR"
+    },
+    {
+      "slot_id": "floor_underside_finish",
+      "main_component_id": "floor",
+      "display_name": "Floor Underside Finish",
+      "permanent_id_prefix": "FL-LFIN"
+    },
+    {
+      "slot_id": "roof_interior_finish",
+      "main_component_id": "roof",
+      "display_name": "Roof Interior Finish",
+      "permanent_id_prefix": "RF-INTF"
+    },
+    {
+      "slot_id": "roof_loadbearing_structure",
+      "main_component_id": "roof",
+      "display_name": "Roof Loadbearing Structure",
+      "permanent_id_prefix": "RF-STR"
+    },
+    {
+      "slot_id": "roof_insulation",
+      "main_component_id": "roof",
+      "display_name": "Roof Insulation",
+      "permanent_id_prefix": "RF-INSL"
+    },
+    {
+      "slot_id": "roof_waterproofing",
+      "main_component_id": "roof",
+      "display_name": "Roof Waterproofing",
+      "permanent_id_prefix": "RF-WPRF"
+    },
+    {
+      "slot_id": "roof_surface",
+      "main_component_id": "roof",
+      "display_name": "Roof Surface",
+      "permanent_id_prefix": "RF-SURF",
+      "optional": true
+    },
+    {
+      "slot_id": "window_glazing",
+      "main_component_id": "window",
+      "display_name": "Window Glazing",
+      "permanent_id_prefix": "WN-GLZ"
+    }
+  ],
+  "selected_ref": {
+    "path": "docs/framework/slot_semantic_migrations/roof_split_20261120_r1/FORMAL22_ROOF_SPLIT.json",
+    "bytes": 12046,
+    "sha256": "3b8e0396958ebcba55562cf5461bbe1c731a8fbdb4b60c7bb98432a6ec0bd8a7"
+  },
+  "selection_scope": "G33 formal22 catalogue for new snapshots. Original snapshots retain their exact selected catalogue."
+}

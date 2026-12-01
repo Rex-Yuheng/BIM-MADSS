@@ -1,0 +1,3773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:structure:formal-static-material-release:1.0-limited-native-json-source-proposed",
+  "title": "Formal static Material release: closed payload, qualification and custody schemas",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/source_payload"
+    },
+    {
+      "$ref": "#/$defs/format_interface"
+    },
+    {
+      "$ref": "#/$defs/owner_review"
+    },
+    {
+      "$ref": "#/$defs/nonrevocation"
+    },
+    {
+      "$ref": "#/$defs/member"
+    },
+    {
+      "$ref": "#/$defs/member_index"
+    },
+    {
+      "$ref": "#/$defs/scientific_projection"
+    },
+    {
+      "$ref": "#/$defs/release_manifest"
+    },
+    {
+      "$ref": "#/$defs/release_envelope"
+    },
+    {
+      "$ref": "#/$defs/registration"
+    }
+  ],
+  "$defs": {
+    "_c0": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/_c18"
+        },
+        "bytes": {
+          "$ref": "#/$defs/_c19"
+        },
+        "sha256": {
+          "$ref": "#/$defs/_c17"
+        }
+      }
+    },
+    "_c1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload_role",
+        "entry_ref"
+      ],
+      "properties": {
+        "payload_role": {
+          "$ref": "#/$defs/_c18"
+        },
+        "entry_ref": {
+          "$ref": "#/$defs/_c18"
+        }
+      }
+    },
+    "_c2": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/_c12"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "_c3": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/_c18"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "_c4": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/_c18"
+        }
+      ]
+    },
+    "_c5": {
+      "type": "string",
+      "const": "material_mode"
+    },
+    "_c6": {
+      "type": "string",
+      "const": "source_candidate/static_library_objects"
+    },
+    "_c7": {
+      "type": "string",
+      "const": "static_library_material_object"
+    },
+    "_c8": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "const": 7
+    },
+    "_c9": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192,
+      "enum": [
+        "UNPROVEN"
+      ]
+    },
+    "_c10": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192,
+      "enum": [
+        "source_candidate"
+      ]
+    },
+    "_c11": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192,
+      "enum": [
+        "typed_unavailable"
+      ]
+    },
+    "_c12": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/_c18"
+      }
+    },
+    "_c13": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+    },
+    "_c14": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.json$"
+    },
+    "_c15": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "_c16": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "_c17": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "_c18": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "_c19": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216
+    },
+    "_c20": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 192,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "not": {
+        "pattern": "^[Ll][Aa][Tt][Ee][Ss][Tt]$"
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "git_oid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.json$"
+    },
+    "byte_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216
+    },
+    "member_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256
+    },
+    "slot_id": {
+      "enum": [
+        "foundation_loadbearing_structure",
+        "foundation_insulation",
+        "foundation_waterproofing_protection",
+        "external_wall_interior_finish",
+        "external_wall_core_structure",
+        "external_wall_insulation",
+        "external_wall_exterior_finish",
+        "internal_wall_finish_side_a",
+        "internal_wall_core_structure",
+        "internal_wall_finish_side_b",
+        "floor_upper_finish",
+        "floor_screed_load_distribution",
+        "floor_insulation",
+        "floor_loadbearing_structure",
+        "floor_underside_finish",
+        "roof_interior_finish",
+        "roof_loadbearing_structure",
+        "roof_insulation",
+        "roof_weatherproofing_covering",
+        "window_glazing"
+      ]
+    },
+    "file_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "bytes": {
+          "$ref": "#/$defs/byte_count"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_namespace_id",
+        "permanent_object_id",
+        "option_version"
+      ],
+      "properties": {
+        "authority_namespace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "permanent_object_id": {
+          "$ref": "#/$defs/id"
+        },
+        "option_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_domain",
+        "control_thread_id",
+        "reviewer_id",
+        "reviewer_role",
+        "owner_binding"
+      ],
+      "properties": {
+        "owner_domain": {
+          "const": "construction_options_library"
+        },
+        "control_thread_id": {
+          "$ref": "#/$defs/id"
+        },
+        "reviewer_id": {
+          "$ref": "#/$defs/id"
+        },
+        "reviewer_role": {
+          "$ref": "#/$defs/id"
+        },
+        "owner_binding": {
+          "$ref": "#/$defs/file_ref"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_identity",
+        "canonical_slot_id",
+        "source_payload",
+        "physical_specification"
+      ],
+      "properties": {
+        "object_identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "canonical_slot_id": {
+          "$ref": "#/$defs/slot_id"
+        },
+        "source_payload": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "physical_specification": {
+          "$ref": "#/$defs/physical_specification"
+        }
+      }
+    },
+    "source_payload": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/source_payload_legacy_0_2"
+        },
+        {
+          "$ref": "#/$defs/source_payload_limited_native_json_observation_0_3"
+        },
+        {
+          "$ref": "#/$defs/source_payload_explicit_native_json_flow_0_4"
+        }
+      ],
+      "$comment": "Explicit version-discriminated branches. The legacy0.2 definition is retained structurally without weakening raw_html or required native method tuple. No payload/source self-selection is accepted as qualification."
+    },
+    "review_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "H1",
+        "H2"
+      ],
+      "properties": {
+        "H1": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "H2": {
+          "$ref": "#/$defs/file_ref"
+        }
+      }
+    },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "object_identity",
+        "canonical_slot_id",
+        "source_payload",
+        "specification_ref",
+        "review_refs",
+        "publication_state",
+        "scientific_use_allowed",
+        "runtime_source_dossier_dereference_allowed",
+        "physical_specification"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-member/1.0"
+        },
+        "file_role": {
+          "const": "member"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "object_identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "canonical_slot_id": {
+          "$ref": "#/$defs/slot_id"
+        },
+        "source_payload": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "review_refs": {
+          "$ref": "#/$defs/review_refs"
+        },
+        "publication_state": {
+          "const": "construction_owner_reviewed_static_release_member"
+        },
+        "scientific_use_allowed": {
+          "const": false
+        },
+        "runtime_source_dossier_dereference_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        },
+        "physical_specification": {
+          "$ref": "#/$defs/physical_specification"
+        }
+      }
+    },
+    "format_interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "producer_domain",
+        "producer_commit",
+        "database_version",
+        "case_profile",
+        "canonical_catalogue",
+        "canonical_slot_count",
+        "member_count",
+        "covered_slot_count",
+        "covered_canonical_slot_ids",
+        "subjects",
+        "static_issuance_requires_project_uses",
+        "project_instances_or_quantities_included",
+        "source_payload_semantics",
+        "price_selector",
+        "Path_A_excluded_cost_scopes",
+        "missing_value_policy",
+        "scientific_use_allowed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-format-interface/1.0"
+        },
+        "file_role": {
+          "const": "format_interface"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer_domain": {
+          "const": "construction_options_library"
+        },
+        "producer_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "database_version": {
+          "$ref": "#/$defs/id"
+        },
+        "case_profile": {
+          "enum": [
+            "declared_static_material_set",
+            "seven_static_7_objects_4_slots"
+          ]
+        },
+        "canonical_catalogue": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "canonical_slot_count": {
+          "const": 20
+        },
+        "member_count": {
+          "$ref": "#/$defs/member_count"
+        },
+        "covered_slot_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "covered_canonical_slot_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/slot_id"
+          },
+          "uniqueItems": true
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/subject"
+          }
+        },
+        "static_issuance_requires_project_uses": {
+          "const": false
+        },
+        "project_instances_or_quantities_included": {
+          "const": false
+        },
+        "source_payload_semantics": {
+          "const": "frozen_source_candidate_origin_preserved_not_scientific_permission"
+        },
+        "price_selector": {
+          "const": "Mittel"
+        },
+        "Path_A_excluded_cost_scopes": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "maintenance"
+            },
+            {
+              "const": "repair"
+            },
+            {
+              "const": "replacement"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "missing_value_policy": {
+          "const": "typed_unknown_never_zero"
+        },
+        "scientific_use_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "case_profile": {
+                "const": "seven_static_7_objects_4_slots"
+              }
+            },
+            "required": [
+              "case_profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "member_count": {
+                "const": 7
+              },
+              "covered_slot_count": {
+                "const": 4
+              },
+              "subjects": {
+                "minItems": 7,
+                "maxItems": 7
+              },
+              "covered_canonical_slot_ids": {
+                "minItems": 4,
+                "maxItems": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    "owner_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "review_id",
+        "issuer",
+        "review_kind",
+        "decision",
+        "specification_ref",
+        "subjects",
+        "scope",
+        "evidence_refs",
+        "scientific_use_granted"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-owner-review/1.0"
+        },
+        "file_role": {
+          "const": "owner_review"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "review_id": {
+          "$ref": "#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "#/$defs/issuer"
+        },
+        "review_kind": {
+          "enum": [
+            "H1",
+            "H2"
+          ]
+        },
+        "decision": {
+          "const": "accepted"
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/subject"
+          }
+        },
+        "scope": {
+          "enum": [
+            "locked_SIRADOS_conversion_fidelity_and_internal_price_unit_scope_consistency",
+            "official_OKOBAUDAT_environment_only"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/file_ref"
+          }
+        },
+        "scientific_use_granted": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "review_kind": {
+                "const": "H1"
+              }
+            },
+            "required": [
+              "review_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "locked_SIRADOS_conversion_fidelity_and_internal_price_unit_scope_consistency"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "review_kind": {
+                "const": "H2"
+              }
+            },
+            "required": [
+              "review_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "official_OKOBAUDAT_environment_only"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nonrevocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "record_id",
+        "issuer",
+        "specification_ref",
+        "subjects",
+        "status",
+        "registry_id",
+        "registry_sequence",
+        "supersedes_record_sha256",
+        "validity_scope",
+        "scientific_clock_binding_created"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-nonrevocation/1.0"
+        },
+        "file_role": {
+          "const": "nonrevocation"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "record_id": {
+          "$ref": "#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "#/$defs/issuer"
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/subject"
+          }
+        },
+        "status": {
+          "const": "nonrevoked"
+        },
+        "registry_id": {
+          "$ref": "#/$defs/id"
+        },
+        "registry_sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "supersedes_record_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validity_scope": {
+          "const": "exact_static_intake_transaction_only"
+        },
+        "scientific_clock_binding_created": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "index_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "object_identity",
+        "canonical_slot_id",
+        "member",
+        "source_payload",
+        "physical_specification"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/id"
+        },
+        "object_identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "canonical_slot_id": {
+          "$ref": "#/$defs/slot_id"
+        },
+        "member": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "source_payload": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "physical_specification": {
+          "$ref": "#/$defs/physical_specification"
+        }
+      }
+    },
+    "member_index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "producer_commit",
+        "specification_ref",
+        "member_count",
+        "covered_canonical_slot_ids",
+        "members",
+        "member_set_sha256"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-member-index/1.0"
+        },
+        "file_role": {
+          "const": "member_index"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "member_count": {
+          "$ref": "#/$defs/member_count"
+        },
+        "covered_canonical_slot_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/slot_id"
+          },
+          "uniqueItems": true
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/index_entry"
+          }
+        },
+        "member_set_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "scientific_projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "specification_ref",
+        "records",
+        "cross_method_comparison",
+        "mixed_method_aggregation",
+        "scientific_origin_admission_created",
+        "calculation_consumption_allowed",
+        "runtime_source_dossier_dereference_allowed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-scientific-projection/1.0"
+        },
+        "file_role": {
+          "const": "scientific_projection"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "object_identity",
+              "canonical_slot_id",
+              "source_payload",
+              "scientific_subject_pointer",
+              "scientific_subject_sha256",
+              "physical_specification"
+            ],
+            "properties": {
+              "object_identity": {
+                "$ref": "#/$defs/identity"
+              },
+              "canonical_slot_id": {
+                "$ref": "#/$defs/slot_id"
+              },
+              "source_payload": {
+                "$ref": "#/$defs/file_ref"
+              },
+              "scientific_subject_pointer": {
+                "const": "/environment"
+              },
+              "scientific_subject_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "physical_specification": {
+                "$ref": "#/$defs/physical_specification"
+              }
+            }
+          }
+        },
+        "cross_method_comparison": {
+          "const": "UNPROVEN"
+        },
+        "mixed_method_aggregation": {
+          "const": "typed_unavailable"
+        },
+        "scientific_origin_admission_created": {
+          "const": false
+        },
+        "calculation_consumption_allowed": {
+          "const": false
+        },
+        "runtime_source_dossier_dereference_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "artifact_descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_role",
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "file_role": {
+          "enum": [
+            "source_payload",
+            "member",
+            "format_interface",
+            "owner_review",
+            "nonrevocation",
+            "member_index",
+            "scientific_projection",
+            "physical_subject"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "bytes": {
+          "$ref": "#/$defs/byte_count"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "release_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "producer_domain",
+        "producer_commit",
+        "database_version",
+        "case_profile",
+        "specification_ref",
+        "member_index",
+        "scientific_projection",
+        "nonrevocation",
+        "member_count",
+        "covered_slot_count",
+        "covered_canonical_slot_ids",
+        "member_set_sha256",
+        "artifacts",
+        "publication_state",
+        "formal_release_issued",
+        "static_receive_allowed",
+        "calculation_consumption_allowed",
+        "scientific_origin_admission_created",
+        "claim_ceiling",
+        "issuer"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-release-manifest/1.0"
+        },
+        "file_role": {
+          "const": "release_manifest"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer_domain": {
+          "const": "construction_options_library"
+        },
+        "producer_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "database_version": {
+          "$ref": "#/$defs/id"
+        },
+        "case_profile": {
+          "enum": [
+            "declared_static_material_set",
+            "seven_static_7_objects_4_slots"
+          ]
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "member_index": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "scientific_projection": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "nonrevocation": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "member_count": {
+          "$ref": "#/$defs/member_count"
+        },
+        "covered_slot_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "covered_canonical_slot_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/slot_id"
+          },
+          "uniqueItems": true
+        },
+        "member_set_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2048,
+          "items": {
+            "$ref": "#/$defs/artifact_descriptor"
+          }
+        },
+        "publication_state": {
+          "const": "construction_owner_reviewed_immutable_static_release"
+        },
+        "formal_release_issued": {
+          "const": true
+        },
+        "static_receive_allowed": {
+          "const": true
+        },
+        "calculation_consumption_allowed": {
+          "const": false
+        },
+        "scientific_origin_admission_created": {
+          "const": false
+        },
+        "claim_ceiling": {
+          "const": "formal_static_material_library_release_only_no_project_binding_calculation_result_or_recommendation"
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "#/$defs/issuer"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "case_profile": {
+                "const": "seven_static_7_objects_4_slots"
+              }
+            },
+            "required": [
+              "case_profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "member_count": {
+                "const": 7
+              },
+              "covered_slot_count": {
+                "const": 4
+              },
+              "covered_canonical_slot_ids": {
+                "minItems": 4,
+                "maxItems": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    "release_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "profile",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "producer_domain",
+        "producer_commit",
+        "source_manifest_schema_version",
+        "source_manifest",
+        "source_index",
+        "member_count",
+        "member_set_sha256",
+        "fixture_only",
+        "publication_state",
+        "static_receive_allowed",
+        "calculation_consumption_allowed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-mode-release-envelope/1.1"
+        },
+        "file_role": {
+          "const": "release_envelope"
+        },
+        "profile": {
+          "const": "formal_static_material_release/1.0"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer_domain": {
+          "const": "construction_options_library"
+        },
+        "producer_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "source_manifest_schema_version": {
+          "const": "construction-static-material-release-manifest/1.0"
+        },
+        "source_manifest": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "source_index": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "member_count": {
+          "$ref": "#/$defs/member_count"
+        },
+        "member_set_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "fixture_only": {
+          "const": false
+        },
+        "publication_state": {
+          "const": "construction_owner_reviewed_immutable_static_release"
+        },
+        "static_receive_allowed": {
+          "const": true
+        },
+        "calculation_consumption_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "issuer",
+        "release_envelope",
+        "custody_commit",
+        "artifacts",
+        "nonrevocation",
+        "registry_id",
+        "registry_sequence",
+        "status",
+        "scientific_use_allowed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-registration/1.0"
+        },
+        "file_role": {
+          "const": "registration"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "#/$defs/issuer"
+        },
+        "release_envelope": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "custody_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2050,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "bytes",
+              "sha256",
+              "git_blob"
+            ],
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "bytes": {
+                "$ref": "#/$defs/byte_count"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "git_blob": {
+                "$ref": "#/$defs/git_oid"
+              }
+            }
+          }
+        },
+        "nonrevocation": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "registry_id": {
+          "$ref": "#/$defs/id"
+        },
+        "registry_sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "status": {
+          "const": "registered_for_exact_static_intake"
+        },
+        "scientific_use_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "physical_specification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specification_id",
+        "specification_version",
+        "physical_subject_sha256",
+        "physical_subject",
+        "subject_pointer",
+        "canonicalization"
+      ],
+      "properties": {
+        "specification_id": {
+          "$ref": "#/$defs/id"
+        },
+        "specification_version": {
+          "$ref": "#/$defs/id"
+        },
+        "physical_subject_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "physical_subject": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "subject_pointer": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+        },
+        "canonicalization": {
+          "const": "canonical_json_utf8_sort_keys_compact_no_bom_single_lf"
+        }
+      }
+    },
+    "source_payload_legacy_0_2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_slot_id",
+        "claim_limit",
+        "environment",
+        "external_dossier_policy",
+        "format_profile",
+        "lifecycle_service_cost_boundary",
+        "locked_internal_input",
+        "mode_id",
+        "object_grain",
+        "object_identity",
+        "schema_version"
+      ],
+      "properties": {
+        "canonical_slot_id": {
+          "$ref": "#/$defs/_c15"
+        },
+        "claim_limit": {
+          "$ref": "#/$defs/_c18"
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_identity",
+            "native_evidence",
+            "native_total_indicator",
+            "declared_reference_flow",
+            "factors",
+            "native_source_compliance",
+            "field_mapping_fact",
+            "fact_ref"
+          ],
+          "properties": {
+            "source_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "record_id",
+                "version",
+                "edition"
+              ],
+              "properties": {
+                "record_id": {
+                  "$ref": "#/$defs/_c15"
+                },
+                "version": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "edition": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "edition_state": {
+                  "enum": [
+                    "declared_for_this_exact_observation",
+                    "not_established_for_this_exact_new_observation"
+                  ]
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "edition"
+                    ],
+                    "properties": {
+                      "edition": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "edition_state"
+                    ],
+                    "properties": {
+                      "edition_state": {
+                        "const": "not_established_for_this_exact_new_observation"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "edition_state": {
+                        "const": "declared_for_this_exact_observation"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "native_evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_pack",
+                "requested_url",
+                "final_url",
+                "record_index",
+                "raw_html"
+              ],
+              "properties": {
+                "evidence_pack": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "requested_url": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "final_url": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "record_index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "raw_html": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "bytes",
+                    "sha256",
+                    "verification",
+                    "encoding"
+                  ],
+                  "properties": {
+                    "bytes": {
+                      "$ref": "#/$defs/_c19"
+                    },
+                    "sha256": {
+                      "$ref": "#/$defs/_c17"
+                    },
+                    "verification": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "encoding": {
+                      "$ref": "#/$defs/_c18"
+                    }
+                  }
+                }
+              }
+            },
+            "native_total_indicator": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method_uuid",
+                "name",
+                "method_resource_version",
+                "original_href",
+                "unit"
+              ],
+              "properties": {
+                "method_uuid": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "name": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "method_resource_version": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "original_href": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "unit": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "declared_reference_flow": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "value_lexical",
+                "unit",
+                "denominator_basis",
+                "native_observation",
+                "native_observation_ref"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "value_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "unit": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "denominator_basis": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "native_observation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name_original",
+                    "exchange_amount_lexical",
+                    "flow_unit_amount_lexical",
+                    "unit_original",
+                    "property_original",
+                    "amounts_observed_not_defaulted"
+                  ],
+                  "properties": {
+                    "name_original": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "exchange_amount_lexical": {
+                      "$ref": "#/$defs/_c13"
+                    },
+                    "flow_unit_amount_lexical": {
+                      "$ref": "#/$defs/_c13"
+                    },
+                    "unit_original": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "property_original": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "amounts_observed_not_defaulted": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "native_observation_ref": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "factors": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "module",
+                  "source_field",
+                  "original_value",
+                  "original_value_lexical",
+                  "display_lexical",
+                  "original_denominator",
+                  "basis",
+                  "normalized_value",
+                  "normalized_value_lexical",
+                  "normalized_indicator_unit",
+                  "other_module_or_subindicator_addition"
+                ],
+                "properties": {
+                  "module": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "source_field": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "original_value": {
+                    "type": "number"
+                  },
+                  "original_value_lexical": {
+                    "$ref": "#/$defs/_c13"
+                  },
+                  "display_lexical": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "original_denominator": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "value_lexical",
+                      "unit"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "value_lexical": {
+                        "$ref": "#/$defs/_c13"
+                      },
+                      "unit": {
+                        "$ref": "#/$defs/_c18"
+                      }
+                    }
+                  },
+                  "basis": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "normalized_value": {
+                    "type": "number"
+                  },
+                  "normalized_value_lexical": {
+                    "$ref": "#/$defs/_c13"
+                  },
+                  "normalized_indicator_unit": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "other_module_or_subindicator_addition": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "native_source_compliance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "observed",
+                "ef_3_1_explicit",
+                "a2_explicit",
+                "ef_version_when_unstated"
+              ],
+              "properties": {
+                "observed": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "name_original",
+                      "href_original"
+                    ],
+                    "properties": {
+                      "name_original": {
+                        "$ref": "#/$defs/_c18"
+                      },
+                      "href_original": {
+                        "$ref": "#/$defs/_c18"
+                      }
+                    }
+                  }
+                },
+                "ef_3_1_explicit": {
+                  "type": "boolean"
+                },
+                "a2_explicit": {
+                  "type": "boolean"
+                },
+                "ef_version_when_unstated": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "field_mapping_fact": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "unconditional_mixed_method_aggregation",
+                "total_channel",
+                "native_name_unit_and_method_preserved",
+                "unconditional_cross_method_comparison",
+                "gap",
+                "canonical_target"
+              ],
+              "properties": {
+                "unconditional_mixed_method_aggregation": {
+                  "$ref": "#/$defs/_c11"
+                },
+                "total_channel": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "native_name_unit_and_method_preserved": {
+                  "type": "boolean"
+                },
+                "unconditional_cross_method_comparison": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "enum": [
+                    "unproven"
+                  ]
+                },
+                "gap": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "canonical_target": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "fact_ref": {
+              "$ref": "#/$defs/_c18"
+            }
+          }
+        },
+        "external_dossier_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all_R2_alias_and_native_source_references",
+            "runtime_external_dossier_dereference_allowed",
+            "inline_scopes_or_explicit_typed_gaps_required",
+            "qualification_created"
+          ],
+          "properties": {
+            "all_R2_alias_and_native_source_references": {
+              "$ref": "#/$defs/_c18"
+            },
+            "runtime_external_dossier_dereference_allowed": {
+              "type": "boolean",
+              "const": false
+            },
+            "inline_scopes_or_explicit_typed_gaps_required": {
+              "type": "boolean"
+            },
+            "qualification_created": {
+              "type": "boolean"
+            }
+          }
+        },
+        "format_profile": {
+          "$ref": "#/$defs/_c6"
+        },
+        "lifecycle_service_cost_boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Path_A_excluded_scopes",
+            "exclusion_semantics",
+            "initial_installation_price",
+            "ENV_profile_calculates_initial_installation_price",
+            "Path_B"
+          ],
+          "properties": {
+            "Path_A_excluded_scopes": {
+              "$ref": "#/$defs/_c12"
+            },
+            "exclusion_semantics": {
+              "$ref": "#/$defs/_c18"
+            },
+            "initial_installation_price": {
+              "$ref": "#/$defs/_c18"
+            },
+            "ENV_profile_calculates_initial_installation_price": {
+              "type": "boolean",
+              "const": false
+            },
+            "Path_B": {
+              "$ref": "#/$defs/_c18"
+            }
+          }
+        },
+        "locked_internal_input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cost",
+            "cost_fact_ref",
+            "evidence_limit",
+            "fixed_selection_relation_ref",
+            "historical_application_ref",
+            "original_cost_pointer",
+            "original_record_option_version",
+            "original_record_pointer",
+            "original_source_descriptor",
+            "physical_reported_facts_ref",
+            "typed_gaps"
+          ],
+          "properties": {
+            "cost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "Bis_lexical",
+                "EP_lexical",
+                "Mittel_lexical",
+                "Von_lexical",
+                "excluded_scope",
+                "excluded_scope_ref",
+                "included_scope",
+                "no_double_count_rule",
+                "position",
+                "price_scope",
+                "price_selector",
+                "price_selector_source_label",
+                "price_unit",
+                "scope_evidence_rule",
+                "source_line",
+                "source_release",
+                "source_time",
+                "title_source_native",
+                "typed_unknown_scope",
+                "typed_unknown_scope_ref",
+                "vat_state"
+              ],
+              "properties": {
+                "Bis_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "EP_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "Mittel_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "Von_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "excluded_scope": {
+                  "$ref": "#/$defs/_c2"
+                },
+                "excluded_scope_ref": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "included_scope": {
+                  "$ref": "#/$defs/_c2"
+                },
+                "no_double_count_rule": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "position": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "price_scope": {
+                  "$ref": "#/$defs/_c4"
+                },
+                "price_selector": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "const": "Mittel"
+                },
+                "price_selector_source_label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "enum": [
+                    "Mittel",
+                    "Mittel only"
+                  ]
+                },
+                "price_unit": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "scope_evidence_rule": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "source_line": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "source_release": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "source_time": {
+                  "$ref": "#/$defs/_c4"
+                },
+                "title_source_native": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "typed_unknown_scope": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 256,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "state"
+                        ],
+                        "properties": {
+                          "field": {
+                            "$ref": "#/$defs/_c18"
+                          },
+                          "reason": {
+                            "$ref": "#/$defs/_c18"
+                          },
+                          "source_display": {
+                            "$ref": "#/$defs/_c3"
+                          },
+                          "state": {
+                            "$ref": "#/$defs/_c18"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "H2",
+                        "SOC_applicability",
+                        "installed_vs_board_scope",
+                        "H1",
+                        "C4",
+                        "service_life_and_B4",
+                        "ENV_generic_applicability"
+                      ],
+                      "properties": {
+                        "H2": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "SOC_applicability": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "installed_vs_board_scope": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "H1": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "C4": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "service_life_and_B4": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "ENV_generic_applicability": {
+                          "$ref": "#/$defs/_c18"
+                        }
+                      }
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 256,
+                      "items": {}
+                    }
+                  ]
+                },
+                "typed_unknown_scope_ref": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "vat_state": {
+                  "$ref": "#/$defs/_c3"
+                }
+              }
+            },
+            "cost_fact_ref": {
+              "$ref": "#/$defs/_c18"
+            },
+            "evidence_limit": {
+              "$ref": "#/$defs/_c18"
+            },
+            "fixed_selection_relation_ref": {
+              "$ref": "#/$defs/_c4"
+            },
+            "historical_application_ref": {
+              "$ref": "#/$defs/_c3"
+            },
+            "original_cost_pointer": {
+              "$ref": "#/$defs/_c3"
+            },
+            "original_record_option_version": {
+              "$ref": "#/$defs/_c18"
+            },
+            "original_record_pointer": {
+              "$ref": "#/$defs/_c18"
+            },
+            "original_source_descriptor": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "bytes": {
+                  "$ref": "#/$defs/_c19"
+                },
+                "only_admitted_pointer": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "path": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "role": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/_c17"
+                },
+                "verification": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "physical_reported_facts_inline": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "density",
+                "thermal_conductivity_W_per_mK",
+                "thickness_mm"
+              ],
+              "properties": {
+                "density": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "state"
+                  ],
+                  "properties": {
+                    "lower": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "point_value_assumed": {
+                      "type": "boolean"
+                    },
+                    "reason_code": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "state": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "unit": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "upper": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "value": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "thermal_conductivity_W_per_mK": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "thickness_mm": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "physical_reported_facts_ref": {
+              "$ref": "#/$defs/_c4"
+            },
+            "typed_gaps": {
+              "$ref": "#/$defs/_c12"
+            }
+          }
+        },
+        "mode_id": {
+          "$ref": "#/$defs/_c5"
+        },
+        "object_grain": {
+          "$ref": "#/$defs/_c7"
+        },
+        "object_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "authority_namespace_id",
+            "permanent_object_id",
+            "option_version"
+          ],
+          "properties": {
+            "authority_namespace_id": {
+              "$ref": "#/$defs/_c16"
+            },
+            "permanent_object_id": {
+              "$ref": "#/$defs/_c16"
+            },
+            "option_version": {
+              "type": "string",
+              "const": "1.0.0"
+            }
+          }
+        },
+        "schema_version": {
+          "type": "string",
+          "const": "col-seven-static-member/0.2-source-candidate"
+        }
+      },
+      "description": "Frozen source-candidate member bytes. Origin labels remain unchanged. Static eligibility belongs only to separately reviewed formal wrappers; this payload never grants scientific consumption."
+    },
+    "limited_native_subject_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "pointer"
+      ],
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "pointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+        }
+      }
+    },
+    "limited_native_missing_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "state",
+        "reason",
+        "binding_ref"
+      ],
+      "properties": {
+        "value": {
+          "const": null
+        },
+        "state": {
+          "const": "not_bound_in_reviewed_scope"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "binding_ref": {
+          "$ref": "#/$defs/limited_native_subject_ref"
+        }
+      }
+    },
+    "limited_native_decimal_literal": {
+      "type": "string",
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+    },
+    "limited_native_reference_flow": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "value",
+            "quantity_unit",
+            "source_ref",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "exact_source_reference_available_not_serialized"
+            },
+            "value": {
+              "const": null
+            },
+            "quantity_unit": {
+              "const": null
+            },
+            "source_ref": {
+              "$ref": "#/$defs/limited_native_subject_ref"
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "value",
+            "value_literal",
+            "quantity_unit",
+            "source_ref",
+            "interpretation"
+          ],
+          "properties": {
+            "state": {
+              "const": "explicit_source_flow_serialized_not_qualified"
+            },
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "value_literal": {
+              "$ref": "#/$defs/limited_native_positive_decimal_literal"
+            },
+            "quantity_unit": {
+              "enum": [
+                "m3",
+                "kg"
+              ]
+            },
+            "source_ref": {
+              "$ref": "#/$defs/limited_native_subject_ref"
+            },
+            "interpretation": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ],
+      "$comment": "Positive value/literal equality and exact source pointer/unit/grain replay require the actual owner verifier. This Source-data shape supplies no actual quantity, admission or numeric permission."
+    },
+    "source_payload_limited_native_json_observation_0_3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_slot_id",
+        "claim_limit",
+        "environment",
+        "external_dossier_policy",
+        "format_profile",
+        "lifecycle_service_cost_boundary",
+        "locked_internal_input",
+        "mode_id",
+        "object_grain",
+        "object_identity",
+        "schema_version"
+      ],
+      "properties": {
+        "canonical_slot_id": {
+          "$ref": "#/$defs/_c15"
+        },
+        "claim_limit": {
+          "$ref": "#/$defs/_c18"
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_identity",
+            "native_evidence",
+            "native_total_indicator",
+            "declared_reference_flow",
+            "factors",
+            "native_source_compliance",
+            "field_mapping_fact",
+            "fact_ref"
+          ],
+          "properties": {
+            "source_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "record_id",
+                "version",
+                "edition"
+              ],
+              "properties": {
+                "record_id": {
+                  "$ref": "#/$defs/_c15"
+                },
+                "version": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "edition": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "edition_state": {
+                  "enum": [
+                    "declared_for_this_exact_observation",
+                    "not_established_for_this_exact_new_observation"
+                  ]
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "edition"
+                    ],
+                    "properties": {
+                      "edition": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "edition_state"
+                    ],
+                    "properties": {
+                      "edition_state": {
+                        "const": "not_established_for_this_exact_new_observation"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "edition_state": {
+                        "const": "declared_for_this_exact_observation"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "native_evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_kind",
+                "observation_format",
+                "observation_ref"
+              ],
+              "properties": {
+                "evidence_kind": {
+                  "const": "json_source_observation"
+                },
+                "observation_format": {
+                  "enum": [
+                    "locked_owner_source_evidence",
+                    "agent_authored_exact_official_page_observation"
+                  ]
+                },
+                "observation_ref": {
+                  "$ref": "#/$defs/limited_native_subject_ref"
+                }
+              }
+            },
+            "native_total_indicator": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name_source",
+                "project_alias",
+                "unit",
+                "source_method_label",
+                "literal_binding_ref",
+                "formal_indicator_id",
+                "formal_indicator_id_state",
+                "method_uuid",
+                "method_resource_version",
+                "original_href"
+              ],
+              "properties": {
+                "name_source": {
+                  "$ref": "#/$defs/text"
+                },
+                "project_alias": {
+                  "const": "GWP-total"
+                },
+                "unit": {
+                  "$ref": "#/$defs/text"
+                },
+                "source_method_label": {
+                  "$ref": "#/$defs/text"
+                },
+                "literal_binding_ref": {
+                  "$ref": "#/$defs/limited_native_subject_ref"
+                },
+                "formal_indicator_id": {
+                  "const": null
+                },
+                "formal_indicator_id_state": {
+                  "const": "not_bound_in_reviewed_scope"
+                },
+                "method_uuid": {
+                  "$ref": "#/$defs/limited_native_missing_metadata"
+                },
+                "method_resource_version": {
+                  "$ref": "#/$defs/limited_native_missing_metadata"
+                },
+                "original_href": {
+                  "$ref": "#/$defs/limited_native_missing_metadata"
+                }
+              }
+            },
+            "declared_reference_flow": {
+              "$ref": "#/$defs/limited_native_reference_flow"
+            },
+            "factors": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "module",
+                  "source_label",
+                  "project_alias",
+                  "value_literal",
+                  "unit_source_native",
+                  "source_ref",
+                  "literal_binding_ref",
+                  "quantity_unit_ref",
+                  "other_module_or_subindicator_addition"
+                ],
+                "properties": {
+                  "module": {
+                    "const": "A1-A3"
+                  },
+                  "source_label": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "project_alias": {
+                    "const": "GWP-total"
+                  },
+                  "value_literal": {
+                    "$ref": "#/$defs/limited_native_decimal_literal"
+                  },
+                  "unit_source_native": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "source_ref": {
+                    "$ref": "#/$defs/limited_native_subject_ref"
+                  },
+                  "literal_binding_ref": {
+                    "$ref": "#/$defs/limited_native_subject_ref"
+                  },
+                  "quantity_unit_ref": {
+                    "$ref": "#/$defs/limited_native_subject_ref"
+                  },
+                  "other_module_or_subindicator_addition": {
+                    "const": false
+                  }
+                }
+              }
+            },
+            "native_source_compliance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_method_label",
+                "source_ref",
+                "method_equivalence",
+                "additional_compliance_claim"
+              ],
+              "properties": {
+                "source_method_label": {
+                  "$ref": "#/$defs/text"
+                },
+                "source_ref": {
+                  "$ref": "#/$defs/limited_native_subject_ref"
+                },
+                "method_equivalence": {
+                  "const": "not_established_by_source_observation"
+                },
+                "additional_compliance_claim": {
+                  "const": false
+                }
+              }
+            },
+            "field_mapping_fact": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mapping_ref",
+                "source_native_fields_and_claims",
+                "cross_method_aggregation_or_comparison_created",
+                "qualification_created"
+              ],
+              "properties": {
+                "mapping_ref": {
+                  "$ref": "#/$defs/limited_native_subject_ref"
+                },
+                "source_native_fields_and_claims": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "cross_method_aggregation_or_comparison_created": {
+                  "const": false
+                },
+                "qualification_created": {
+                  "const": false
+                }
+              }
+            },
+            "fact_ref": {
+              "$ref": "#/$defs/limited_native_subject_ref"
+            }
+          }
+        },
+        "external_dossier_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all_R2_alias_and_native_source_references",
+            "runtime_external_dossier_dereference_allowed",
+            "inline_scopes_or_explicit_typed_gaps_required",
+            "qualification_created"
+          ],
+          "properties": {
+            "all_R2_alias_and_native_source_references": {
+              "$ref": "#/$defs/_c18"
+            },
+            "runtime_external_dossier_dereference_allowed": {
+              "type": "boolean",
+              "const": false
+            },
+            "inline_scopes_or_explicit_typed_gaps_required": {
+              "type": "boolean"
+            },
+            "qualification_created": {
+              "type": "boolean"
+            }
+          }
+        },
+        "format_profile": {
+          "$ref": "#/$defs/_c6"
+        },
+        "lifecycle_service_cost_boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Path_A_excluded_scopes",
+            "exclusion_semantics",
+            "initial_installation_price",
+            "ENV_profile_calculates_initial_installation_price",
+            "Path_B"
+          ],
+          "properties": {
+            "Path_A_excluded_scopes": {
+              "$ref": "#/$defs/_c12"
+            },
+            "exclusion_semantics": {
+              "$ref": "#/$defs/_c18"
+            },
+            "initial_installation_price": {
+              "$ref": "#/$defs/_c18"
+            },
+            "ENV_profile_calculates_initial_installation_price": {
+              "type": "boolean",
+              "const": false
+            },
+            "Path_B": {
+              "$ref": "#/$defs/_c18"
+            }
+          }
+        },
+        "locked_internal_input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cost",
+            "cost_fact_ref",
+            "evidence_limit",
+            "fixed_selection_relation_ref",
+            "historical_application_ref",
+            "original_cost_pointer",
+            "original_record_option_version",
+            "original_record_pointer",
+            "original_source_descriptor",
+            "physical_reported_facts_ref",
+            "typed_gaps"
+          ],
+          "properties": {
+            "cost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "Bis_lexical",
+                "EP_lexical",
+                "Mittel_lexical",
+                "Von_lexical",
+                "excluded_scope",
+                "excluded_scope_ref",
+                "included_scope",
+                "no_double_count_rule",
+                "position",
+                "price_scope",
+                "price_selector",
+                "price_selector_source_label",
+                "price_unit",
+                "scope_evidence_rule",
+                "source_line",
+                "source_release",
+                "source_time",
+                "title_source_native",
+                "typed_unknown_scope",
+                "typed_unknown_scope_ref",
+                "vat_state"
+              ],
+              "properties": {
+                "Bis_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "EP_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "Mittel_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "Von_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "excluded_scope": {
+                  "$ref": "#/$defs/_c2"
+                },
+                "excluded_scope_ref": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "included_scope": {
+                  "$ref": "#/$defs/_c2"
+                },
+                "no_double_count_rule": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "position": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "price_scope": {
+                  "$ref": "#/$defs/_c4"
+                },
+                "price_selector": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "const": "Mittel"
+                },
+                "price_selector_source_label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "enum": [
+                    "Mittel",
+                    "Mittel only"
+                  ]
+                },
+                "price_unit": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "scope_evidence_rule": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "source_line": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "source_release": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "source_time": {
+                  "$ref": "#/$defs/_c4"
+                },
+                "title_source_native": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "typed_unknown_scope": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 256,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "state"
+                        ],
+                        "properties": {
+                          "field": {
+                            "$ref": "#/$defs/_c18"
+                          },
+                          "reason": {
+                            "$ref": "#/$defs/_c18"
+                          },
+                          "source_display": {
+                            "$ref": "#/$defs/_c3"
+                          },
+                          "state": {
+                            "$ref": "#/$defs/_c18"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "H2",
+                        "SOC_applicability",
+                        "installed_vs_board_scope",
+                        "H1",
+                        "C4",
+                        "service_life_and_B4",
+                        "ENV_generic_applicability"
+                      ],
+                      "properties": {
+                        "H2": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "SOC_applicability": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "installed_vs_board_scope": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "H1": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "C4": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "service_life_and_B4": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "ENV_generic_applicability": {
+                          "$ref": "#/$defs/_c18"
+                        }
+                      }
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 256,
+                      "items": {}
+                    }
+                  ]
+                },
+                "typed_unknown_scope_ref": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "vat_state": {
+                  "$ref": "#/$defs/_c3"
+                }
+              }
+            },
+            "cost_fact_ref": {
+              "$ref": "#/$defs/_c18"
+            },
+            "evidence_limit": {
+              "$ref": "#/$defs/_c18"
+            },
+            "fixed_selection_relation_ref": {
+              "$ref": "#/$defs/_c4"
+            },
+            "historical_application_ref": {
+              "$ref": "#/$defs/_c3"
+            },
+            "original_cost_pointer": {
+              "$ref": "#/$defs/_c3"
+            },
+            "original_record_option_version": {
+              "$ref": "#/$defs/_c18"
+            },
+            "original_record_pointer": {
+              "$ref": "#/$defs/_c18"
+            },
+            "original_source_descriptor": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "bytes": {
+                  "$ref": "#/$defs/_c19"
+                },
+                "only_admitted_pointer": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "path": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "role": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/_c17"
+                },
+                "verification": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "physical_reported_facts_inline": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "density",
+                "thermal_conductivity_W_per_mK",
+                "thickness_mm"
+              ],
+              "properties": {
+                "density": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "state"
+                  ],
+                  "properties": {
+                    "lower": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "point_value_assumed": {
+                      "type": "boolean"
+                    },
+                    "reason_code": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "state": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "unit": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "upper": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "value": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "thermal_conductivity_W_per_mK": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "thickness_mm": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "physical_reported_facts_ref": {
+              "$ref": "#/$defs/_c4"
+            },
+            "typed_gaps": {
+              "$ref": "#/$defs/_c12"
+            }
+          }
+        },
+        "mode_id": {
+          "$ref": "#/$defs/_c5"
+        },
+        "object_grain": {
+          "$ref": "#/$defs/_c7"
+        },
+        "object_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "authority_namespace_id",
+            "permanent_object_id",
+            "option_version"
+          ],
+          "properties": {
+            "authority_namespace_id": {
+              "$ref": "#/$defs/_c16"
+            },
+            "permanent_object_id": {
+              "$ref": "#/$defs/_c16"
+            },
+            "option_version": {
+              "type": "string",
+              "const": "1.0.0"
+            }
+          }
+        },
+        "schema_version": {
+          "type": "string",
+          "const": "col-material-limited-native-json-observation/0.3-source-candidate"
+        }
+      },
+      "description": "Closed limited native JSON-source-observation payload. Source labels/literals/units and exact refs are retained; absent formal metadata remains typed null. Original cost/physical/policy boundaries are unchanged and may still require their actual owner serialization. Schema success never authenticates review, grants release, qualifies method/producer, or permits calculation."
+    },
+    "limited_native_positive_decimal_literal": {
+      "type": "string",
+      "pattern": "^(?!-)(?!0(?:\\.0+)?(?:[eE][+-]?[0-9]+)?$)(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+    },
+    "explicit_native_reference_flow_0_4": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "value",
+        "value_literal",
+        "quantity_unit",
+        "interpretation",
+        "binding_ref",
+        "native_reference_scope_ref",
+        "value_ref",
+        "unit_ref",
+        "explicit_state_refs",
+        "dataset_uuid_ref",
+        "dataset_version_ref",
+        "quantity_use_ref",
+        "fullUse_ref"
+      ],
+      "properties": {
+        "state": {
+          "const": "explicit_source_flow_serialized_not_qualified"
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "value_literal": {
+          "$ref": "#/$defs/limited_native_positive_decimal_literal"
+        },
+        "quantity_unit": {
+          "enum": [
+            "m3",
+            "kg"
+          ]
+        },
+        "interpretation": {
+          "const": "existing_inline_source_reference_only_not_actual_model_quantity"
+        },
+        "binding_ref": {
+          "$ref": "#/$defs/limited_native_subject_ref"
+        },
+        "native_reference_scope_ref": {
+          "$ref": "#/$defs/limited_native_subject_ref"
+        },
+        "value_ref": {
+          "$ref": "#/$defs/limited_native_subject_ref"
+        },
+        "unit_ref": {
+          "$ref": "#/$defs/limited_native_subject_ref"
+        },
+        "dataset_uuid_ref": {
+          "$ref": "#/$defs/limited_native_subject_ref"
+        },
+        "dataset_version_ref": {
+          "$ref": "#/$defs/limited_native_subject_ref"
+        },
+        "quantity_use_ref": {
+          "$ref": "#/$defs/limited_native_subject_ref"
+        },
+        "fullUse_ref": {
+          "$ref": "#/$defs/limited_native_subject_ref"
+        },
+        "explicit_state_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/limited_native_subject_ref"
+          }
+        }
+      },
+      "$comment": "Exact existing native JSON reference facts only. Required refs replay a fixed connection DATA row and the original native raw/fullUse/quantity_use scope. No default quantity, actual model amount, XML precision, impact or qualification."
+    },
+    "source_payload_explicit_native_json_flow_0_4": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_slot_id",
+        "claim_limit",
+        "environment",
+        "external_dossier_policy",
+        "format_profile",
+        "lifecycle_service_cost_boundary",
+        "locked_internal_input",
+        "mode_id",
+        "object_grain",
+        "object_identity",
+        "schema_version"
+      ],
+      "properties": {
+        "canonical_slot_id": {
+          "$ref": "#/$defs/_c15"
+        },
+        "claim_limit": {
+          "$ref": "#/$defs/_c18"
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_identity",
+            "native_evidence",
+            "native_total_indicator",
+            "declared_reference_flow",
+            "factors",
+            "native_source_compliance",
+            "field_mapping_fact",
+            "fact_ref"
+          ],
+          "properties": {
+            "source_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "record_id",
+                "version",
+                "edition"
+              ],
+              "properties": {
+                "record_id": {
+                  "$ref": "#/$defs/_c15"
+                },
+                "version": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "edition": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "edition_state": {
+                  "enum": [
+                    "declared_for_this_exact_observation",
+                    "not_established_for_this_exact_new_observation"
+                  ]
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "edition"
+                    ],
+                    "properties": {
+                      "edition": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "edition_state"
+                    ],
+                    "properties": {
+                      "edition_state": {
+                        "const": "not_established_for_this_exact_new_observation"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "edition_state": {
+                        "const": "declared_for_this_exact_observation"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "native_evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_kind",
+                "observation_format",
+                "observation_ref"
+              ],
+              "properties": {
+                "evidence_kind": {
+                  "const": "json_source_observation"
+                },
+                "observation_format": {
+                  "enum": [
+                    "locked_owner_source_evidence",
+                    "agent_authored_exact_official_page_observation"
+                  ]
+                },
+                "observation_ref": {
+                  "$ref": "#/$defs/limited_native_subject_ref"
+                }
+              }
+            },
+            "native_total_indicator": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name_source",
+                "project_alias",
+                "unit",
+                "source_method_label",
+                "literal_binding_ref",
+                "formal_indicator_id",
+                "formal_indicator_id_state",
+                "method_uuid",
+                "method_resource_version",
+                "original_href"
+              ],
+              "properties": {
+                "name_source": {
+                  "$ref": "#/$defs/text"
+                },
+                "project_alias": {
+                  "const": "GWP-total"
+                },
+                "unit": {
+                  "$ref": "#/$defs/text"
+                },
+                "source_method_label": {
+                  "$ref": "#/$defs/text"
+                },
+                "literal_binding_ref": {
+                  "$ref": "#/$defs/limited_native_subject_ref"
+                },
+                "formal_indicator_id": {
+                  "const": null
+                },
+                "formal_indicator_id_state": {
+                  "const": "not_bound_in_reviewed_scope"
+                },
+                "method_uuid": {
+                  "$ref": "#/$defs/limited_native_missing_metadata"
+                },
+                "method_resource_version": {
+                  "$ref": "#/$defs/limited_native_missing_metadata"
+                },
+                "original_href": {
+                  "$ref": "#/$defs/limited_native_missing_metadata"
+                }
+              }
+            },
+            "declared_reference_flow": {
+              "$ref": "#/$defs/explicit_native_reference_flow_0_4"
+            },
+            "factors": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "module",
+                  "source_label",
+                  "project_alias",
+                  "value_literal",
+                  "unit_source_native",
+                  "source_ref",
+                  "literal_binding_ref",
+                  "quantity_unit_ref",
+                  "other_module_or_subindicator_addition"
+                ],
+                "properties": {
+                  "module": {
+                    "const": "A1-A3"
+                  },
+                  "source_label": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "project_alias": {
+                    "const": "GWP-total"
+                  },
+                  "value_literal": {
+                    "$ref": "#/$defs/limited_native_decimal_literal"
+                  },
+                  "unit_source_native": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "source_ref": {
+                    "$ref": "#/$defs/limited_native_subject_ref"
+                  },
+                  "literal_binding_ref": {
+                    "$ref": "#/$defs/limited_native_subject_ref"
+                  },
+                  "quantity_unit_ref": {
+                    "$ref": "#/$defs/limited_native_subject_ref"
+                  },
+                  "other_module_or_subindicator_addition": {
+                    "const": false
+                  }
+                }
+              }
+            },
+            "native_source_compliance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_method_label",
+                "source_ref",
+                "method_equivalence",
+                "additional_compliance_claim"
+              ],
+              "properties": {
+                "source_method_label": {
+                  "$ref": "#/$defs/text"
+                },
+                "source_ref": {
+                  "$ref": "#/$defs/limited_native_subject_ref"
+                },
+                "method_equivalence": {
+                  "const": "not_established_by_source_observation"
+                },
+                "additional_compliance_claim": {
+                  "const": false
+                }
+              }
+            },
+            "field_mapping_fact": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mapping_ref",
+                "source_native_fields_and_claims",
+                "cross_method_aggregation_or_comparison_created",
+                "qualification_created"
+              ],
+              "properties": {
+                "mapping_ref": {
+                  "$ref": "#/$defs/limited_native_subject_ref"
+                },
+                "source_native_fields_and_claims": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "cross_method_aggregation_or_comparison_created": {
+                  "const": false
+                },
+                "qualification_created": {
+                  "const": false
+                }
+              }
+            },
+            "fact_ref": {
+              "$ref": "#/$defs/limited_native_subject_ref"
+            }
+          }
+        },
+        "external_dossier_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all_R2_alias_and_native_source_references",
+            "runtime_external_dossier_dereference_allowed",
+            "inline_scopes_or_explicit_typed_gaps_required",
+            "qualification_created"
+          ],
+          "properties": {
+            "all_R2_alias_and_native_source_references": {
+              "$ref": "#/$defs/_c18"
+            },
+            "runtime_external_dossier_dereference_allowed": {
+              "type": "boolean",
+              "const": false
+            },
+            "inline_scopes_or_explicit_typed_gaps_required": {
+              "type": "boolean"
+            },
+            "qualification_created": {
+              "type": "boolean"
+            }
+          }
+        },
+        "format_profile": {
+          "$ref": "#/$defs/_c6"
+        },
+        "lifecycle_service_cost_boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Path_A_excluded_scopes",
+            "exclusion_semantics",
+            "initial_installation_price",
+            "ENV_profile_calculates_initial_installation_price",
+            "Path_B"
+          ],
+          "properties": {
+            "Path_A_excluded_scopes": {
+              "$ref": "#/$defs/_c12"
+            },
+            "exclusion_semantics": {
+              "$ref": "#/$defs/_c18"
+            },
+            "initial_installation_price": {
+              "$ref": "#/$defs/_c18"
+            },
+            "ENV_profile_calculates_initial_installation_price": {
+              "type": "boolean",
+              "const": false
+            },
+            "Path_B": {
+              "$ref": "#/$defs/_c18"
+            }
+          }
+        },
+        "locked_internal_input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cost",
+            "cost_fact_ref",
+            "evidence_limit",
+            "fixed_selection_relation_ref",
+            "historical_application_ref",
+            "original_cost_pointer",
+            "original_record_option_version",
+            "original_record_pointer",
+            "original_source_descriptor",
+            "physical_reported_facts_ref",
+            "typed_gaps"
+          ],
+          "properties": {
+            "cost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "Bis_lexical",
+                "EP_lexical",
+                "Mittel_lexical",
+                "Von_lexical",
+                "excluded_scope",
+                "excluded_scope_ref",
+                "included_scope",
+                "no_double_count_rule",
+                "position",
+                "price_scope",
+                "price_selector",
+                "price_selector_source_label",
+                "price_unit",
+                "scope_evidence_rule",
+                "source_line",
+                "source_release",
+                "source_time",
+                "title_source_native",
+                "typed_unknown_scope",
+                "typed_unknown_scope_ref",
+                "vat_state"
+              ],
+              "properties": {
+                "Bis_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "EP_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "Mittel_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "Von_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "excluded_scope": {
+                  "$ref": "#/$defs/_c2"
+                },
+                "excluded_scope_ref": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "included_scope": {
+                  "$ref": "#/$defs/_c2"
+                },
+                "no_double_count_rule": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "position": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "price_scope": {
+                  "$ref": "#/$defs/_c4"
+                },
+                "price_selector": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "const": "Mittel"
+                },
+                "price_selector_source_label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "enum": [
+                    "Mittel",
+                    "Mittel only"
+                  ]
+                },
+                "price_unit": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "scope_evidence_rule": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "source_line": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "source_release": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "source_time": {
+                  "$ref": "#/$defs/_c4"
+                },
+                "title_source_native": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "typed_unknown_scope": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 256,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "state"
+                        ],
+                        "properties": {
+                          "field": {
+                            "$ref": "#/$defs/_c18"
+                          },
+                          "reason": {
+                            "$ref": "#/$defs/_c18"
+                          },
+                          "source_display": {
+                            "$ref": "#/$defs/_c3"
+                          },
+                          "state": {
+                            "$ref": "#/$defs/_c18"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "H2",
+                        "SOC_applicability",
+                        "installed_vs_board_scope",
+                        "H1",
+                        "C4",
+                        "service_life_and_B4",
+                        "ENV_generic_applicability"
+                      ],
+                      "properties": {
+                        "H2": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "SOC_applicability": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "installed_vs_board_scope": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "H1": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "C4": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "service_life_and_B4": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "ENV_generic_applicability": {
+                          "$ref": "#/$defs/_c18"
+                        }
+                      }
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 256,
+                      "items": {}
+                    }
+                  ]
+                },
+                "typed_unknown_scope_ref": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "vat_state": {
+                  "$ref": "#/$defs/_c3"
+                }
+              }
+            },
+            "cost_fact_ref": {
+              "$ref": "#/$defs/_c18"
+            },
+            "evidence_limit": {
+              "$ref": "#/$defs/_c18"
+            },
+            "fixed_selection_relation_ref": {
+              "$ref": "#/$defs/_c4"
+            },
+            "historical_application_ref": {
+              "$ref": "#/$defs/_c3"
+            },
+            "original_cost_pointer": {
+              "$ref": "#/$defs/_c3"
+            },
+            "original_record_option_version": {
+              "$ref": "#/$defs/_c18"
+            },
+            "original_record_pointer": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/_c18"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "original_record_pointer_unavailable": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "reason"
+              ],
+              "properties": {
+                "state": {
+                  "const": "not_established_in_selected_cost_source_scope"
+                },
+                "reason": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "original_source_descriptor": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "bytes": {
+                  "$ref": "#/$defs/_c19"
+                },
+                "only_admitted_pointer": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "path": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "role": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/_c17"
+                },
+                "verification": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "physical_reported_facts_inline": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "density",
+                "thermal_conductivity_W_per_mK",
+                "thickness_mm"
+              ],
+              "properties": {
+                "density": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "state"
+                  ],
+                  "properties": {
+                    "lower": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "point_value_assumed": {
+                      "type": "boolean"
+                    },
+                    "reason_code": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "state": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "unit": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "upper": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "value": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "thermal_conductivity_W_per_mK": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "thickness_mm": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "physical_reported_facts_ref": {
+              "$ref": "#/$defs/_c4"
+            },
+            "typed_gaps": {
+              "$ref": "#/$defs/_c12"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "original_record_pointer"
+                ],
+                "properties": {
+                  "original_record_pointer": {
+                    "type": "null"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "original_record_pointer_unavailable"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "original_record_pointer_unavailable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "mode_id": {
+          "$ref": "#/$defs/_c5"
+        },
+        "object_grain": {
+          "$ref": "#/$defs/_c7"
+        },
+        "object_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "authority_namespace_id",
+            "permanent_object_id",
+            "option_version"
+          ],
+          "properties": {
+            "authority_namespace_id": {
+              "$ref": "#/$defs/_c16"
+            },
+            "permanent_object_id": {
+              "$ref": "#/$defs/_c16"
+            },
+            "option_version": {
+              "type": "string",
+              "const": "1.0.0"
+            }
+          }
+        },
+        "schema_version": {
+          "type": "string",
+          "const": "col-material-limited-native-json-observation/0.4-source-candidate"
+        }
+      },
+      "description": "Closed limited native JSON-source-observation payload. Source labels/literals/units and exact refs are retained; absent formal metadata remains typed null. Original cost/physical/policy boundaries are unchanged and may still require their actual owner serialization. Schema success never authenticates review, grants release, qualifies method/producer, or permits calculation.",
+      "$comment": "Closed explicit native flow Source variant; legacy0.2 and reference-only0.3 are retained. A positive source reference quantity is not a model quantity or permission to calculate."
+    }
+  },
+  "$comment": "Source-only candidate, not current or an issued release. Adds only an explicit closed limited native JSON observation source-payload branch to the retained f17 edition expression. All other wrapper, owner review, issuer, registry, custody, slot, count, mode and scientific-permission rules remain. Source successor adds explicit fixed native JSON reference-flow0.4 beside unchanged legacy0.2 and limited0.3; pending owning-module adoption."
+}

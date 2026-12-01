@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAS · Project context</title><link rel="stylesheet" href="/project.css"><script type="module" src="/project.mjs"></script></head>
+<body>
+<a class="skip" href="#main">Skip to project context</a>
+<header><a class="brand" href="/">MAS <span>Early design assessment</span></a><nav aria-label="Main"><a href="/" aria-current="page">Project</a><a href="/model">Analysis workspace</a></nav></header>
+<main id="main">
+<div class="intro"><p class="eyebrow">PROJECT CONTEXT · HOAI LPH 1–3</p><h1>Set the context for your design.</h1><p>Keep project assumptions and documents together. Each analysis retains the inputs and model version it used.</p></div>
+<div class="page-grid">
+<section class="card" aria-labelledby="context-title"><div class="section-heading"><h2 id="context-title">Project assumptions</h2><span id="context-status" class="badge">Not read</span></div>
+<form id="context-form" novalidate>
+<div class="fields"><label>Project region · federal state<select name="location_region_id" aria-describedby="location-help" required disabled><option value="">Reading qualified regional choices…</option></select></label></div>
+<p id="location-help" class="subtle">Regional prices use the qualified federal-state scope, not a city-level estimate. Original city metadata remains in saved records.</p>
+<p class="subtle">The research period is relative study years 0–50 from initial installation. No calendar construction year or valuation date is required; quotation year and month remain source information.</p>
+<fieldset><legend>Scaffolding duration by stage</legend><p id="weeks-help">Enter nonnegative whole weeks for installation and replacement. Saving adopts a new context revision; previous saved records retain their original scope.</p>
+<div class="weeks"><label>Installation <span>weeks</span><input name="scaffold_installation_weeks" type="number" min="0" step="1" inputmode="numeric" aria-describedby="weeks-help" required></label><label>Replacement <span>weeks</span><input name="scaffold_replacement_weeks" type="number" min="0" step="1" inputmode="numeric" aria-describedby="weeks-help" required></label></div></fieldset>
+<p id="legacy-note" class="notice" hidden></p><div class="actions"><button type="submit" id="save-context" class="primary">Save project context</button><button type="button" id="refresh">Refresh saved context</button></div>
+<p id="context-message" role="status" aria-live="polite">Reading saved project context…</p>
+</form></section>
+<aside class="card next" aria-labelledby="next-title"><p class="eyebrow">NEXT STEP</p><h2 id="next-title">Review your model.</h2><p>Open the analysis workspace to select an observed component, inspect saved results, and explicitly start or resume a frozen analysis.</p><a class="button primary" href="/model">Open analysis workspace <span aria-hidden="true">→</span></a><p class="subtle">Viewing and refreshing do not calculate. Changed project assumptions require a new accepted freeze; historical results retain their original context.</p><div class="boundary"><strong>Three sustainability pillars</strong><p>ENV · environmental performance<br>ECO · lifecycle cost scopes<br>SOC · evidenced social diagnostics</p><p>Eight roles are registered. Actual participation and tool calls are reported per run. LLM and NSGA-II execution remain disabled.</p></div></aside>
+<section class="card data-packages" id="data-packages" aria-labelledby="packages-title">
+<p class="eyebrow">ASSESSMENT INPUTS</p><div class="section-heading"><h2 id="packages-title">Import enterprise data</h2><span id="package-capability" class="badge">Not read</span></div>
+<p>Import a data package for materials or applicable installation, replacement, maintenance, scaffolding, demolition and disposal services. The package keeps its source, units, version and permitted uses.</p>
+<p class="subtle">Receiving a package does not approve its evidence or start a calculation. Existing frozen analyses keep their original inputs.</p>
+<div id="package-history" class="package-history" hidden><label for="package-operation">Existing imports<select id="package-operation"><option value="">Select an import</option></select></label><button id="package-read-operation" type="button" disabled>Read selected import</button><p class="subtle">Unfinished imports are recovered from the original service, including after this browser closes.</p></div>
+<form id="package-form">
+<div class="package-fields"><label for="package-mode">Assessment mode<select id="package-mode" required disabled><option value="">Reading supported modes…</option></select></label>
+<label for="package-file">Data package · ZIP<input id="package-file" type="file" accept=".zip,application/zip" required disabled></label></div>
+<p id="package-format-help" class="subtle">Reading the supported package format…</p>
+<div class="actions"><button type="submit" id="package-import" class="primary" disabled>Import data package</button><button type="button" id="package-refresh">Refresh import status</button><button type="button" id="package-recover" hidden disabled>Continue interrupted import</button><button type="button" id="package-next" hidden disabled>Import another package</button></div>
+</form>
+<p id="package-message" role="status" aria-live="polite">Reading data-import availability…</p>
+<dl id="package-status" class="package-status" aria-label="Data package processing stages"></dl>
+<ul id="package-issues" class="package-issues" aria-label="Inputs requiring attention"></ul>
+</section>
+<section class="card documents" aria-labelledby="documents-title"><h2 id="documents-title">Project documents</h2><p>Upload PDF project documents or an IFC model. Receipt, parsing and assessment eligibility are separate states. A heatmap reference paper is not a project input.</p>
+<form id="upload-form"><label for="project-files">PDF or IFC files</label><input id="project-files" name="files" type="file" accept=".pdf,.ifc" multiple disabled tabindex="-1" class="visually-hidden"><button id="choose-files" type="button" disabled>Choose files</button><span id="chosen-files" aria-live="polite">No files selected</span><button id="upload" type="submit" disabled>Upload project files</button><p id="upload-message" role="status" aria-live="polite">Save complete project context before uploading.</p></form>
+<ul id="file-list" class="file-list" aria-label="Saved project documents"></ul>
+<details id="comparison-panel"><summary>IFC comparison observations</summary><p>Differences are observations against the referenced snapshot. An uploaded file does not replace the accepted model or approve material evidence.</p><button type="button" id="read-comparison">Read saved IFC comparison</button><p id="comparison-message" role="status" aria-live="polite">Comparison has not been read.</p><pre id="comparison"></pre></details>
+<details><summary>Saved context reference</summary><p>English presentation only. Original records and scientific identifiers remain unchanged.</p><dl id="context-reference"></dl></details></section>
+</div>
+<section class="card lcc-work-events" id="lcc-work-events" aria-label="Lifecycle work events"></section>
+<section class="card lcc-work-events" id="standard-sensitivity" aria-label="Standard sensitivity scenarios"></section>
+<footer>German early building design · HOAI LPH 1–3. Results support screening within their evidence scope; they are not certification or detailed engineering decisions.</footer>
+</main></body></html>

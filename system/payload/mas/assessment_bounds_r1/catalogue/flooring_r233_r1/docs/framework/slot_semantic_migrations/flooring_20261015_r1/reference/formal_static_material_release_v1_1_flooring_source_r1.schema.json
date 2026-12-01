@@ -1,0 +1,2122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:structure:formal-static-material-release:1.1",
+  "title": "Formal static Material release 1.1 with single scoped common owner review",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/source_payload"
+    },
+    {
+      "$ref": "#/$defs/format_interface"
+    },
+    {
+      "$ref": "#/$defs/owner_review"
+    },
+    {
+      "$ref": "#/$defs/nonrevocation"
+    },
+    {
+      "$ref": "#/$defs/member"
+    },
+    {
+      "$ref": "#/$defs/member_index"
+    },
+    {
+      "$ref": "#/$defs/scientific_projection"
+    },
+    {
+      "$ref": "#/$defs/release_manifest"
+    },
+    {
+      "$ref": "#/$defs/release_envelope"
+    },
+    {
+      "$ref": "#/$defs/registration"
+    }
+  ],
+  "$defs": {
+    "_c0": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/_c18"
+        },
+        "bytes": {
+          "$ref": "#/$defs/_c19"
+        },
+        "sha256": {
+          "$ref": "#/$defs/_c17"
+        }
+      }
+    },
+    "_c1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload_role",
+        "entry_ref"
+      ],
+      "properties": {
+        "payload_role": {
+          "$ref": "#/$defs/_c18"
+        },
+        "entry_ref": {
+          "$ref": "#/$defs/_c18"
+        }
+      }
+    },
+    "_c2": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/_c12"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "_c3": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/_c18"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "_c4": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/_c18"
+        }
+      ]
+    },
+    "_c5": {
+      "type": "string",
+      "const": "material_mode"
+    },
+    "_c6": {
+      "type": "string",
+      "const": "source_candidate/static_library_objects"
+    },
+    "_c7": {
+      "type": "string",
+      "const": "static_library_material_object"
+    },
+    "_c8": {
+      "type": "integer",
+      "minimum": 1,
+      "const": 7
+    },
+    "_c9": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "UNPROVEN"
+      ]
+    },
+    "_c10": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "source_candidate"
+      ]
+    },
+    "_c11": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "typed_unavailable"
+      ]
+    },
+    "_c12": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/_c18"
+      }
+    },
+    "_c13": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+    },
+    "_c14": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.json$"
+    },
+    "_c15": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "_c16": {
+      "type": "string",
+      "minLength": 1
+    },
+    "_c17": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "_c18": {
+      "type": "string",
+      "minLength": 1
+    },
+    "_c19": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "_c20": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "not": {
+        "pattern": "^[Ll][Aa][Tt][Ee][Ss][Tt]$"
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "git_oid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.json$"
+    },
+    "byte_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "member_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "slot_id": {
+      "enum": [
+        "foundation_loadbearing_structure",
+        "foundation_insulation",
+        "foundation_flooring",
+        "external_wall_interior_finish",
+        "external_wall_core_structure",
+        "external_wall_insulation",
+        "external_wall_exterior_finish",
+        "internal_wall_finish_side_a",
+        "internal_wall_core_structure",
+        "internal_wall_finish_side_b",
+        "floor_upper_finish",
+        "floor_screed_load_distribution",
+        "floor_insulation",
+        "floor_loadbearing_structure",
+        "floor_underside_finish",
+        "roof_interior_finish",
+        "roof_loadbearing_structure",
+        "roof_insulation",
+        "roof_weatherproofing_covering",
+        "window_glazing"
+      ]
+    },
+    "file_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "bytes": {
+          "$ref": "#/$defs/byte_count"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_namespace_id",
+        "permanent_object_id",
+        "option_version"
+      ],
+      "properties": {
+        "authority_namespace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "permanent_object_id": {
+          "$ref": "#/$defs/id"
+        },
+        "option_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_domain",
+        "control_thread_id",
+        "reviewer_id",
+        "reviewer_role",
+        "owner_binding"
+      ],
+      "properties": {
+        "owner_domain": {
+          "const": "construction_options_library"
+        },
+        "control_thread_id": {
+          "$ref": "#/$defs/id"
+        },
+        "reviewer_id": {
+          "$ref": "#/$defs/text"
+        },
+        "reviewer_role": {
+          "$ref": "#/$defs/id"
+        },
+        "owner_binding": {
+          "$ref": "#/$defs/file_ref"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_identity",
+        "canonical_slot_id",
+        "source_payload",
+        "physical_specification"
+      ],
+      "properties": {
+        "object_identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "canonical_slot_id": {
+          "$ref": "#/$defs/slot_id"
+        },
+        "source_payload": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "physical_specification": {
+          "$ref": "#/$defs/physical_specification"
+        }
+      }
+    },
+    "source_review_snapshot_owner_object": {
+      "type": "object",
+      "description": "Opaque original COL facts, observations or provenance. Complete caller-accepted source byte count and SHA-256 protect this subtree; this definition grants no factor, denominator, review or runtime qualification. Embedded paths are historical provenance, never live dependencies."
+    },
+    "source_review_snapshot_object_key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_namespace_id",
+        "permanent_object_id",
+        "option_version",
+        "physical_subject_sha256",
+        "specification_id",
+        "specification_version"
+      ],
+      "properties": {
+        "authority_namespace_id": {"$ref": "#/$defs/id"},
+        "permanent_object_id": {"$ref": "#/$defs/id"},
+        "option_version": {"$ref": "#/$defs/id"},
+        "physical_subject_sha256": {"$ref": "#/$defs/sha256"},
+        "specification_id": {"$ref": "#/$defs/id"},
+        "specification_version": {"$ref": "#/$defs/id"}
+      }
+    },
+    "source_review_snapshot_qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted", "state"],
+      "properties": {
+        "accepted": {"const": false},
+        "state": {"$ref": "#/$defs/text"},
+        "assessment_period_years": {"type": "integer", "minimum": 1},
+        "installation_scaffold_demolition_extras": {"$ref": "#/$defs/text"},
+        "repair": {"$ref": "#/$defs/text"}
+      }
+    },
+    "source_review_snapshot_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_lineage_qualification", "no_new_impact_calculation", "source_record_4"],
+      "properties": {
+        "current_lineage_qualification": {"$ref": "#/$defs/text"},
+        "no_new_impact_calculation": {"const": true},
+        "source_record_4": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["semantic_status", "source", "value"],
+          "properties": {
+            "semantic_status": {"$ref": "#/$defs/text"},
+            "source": {"$ref": "#/$defs/source_review_snapshot_owner_object"},
+            "value": {
+              "type": "object",
+              "required": ["mode_id", "object_triple"],
+              "properties": {
+                "mode_id": {"const": "material_mode"},
+                "object_triple": {"$ref": "#/$defs/identity"}
+              },
+              "description": "The remaining numeric-evidence body is opaque pinned COL owner data, not Source02 factors or a Structure-defined domain schema."
+            }
+          }
+        }
+      }
+    },
+    "source_review_snapshot_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_slot_id",
+        "current_human_review_created",
+        "current_scoped_material_review_evidence",
+        "database_name",
+        "database_version",
+        "economic",
+        "environment",
+        "environment_subject_sha256",
+        "existing_adopted_assumptions",
+        "existing_conversion_results",
+        "file_role",
+        "formal_owner_review",
+        "inherited_source_facts",
+        "inherited_status_interpretation",
+        "library_object_identity",
+        "object_key",
+        "project_version",
+        "published",
+        "qualification_axes",
+        "release_subject_version",
+        "runtime_eligible",
+        "schema_version",
+        "scientifically_accepted",
+        "source02_origin",
+        "source_declared_path_readiness",
+        "source_gate_assessments",
+        "source_option_version",
+        "status",
+        "technical_evidence",
+        "unknowns_and_not_yet_verified"
+      ],
+      "properties": {
+        "canonical_slot_id": {"$ref": "#/$defs/slot_id"},
+        "current_human_review_created": {"const": false},
+        "current_scoped_material_review_evidence": {"$ref": "#/$defs/source_review_snapshot_owner_object"},
+        "database_name": {"$ref": "#/$defs/text"},
+        "database_version": {"$ref": "#/$defs/id"},
+        "economic": {"$ref": "#/$defs/source_review_snapshot_owner_object"},
+        "environment": {"$ref": "#/$defs/source_review_snapshot_environment"},
+        "environment_subject_sha256": {"$ref": "#/$defs/sha256"},
+        "existing_adopted_assumptions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/source_review_snapshot_owner_object"}
+        },
+        "existing_conversion_results": {"$ref": "#/$defs/source_review_snapshot_owner_object"},
+        "file_role": {"const": "source_payload.DRAFT"},
+        "formal_owner_review": {"const": false},
+        "inherited_source_facts": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/source_review_snapshot_owner_object"}
+        },
+        "inherited_status_interpretation": {"$ref": "#/$defs/text"},
+        "library_object_identity": {"$ref": "#/$defs/identity"},
+        "object_key": {"$ref": "#/$defs/source_review_snapshot_object_key"},
+        "project_version": {"$ref": "#/$defs/id"},
+        "published": {"const": false},
+        "qualification_axes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["A_ENV", "A_initial_ECO", "B_ECO", "B_ENV", "SOC"],
+          "properties": {
+            "A_ENV": {"$ref": "#/$defs/source_review_snapshot_qualification"},
+            "A_initial_ECO": {"$ref": "#/$defs/source_review_snapshot_qualification"},
+            "B_ECO": {"$ref": "#/$defs/source_review_snapshot_qualification"},
+            "B_ENV": {"$ref": "#/$defs/source_review_snapshot_qualification"},
+            "SOC": {"$ref": "#/$defs/source_review_snapshot_qualification"}
+          }
+        },
+        "release_subject_version": {"$ref": "#/$defs/id"},
+        "runtime_eligible": {"const": false},
+        "schema_version": {"const": "col-current-material-source-payload-unissued-draft/1.0"},
+        "scientifically_accepted": {"const": false},
+        "source02_origin": {"const": "NOT_LOCATED_NEW_PREPARATION_BYTES_NOT_FROZEN_ORIGINAL"},
+        "source_declared_path_readiness": {"type": "object", "additionalProperties": false},
+        "source_gate_assessments": {"$ref": "#/$defs/source_review_snapshot_owner_object"},
+        "source_option_version": {"$ref": "#/$defs/id"},
+        "status": {"const": "NEW_CURRENT_PREPARATION_UNISSUED_NOT_FROZEN_SOURCE02"},
+        "technical_evidence": {"$ref": "#/$defs/source_review_snapshot_owner_object"},
+        "unknowns_and_not_yet_verified": {"$ref": "#/$defs/source_review_snapshot_owner_object"}
+      },
+      "description": "Explicit caller-selected immutable review-snapshot wire shape. All thirty original top-level fields are closed; original draft/unknown/false facts remain unchanged. No actual material values, UUIDs or records are hard-coded. This snapshot never grants calculation or runtime qualification."
+    },
+    "source_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_slot_id",
+        "claim_limit",
+        "environment",
+        "external_dossier_policy",
+        "format_profile",
+        "lifecycle_service_cost_boundary",
+        "locked_internal_input",
+        "mode_id",
+        "object_grain",
+        "object_identity",
+        "schema_version"
+      ],
+      "properties": {
+        "canonical_slot_id": {
+          "$ref": "#/$defs/_c15"
+        },
+        "claim_limit": {
+          "$ref": "#/$defs/_c18"
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_identity",
+            "native_evidence",
+            "native_total_indicator",
+            "declared_reference_flow",
+            "factors",
+            "native_source_compliance",
+            "field_mapping_fact",
+            "fact_ref"
+          ],
+          "properties": {
+            "source_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "record_id",
+                "version",
+                "edition"
+              ],
+              "properties": {
+                "record_id": {
+                  "$ref": "#/$defs/_c15"
+                },
+                "version": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "edition": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "native_evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_pack",
+                "requested_url",
+                "final_url",
+                "record_index",
+                "raw_html"
+              ],
+              "properties": {
+                "evidence_pack": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "requested_url": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "final_url": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "record_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "raw_html": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "bytes",
+                    "sha256",
+                    "verification",
+                    "encoding"
+                  ],
+                  "properties": {
+                    "bytes": {
+                      "$ref": "#/$defs/_c19"
+                    },
+                    "sha256": {
+                      "$ref": "#/$defs/_c17"
+                    },
+                    "verification": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "encoding": {
+                      "$ref": "#/$defs/_c18"
+                    }
+                  }
+                }
+              }
+            },
+            "native_total_indicator": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method_uuid",
+                "name",
+                "method_resource_version",
+                "original_href",
+                "unit"
+              ],
+              "properties": {
+                "method_uuid": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "name": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "method_resource_version": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "original_href": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "unit": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "declared_reference_flow": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "value_lexical",
+                "unit",
+                "denominator_basis",
+                "native_observation",
+                "native_observation_ref"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "value_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "unit": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "denominator_basis": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "native_observation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name_original",
+                    "exchange_amount_lexical",
+                    "flow_unit_amount_lexical",
+                    "unit_original",
+                    "property_original",
+                    "amounts_observed_not_defaulted"
+                  ],
+                  "properties": {
+                    "name_original": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "exchange_amount_lexical": {
+                      "$ref": "#/$defs/_c13"
+                    },
+                    "flow_unit_amount_lexical": {
+                      "$ref": "#/$defs/_c13"
+                    },
+                    "unit_original": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "property_original": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "amounts_observed_not_defaulted": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "native_observation_ref": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "factors": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "module",
+                  "source_field",
+                  "original_value",
+                  "original_value_lexical",
+                  "display_lexical",
+                  "original_denominator",
+                  "basis",
+                  "normalized_value",
+                  "normalized_value_lexical",
+                  "normalized_indicator_unit",
+                  "other_module_or_subindicator_addition"
+                ],
+                "properties": {
+                  "module": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "source_field": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "original_value": {
+                    "type": "number"
+                  },
+                  "original_value_lexical": {
+                    "$ref": "#/$defs/_c13"
+                  },
+                  "display_lexical": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "original_denominator": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "value_lexical",
+                      "unit"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "value_lexical": {
+                        "$ref": "#/$defs/_c13"
+                      },
+                      "unit": {
+                        "$ref": "#/$defs/_c18"
+                      }
+                    }
+                  },
+                  "basis": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "normalized_value": {
+                    "type": "number"
+                  },
+                  "normalized_value_lexical": {
+                    "$ref": "#/$defs/_c13"
+                  },
+                  "normalized_indicator_unit": {
+                    "$ref": "#/$defs/_c18"
+                  },
+                  "other_module_or_subindicator_addition": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "native_source_compliance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "observed",
+                "ef_3_1_explicit",
+                "a2_explicit",
+                "ef_version_when_unstated"
+              ],
+              "properties": {
+                "observed": {
+                  "type": "array",
+                  "minItems": 0,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "name_original",
+                      "href_original"
+                    ],
+                    "properties": {
+                      "name_original": {
+                        "$ref": "#/$defs/_c18"
+                      },
+                      "href_original": {
+                        "$ref": "#/$defs/_c18"
+                      }
+                    }
+                  }
+                },
+                "ef_3_1_explicit": {
+                  "type": "boolean"
+                },
+                "a2_explicit": {
+                  "type": "boolean"
+                },
+                "ef_version_when_unstated": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "field_mapping_fact": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "unconditional_mixed_method_aggregation",
+                "total_channel",
+                "native_name_unit_and_method_preserved",
+                "unconditional_cross_method_comparison",
+                "gap",
+                "canonical_target"
+              ],
+              "properties": {
+                "unconditional_mixed_method_aggregation": {
+                  "$ref": "#/$defs/_c11"
+                },
+                "total_channel": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "native_name_unit_and_method_preserved": {
+                  "type": "boolean"
+                },
+                "unconditional_cross_method_comparison": {
+                  "type": "string",
+                  "minLength": 1,
+                  "enum": [
+                    "unproven"
+                  ]
+                },
+                "gap": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "canonical_target": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "fact_ref": {
+              "$ref": "#/$defs/_c18"
+            }
+          }
+        },
+        "external_dossier_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all_R2_alias_and_native_source_references",
+            "runtime_external_dossier_dereference_allowed",
+            "inline_scopes_or_explicit_typed_gaps_required",
+            "qualification_created"
+          ],
+          "properties": {
+            "all_R2_alias_and_native_source_references": {
+              "$ref": "#/$defs/_c18"
+            },
+            "runtime_external_dossier_dereference_allowed": {
+              "type": "boolean",
+              "const": false
+            },
+            "inline_scopes_or_explicit_typed_gaps_required": {
+              "type": "boolean"
+            },
+            "qualification_created": {
+              "type": "boolean"
+            }
+          }
+        },
+        "format_profile": {
+          "$ref": "#/$defs/_c6"
+        },
+        "lifecycle_service_cost_boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Path_A_excluded_scopes",
+            "exclusion_semantics",
+            "initial_installation_price",
+            "ENV_profile_calculates_initial_installation_price",
+            "Path_B"
+          ],
+          "properties": {
+            "Path_A_excluded_scopes": {
+              "$ref": "#/$defs/_c12"
+            },
+            "exclusion_semantics": {
+              "$ref": "#/$defs/_c18"
+            },
+            "initial_installation_price": {
+              "$ref": "#/$defs/_c18"
+            },
+            "ENV_profile_calculates_initial_installation_price": {
+              "type": "boolean",
+              "const": false
+            },
+            "Path_B": {
+              "$ref": "#/$defs/_c18"
+            }
+          }
+        },
+        "locked_internal_input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cost",
+            "cost_fact_ref",
+            "evidence_limit",
+            "fixed_selection_relation_ref",
+            "historical_application_ref",
+            "original_cost_pointer",
+            "original_record_option_version",
+            "original_record_pointer",
+            "original_source_descriptor",
+            "physical_reported_facts_ref",
+            "typed_gaps"
+          ],
+          "properties": {
+            "cost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "Bis_lexical",
+                "EP_lexical",
+                "Mittel_lexical",
+                "Von_lexical",
+                "excluded_scope",
+                "excluded_scope_ref",
+                "included_scope",
+                "no_double_count_rule",
+                "position",
+                "price_scope",
+                "price_selector",
+                "price_selector_source_label",
+                "price_unit",
+                "scope_evidence_rule",
+                "source_line",
+                "source_release",
+                "source_time",
+                "title_source_native",
+                "typed_unknown_scope",
+                "typed_unknown_scope_ref",
+                "vat_state"
+              ],
+              "properties": {
+                "Bis_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "EP_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "Mittel_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "Von_lexical": {
+                  "$ref": "#/$defs/_c13"
+                },
+                "excluded_scope": {
+                  "$ref": "#/$defs/_c2"
+                },
+                "excluded_scope_ref": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "included_scope": {
+                  "$ref": "#/$defs/_c2"
+                },
+                "no_double_count_rule": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "position": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "price_scope": {
+                  "$ref": "#/$defs/_c4"
+                },
+                "price_selector": {
+                  "type": "string",
+                  "minLength": 1,
+                  "const": "Mittel"
+                },
+                "price_selector_source_label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "enum": [
+                    "Mittel",
+                    "Mittel only"
+                  ]
+                },
+                "price_unit": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "scope_evidence_rule": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "source_line": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "source_release": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "source_time": {
+                  "$ref": "#/$defs/_c4"
+                },
+                "title_source_native": {
+                  "$ref": "#/$defs/_c3"
+                },
+                "typed_unknown_scope": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "minItems": 0,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "state"
+                        ],
+                        "properties": {
+                          "field": {
+                            "$ref": "#/$defs/_c18"
+                          },
+                          "reason": {
+                            "$ref": "#/$defs/_c18"
+                          },
+                          "source_display": {
+                            "$ref": "#/$defs/_c3"
+                          },
+                          "state": {
+                            "$ref": "#/$defs/_c18"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "H2",
+                        "SOC_applicability",
+                        "installed_vs_board_scope",
+                        "H1",
+                        "C4",
+                        "service_life_and_B4",
+                        "ENV_generic_applicability"
+                      ],
+                      "properties": {
+                        "H2": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "SOC_applicability": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "installed_vs_board_scope": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "H1": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "C4": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "service_life_and_B4": {
+                          "$ref": "#/$defs/_c18"
+                        },
+                        "ENV_generic_applicability": {
+                          "$ref": "#/$defs/_c18"
+                        }
+                      }
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 0,
+                      "items": {}
+                    }
+                  ]
+                },
+                "typed_unknown_scope_ref": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "vat_state": {
+                  "$ref": "#/$defs/_c3"
+                }
+              }
+            },
+            "cost_fact_ref": {
+              "$ref": "#/$defs/_c18"
+            },
+            "evidence_limit": {
+              "$ref": "#/$defs/_c18"
+            },
+            "fixed_selection_relation_ref": {
+              "$ref": "#/$defs/_c4"
+            },
+            "historical_application_ref": {
+              "$ref": "#/$defs/_c3"
+            },
+            "original_cost_pointer": {
+              "$ref": "#/$defs/_c3"
+            },
+            "original_record_option_version": {
+              "$ref": "#/$defs/_c18"
+            },
+            "original_record_pointer": {
+              "$ref": "#/$defs/_c18"
+            },
+            "original_source_descriptor": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "bytes": {
+                  "$ref": "#/$defs/_c19"
+                },
+                "only_admitted_pointer": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "path": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "role": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/_c17"
+                },
+                "verification": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "physical_reported_facts_inline": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "density",
+                "thermal_conductivity_W_per_mK",
+                "thickness_mm"
+              ],
+              "properties": {
+                "density": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "state"
+                  ],
+                  "properties": {
+                    "lower": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "point_value_assumed": {
+                      "type": "boolean"
+                    },
+                    "reason_code": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "state": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "unit": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "upper": {
+                      "$ref": "#/$defs/_c18"
+                    },
+                    "value": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "thermal_conductivity_W_per_mK": {
+                  "$ref": "#/$defs/_c18"
+                },
+                "thickness_mm": {
+                  "$ref": "#/$defs/_c18"
+                }
+              }
+            },
+            "physical_reported_facts_ref": {
+              "$ref": "#/$defs/_c4"
+            },
+            "typed_gaps": {
+              "$ref": "#/$defs/_c12"
+            }
+          }
+        },
+        "mode_id": {
+          "$ref": "#/$defs/_c5"
+        },
+        "object_grain": {
+          "$ref": "#/$defs/_c7"
+        },
+        "object_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "authority_namespace_id",
+            "permanent_object_id",
+            "option_version"
+          ],
+          "properties": {
+            "authority_namespace_id": {
+              "$ref": "#/$defs/_c16"
+            },
+            "permanent_object_id": {
+              "$ref": "#/$defs/_c16"
+            },
+            "option_version": {
+              "type": "string",
+              "const": "1.0.0"
+            }
+          }
+        },
+        "schema_version": {
+          "type": "string",
+          "const": "col-seven-static-member/0.2-source-candidate"
+        }
+      },
+      "description": "Frozen source-candidate member bytes. Origin labels remain unchanged. Static eligibility belongs only to separately reviewed formal wrappers; this payload never grants scientific consumption."
+    },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "object_identity",
+        "canonical_slot_id",
+        "source_payload",
+        "specification_ref",
+        "review_ref",
+        "publication_state",
+        "scientific_use_allowed",
+        "runtime_source_dossier_dereference_allowed",
+        "physical_specification"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-member/1.1"
+        },
+        "file_role": {
+          "const": "member"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "object_identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "canonical_slot_id": {
+          "$ref": "#/$defs/slot_id"
+        },
+        "source_payload": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "publication_state": {
+          "const": "construction_owner_reviewed_static_release_member"
+        },
+        "scientific_use_allowed": {
+          "const": false
+        },
+        "runtime_source_dossier_dereference_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        },
+        "physical_specification": {
+          "$ref": "#/$defs/physical_specification"
+        },
+        "review_ref": {
+          "$ref": "#/$defs/file_ref"
+        }
+      }
+    },
+    "format_interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "producer_domain",
+        "producer_commit",
+        "database_version",
+        "case_profile",
+        "canonical_catalogue",
+        "canonical_slot_count",
+        "member_count",
+        "covered_slot_count",
+        "covered_canonical_slot_ids",
+        "subjects",
+        "static_issuance_requires_project_uses",
+        "project_instances_or_quantities_included",
+        "source_payload_semantics",
+        "price_selector",
+        "Path_A_excluded_cost_scopes",
+        "missing_value_policy",
+        "scientific_use_allowed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-format-interface/1.1"
+        },
+        "file_role": {
+          "const": "format_interface"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer_domain": {
+          "const": "construction_options_library"
+        },
+        "producer_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "database_version": {
+          "$ref": "#/$defs/id"
+        },
+        "case_profile": {
+          "enum": [
+            "declared_static_material_set",
+            "seven_static_7_objects_4_slots"
+          ]
+        },
+        "canonical_catalogue": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "canonical_slot_count": {
+          "const": 20
+        },
+        "member_count": {
+          "$ref": "#/$defs/member_count"
+        },
+        "covered_slot_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "covered_canonical_slot_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/slot_id"
+          },
+          "uniqueItems": true
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/subject"
+          }
+        },
+        "static_issuance_requires_project_uses": {
+          "const": false
+        },
+        "project_instances_or_quantities_included": {
+          "const": false
+        },
+        "source_payload_semantics": {
+          "enum": [
+            "frozen_source_candidate_origin_preserved_not_scientific_permission",
+            "frozen_review_snapshot_origin_preserved_not_scientific_permission"
+          ]
+        },
+        "price_selector": {
+          "const": "Mittel"
+        },
+        "Path_A_excluded_cost_scopes": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "maintenance"
+            },
+            {
+              "const": "repair"
+            },
+            {
+              "const": "replacement"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "missing_value_policy": {
+          "const": "typed_unknown_never_zero"
+        },
+        "scientific_use_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "case_profile": {
+                "const": "seven_static_7_objects_4_slots"
+              }
+            },
+            "required": [
+              "case_profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "member_count": {
+                "const": 7
+              },
+              "covered_slot_count": {
+                "const": 4
+              },
+              "subjects": {
+                "minItems": 7,
+                "maxItems": 7
+              },
+              "covered_canonical_slot_ids": {
+                "minItems": 4,
+                "maxItems": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    "owner_review": {
+      "$ref": "urn:structure:unified-owner-review:1.0"
+    },
+    "nonrevocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "record_id",
+        "issuer",
+        "specification_ref",
+        "subjects",
+        "status",
+        "registry_id",
+        "registry_sequence",
+        "supersedes_record_sha256",
+        "validity_scope",
+        "scientific_clock_binding_created"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-nonrevocation/1.1"
+        },
+        "file_role": {
+          "const": "nonrevocation"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "record_id": {
+          "$ref": "#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "#/$defs/issuer"
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/subject"
+          }
+        },
+        "status": {
+          "const": "nonrevoked"
+        },
+        "registry_id": {
+          "$ref": "#/$defs/id"
+        },
+        "registry_sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "supersedes_record_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validity_scope": {
+          "const": "exact_static_intake_transaction_only"
+        },
+        "scientific_clock_binding_created": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "index_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "object_identity",
+        "canonical_slot_id",
+        "member",
+        "source_payload",
+        "physical_specification"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/id"
+        },
+        "object_identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "canonical_slot_id": {
+          "$ref": "#/$defs/slot_id"
+        },
+        "member": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "source_payload": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "physical_specification": {
+          "$ref": "#/$defs/physical_specification"
+        }
+      }
+    },
+    "member_index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "producer_commit",
+        "specification_ref",
+        "member_count",
+        "covered_canonical_slot_ids",
+        "members",
+        "member_set_sha256"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-member-index/1.1"
+        },
+        "file_role": {
+          "const": "member_index"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "member_count": {
+          "$ref": "#/$defs/member_count"
+        },
+        "covered_canonical_slot_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/slot_id"
+          },
+          "uniqueItems": true
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/index_entry"
+          }
+        },
+        "member_set_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "scientific_projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "specification_ref",
+        "records",
+        "cross_method_comparison",
+        "mixed_method_aggregation",
+        "scientific_origin_admission_created",
+        "calculation_consumption_allowed",
+        "runtime_source_dossier_dereference_allowed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-scientific-projection/1.1"
+        },
+        "file_role": {
+          "const": "scientific_projection"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "object_identity",
+              "canonical_slot_id",
+              "source_payload",
+              "scientific_subject_pointer",
+              "scientific_subject_sha256",
+              "physical_specification"
+            ],
+            "properties": {
+              "object_identity": {
+                "$ref": "#/$defs/identity"
+              },
+              "canonical_slot_id": {
+                "$ref": "#/$defs/slot_id"
+              },
+              "source_payload": {
+                "$ref": "#/$defs/file_ref"
+              },
+              "scientific_subject_pointer": {
+                "const": "/environment"
+              },
+              "scientific_subject_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "physical_specification": {
+                "$ref": "#/$defs/physical_specification"
+              }
+            }
+          }
+        },
+        "cross_method_comparison": {
+          "const": "UNPROVEN"
+        },
+        "mixed_method_aggregation": {
+          "const": "typed_unavailable"
+        },
+        "scientific_origin_admission_created": {
+          "const": false
+        },
+        "calculation_consumption_allowed": {
+          "const": false
+        },
+        "runtime_source_dossier_dereference_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "artifact_descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_role",
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "file_role": {
+          "enum": [
+            "source_payload",
+            "member",
+            "format_interface",
+            "owner_review",
+            "nonrevocation",
+            "member_index",
+            "scientific_projection",
+            "physical_subject"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "bytes": {
+          "$ref": "#/$defs/byte_count"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "release_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "producer_domain",
+        "producer_commit",
+        "database_version",
+        "case_profile",
+        "specification_ref",
+        "member_index",
+        "scientific_projection",
+        "nonrevocation",
+        "member_count",
+        "covered_slot_count",
+        "covered_canonical_slot_ids",
+        "member_set_sha256",
+        "artifacts",
+        "publication_state",
+        "formal_release_issued",
+        "static_receive_allowed",
+        "calculation_consumption_allowed",
+        "scientific_origin_admission_created",
+        "claim_ceiling",
+        "issuer"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-release-manifest/1.1"
+        },
+        "file_role": {
+          "const": "release_manifest"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer_domain": {
+          "const": "construction_options_library"
+        },
+        "producer_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "database_version": {
+          "$ref": "#/$defs/id"
+        },
+        "case_profile": {
+          "enum": [
+            "declared_static_material_set",
+            "seven_static_7_objects_4_slots"
+          ]
+        },
+        "specification_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "member_index": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "scientific_projection": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "nonrevocation": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "member_count": {
+          "$ref": "#/$defs/member_count"
+        },
+        "covered_slot_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "covered_canonical_slot_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/slot_id"
+          },
+          "uniqueItems": true
+        },
+        "member_set_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact_descriptor"
+          }
+        },
+        "publication_state": {
+          "const": "construction_owner_reviewed_immutable_static_release"
+        },
+        "formal_release_issued": {
+          "const": true
+        },
+        "static_receive_allowed": {
+          "const": true
+        },
+        "calculation_consumption_allowed": {
+          "const": false
+        },
+        "scientific_origin_admission_created": {
+          "const": false
+        },
+        "claim_ceiling": {
+          "const": "formal_static_material_library_release_only_no_project_binding_calculation_result_or_recommendation"
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "#/$defs/issuer"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "case_profile": {
+                "const": "seven_static_7_objects_4_slots"
+              }
+            },
+            "required": [
+              "case_profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "member_count": {
+                "const": 7
+              },
+              "covered_slot_count": {
+                "const": 4
+              },
+              "covered_canonical_slot_ids": {
+                "minItems": 4,
+                "maxItems": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    "release_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "profile",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "producer_domain",
+        "producer_commit",
+        "source_manifest_schema_version",
+        "source_manifest",
+        "source_index",
+        "member_count",
+        "member_set_sha256",
+        "fixture_only",
+        "publication_state",
+        "static_receive_allowed",
+        "calculation_consumption_allowed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-mode-release-envelope/1.2"
+        },
+        "file_role": {
+          "const": "release_envelope"
+        },
+        "profile": {
+          "const": "formal_static_material_release/1.1"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer_domain": {
+          "const": "construction_options_library"
+        },
+        "producer_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "source_manifest_schema_version": {
+          "const": "construction-static-material-release-manifest/1.1"
+        },
+        "source_manifest": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "source_index": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "member_count": {
+          "$ref": "#/$defs/member_count"
+        },
+        "member_set_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "fixture_only": {
+          "const": false
+        },
+        "publication_state": {
+          "const": "construction_owner_reviewed_immutable_static_release"
+        },
+        "static_receive_allowed": {
+          "const": true
+        },
+        "calculation_consumption_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "file_role",
+        "mode_id",
+        "release_id",
+        "release_subject_id",
+        "release_subject_version",
+        "issuer",
+        "release_envelope",
+        "custody_commit",
+        "artifacts",
+        "nonrevocation",
+        "registry_id",
+        "registry_sequence",
+        "status",
+        "scientific_use_allowed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-static-material-registration/1.1"
+        },
+        "file_role": {
+          "const": "registration"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "release_id": {
+          "$ref": "#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "#/$defs/issuer"
+        },
+        "release_envelope": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "custody_commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "bytes",
+              "sha256",
+              "git_blob"
+            ],
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "bytes": {
+                "$ref": "#/$defs/byte_count"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "git_blob": {
+                "$ref": "#/$defs/git_oid"
+              }
+            }
+          }
+        },
+        "nonrevocation": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "registry_id": {
+          "$ref": "#/$defs/id"
+        },
+        "registry_sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "const": "registered_for_exact_static_intake"
+        },
+        "scientific_use_allowed": {
+          "const": false
+        },
+        "release_subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release_subject_version": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "physical_specification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specification_id",
+        "specification_version",
+        "physical_subject_sha256",
+        "physical_subject",
+        "subject_pointer",
+        "canonicalization"
+      ],
+      "properties": {
+        "specification_id": {
+          "$ref": "#/$defs/id"
+        },
+        "specification_version": {
+          "$ref": "#/$defs/id"
+        },
+        "physical_subject_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "physical_subject": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "subject_pointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+        },
+        "canonicalization": {
+          "const": "canonical_json_utf8_sort_keys_compact_no_bom_single_lf"
+        }
+      }
+    }
+  }
+}

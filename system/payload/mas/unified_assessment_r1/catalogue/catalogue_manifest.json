@@ -1,0 +1,8 @@
+{
+  "schema_version": "mas-unified-catalogue-install-manifest/1.0",
+  "catalogue": {
+    "path": "selected_catalogue.json",
+    "bytes": 4695,
+    "sha256": "afd9c3a9b179746dc979304a30b12f76ccb8bb33a851977fda46290739be938f"
+  }
+}

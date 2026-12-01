@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:structure:material-mode-common-base:1.0",
+  "title": "Immutable same-Mode static wrapper, no scientific admission",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/manifest"
+    },
+    {
+      "$ref": "#/$defs/index"
+    },
+    {
+      "$ref": "#/$defs/member"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*[\\\\:\\u0000-\\u001f])[^/]+(?:/[^/]+)*$"
+    },
+    "pointer": {
+      "type": "string",
+      "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+    },
+    "slot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_namespace_id",
+        "permanent_object_id",
+        "option_version"
+      ],
+      "properties": {
+        "authority_namespace_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "permanent_object_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "option_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "file_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "value_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "json_pointer"
+      ],
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "json_pointer": {
+          "$ref": "#/$defs/pointer"
+        }
+      }
+    },
+    "field_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field_id",
+        "value_ref",
+        "permitted_use_refs"
+      ],
+      "properties": {
+        "field_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value_ref": {
+          "$ref": "#/$defs/value_ref"
+        },
+        "permitted_use_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/value_ref"
+          }
+        },
+        "applicability_limit_refs": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/value_ref"
+          }
+        }
+      }
+    },
+    "facet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "field_bindings",
+        "reason"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "available",
+            "unknown",
+            "not_assessed",
+            "not_applicable"
+          ]
+        },
+        "field_bindings": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/field_binding"
+          }
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "field_bindings": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "unknown",
+                  "not_assessed",
+                  "not_applicable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "field_bindings": {
+                "maxItems": 0
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "facets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "physical",
+        "environment",
+        "service_life",
+        "initial_cost",
+        "social"
+      ],
+      "properties": {
+        "physical": {
+          "$ref": "#/$defs/facet"
+        },
+        "environment": {
+          "$ref": "#/$defs/facet"
+        },
+        "service_life": {
+          "$ref": "#/$defs/facet"
+        },
+        "initial_cost": {
+          "$ref": "#/$defs/facet"
+        },
+        "social": {
+          "$ref": "#/$defs/facet"
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "package_family",
+        "mode_id",
+        "package_id",
+        "package_version",
+        "release_id",
+        "database_version",
+        "producer_domain",
+        "index_ref",
+        "files",
+        "original_release_refs",
+        "nonrevocation_refs",
+        "calculation_admission_created",
+        "claim_ceiling"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-material-mode-common-base-manifest/1.0"
+        },
+        "package_family": {
+          "const": "material_mode_common_base_source_package"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "package_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "package_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "database_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producer_domain": {
+          "const": "construction_options_library"
+        },
+        "index_ref": {
+          "$ref": "#/$defs/file_ref"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file_ref"
+          }
+        },
+        "original_release_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file_ref"
+          }
+        },
+        "nonrevocation_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file_ref"
+          }
+        },
+        "calculation_admission_created": {
+          "const": false
+        },
+        "claim_ceiling": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "package_family",
+        "mode_id",
+        "package_id",
+        "package_version",
+        "release_id",
+        "database_version",
+        "members"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-material-mode-common-base-index/1.0"
+        },
+        "package_family": {
+          "const": "material_mode_common_base_source_package"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "package_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "package_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "database_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "object_identity",
+              "canonical_slot_id",
+              "member_ref"
+            ],
+            "properties": {
+              "object_identity": {
+                "$ref": "#/$defs/identity"
+              },
+              "canonical_slot_id": {
+                "$ref": "#/$defs/slot"
+              },
+              "member_ref": {
+                "$ref": "#/$defs/file_ref"
+              }
+            }
+          }
+        }
+      }
+    },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "package_family",
+        "mode_id",
+        "package_id",
+        "package_version",
+        "release_id",
+        "database_version",
+        "object_identity",
+        "canonical_slot_id",
+        "facets",
+        "original_release_refs",
+        "original_member_refs",
+        "original_profile_refs",
+        "original_review_refs",
+        "calculation_admission_created",
+        "claim_ceiling"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "construction-material-mode-common-base-member/1.0"
+        },
+        "package_family": {
+          "const": "material_mode_common_base_source_package"
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "package_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "package_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "database_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "canonical_slot_id": {
+          "$ref": "#/$defs/slot"
+        },
+        "facets": {
+          "$ref": "#/$defs/facets"
+        },
+        "original_release_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file_ref"
+          }
+        },
+        "original_member_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file_ref"
+          }
+        },
+        "original_profile_refs": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/file_ref"
+          }
+        },
+        "original_review_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file_ref"
+          }
+        },
+        "calculation_admission_created": {
+          "const": false
+        },
+        "claim_ceiling": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

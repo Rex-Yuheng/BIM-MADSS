@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the accompanying master's thesis."
+title: "BIM-MADSS: BIM-integrated multi-agent decision support system for sustainability"
+type: software
+authors:
+  - family-names: Xue
+    given-names: Yuheng
+repository-code: "https://github.com/Rex-Yuheng/BIM-MADSS"
+license: MIT
+date-released: 2026-11-27
+keywords:
+  - BIM
+  - multi-agent system
+  - life cycle assessment
+  - life cycle costing
+  - early design
+  - decision support

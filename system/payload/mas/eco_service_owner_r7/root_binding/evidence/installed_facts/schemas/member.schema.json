@@ -1,0 +1,844 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "col-material-mode-installed-service-cost-facts/1.0-source-candidate"
+    },
+    "family": {
+      "const": "material_mode_installed_service_cost_facts"
+    },
+    "mode_id": {
+      "const": "material_mode"
+    },
+    "workflow_path": {
+      "const": "path_b"
+    },
+    "database_version": {
+      "const": "1.0.0"
+    },
+    "member_record_id": {
+      "enum": [
+        "M-EW-CORE-001",
+        "M-EW-EXTF-001",
+        "M-EW-INSL-001",
+        "M-EW-INTF-001"
+      ]
+    },
+    "canonical_slot_id": {
+      "enum": [
+        "external_wall_core_structure",
+        "external_wall_exterior_finish",
+        "external_wall_insulation",
+        "external_wall_interior_finish"
+      ]
+    },
+    "object_identity": {
+      "type": "object",
+      "properties": {
+        "authority_namespace_id": {
+          "const": "kit-col-base-v1"
+        },
+        "option_version": {
+          "const": "1.0.0"
+        },
+        "permanent_object_id": {
+          "enum": [
+            "M-EW-CORE-001",
+            "M-EW-EXTF-001",
+            "M-EW-INSL-001",
+            "M-EW-INTF-001"
+          ]
+        }
+      },
+      "required": [
+        "authority_namespace_id",
+        "option_version",
+        "permanent_object_id"
+      ],
+      "additionalProperties": false
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "source_type": {
+          "const": "SIRADOS"
+        },
+        "source_position": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount_field": {
+          "const": "Mittel"
+        },
+        "amount_lexeme": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "amount_origin": {
+          "const": "original_full_installed_service_Mittel_no_EP_reconstruction"
+        },
+        "native_unit": {
+          "const": "m2"
+        },
+        "currency": {
+          "const": "EUR"
+        },
+        "tax_basis": {
+          "const": "net_excluding_MwSt"
+        },
+        "tax_basis_origin": {
+          "const": "existing_adopted_NET_policy_not_source_image_literal"
+        },
+        "price_date_or_year": {
+          "type": "string",
+          "minLength": 1
+        },
+        "included_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "excluded_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unknown_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "permitted_use": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "functional_trial_initial_installation",
+              "initial_installed_C0_basis_for_existing_maintenance_sensitivity"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "access_inclusion_state": {
+          "enum": [
+            "explicitly_excluded",
+            "not_explicitly_stated_in_reviewed_installation_scope"
+          ]
+        },
+        "original_source_scope_limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "source_type",
+        "source_position",
+        "amount_field",
+        "amount_lexeme",
+        "amount_origin",
+        "native_unit",
+        "currency",
+        "tax_basis",
+        "tax_basis_origin",
+        "price_date_or_year",
+        "included_scopes",
+        "excluded_scopes",
+        "unknown_scopes",
+        "permitted_use",
+        "access_inclusion_state",
+        "original_source_scope_limits"
+      ],
+      "additionalProperties": false
+    },
+    "facts_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_field_pointers": {
+      "type": "object",
+      "properties": {
+        "native_unit": {
+          "const": "/facts/native_unit"
+        },
+        "amount": {
+          "const": "/facts/amount_lexeme"
+        },
+        "included_scopes": {
+          "const": "/facts/included_scopes"
+        },
+        "permitted_use": {
+          "const": "/facts/permitted_use"
+        },
+        "source_price_context": {
+          "const": "/facts/price_date_or_year"
+        }
+      },
+      "required": [
+        "native_unit",
+        "amount",
+        "included_scopes",
+        "permitted_use",
+        "source_price_context"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "original_record": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "git_blob"
+                },
+                "repository": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "commit": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                },
+                "relative_path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "blob": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "kind",
+                "repository",
+                "commit",
+                "relative_path",
+                "blob",
+                "bytes",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "file"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "kind",
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "original_record_cost_pointer": {
+          "const": "/current_installed_service_cost"
+        },
+        "current_frozen_source_profile": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "original_review_subject": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "git_blob"
+            },
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "relative_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "blob": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "kind",
+            "repository",
+            "commit",
+            "relative_path",
+            "blob",
+            "bytes",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "original_final_review": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "git_blob"
+            },
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "relative_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "blob": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "kind",
+            "repository",
+            "commit",
+            "relative_path",
+            "blob",
+            "bytes",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "original_review_coverage": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "git_blob"
+            },
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "relative_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "blob": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "kind",
+            "repository",
+            "commit",
+            "relative_path",
+            "blob",
+            "bytes",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "original_review_subject_material_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_review_cost_field_pointers": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_context": {
+              "type": "string",
+              "minLength": 1
+            },
+            "included_scopes": {
+              "type": "string",
+              "minLength": 1
+            },
+            "excluded_scopes": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tax_basis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit_format": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "amount",
+            "source_context",
+            "included_scopes",
+            "excluded_scopes",
+            "tax_basis",
+            "unit_format"
+          ],
+          "additionalProperties": false
+        },
+        "original_source_image_pin": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "original_record",
+        "original_record_cost_pointer",
+        "current_frozen_source_profile",
+        "original_review_subject",
+        "original_final_review",
+        "original_review_coverage",
+        "original_review_subject_material_pointer",
+        "original_review_cost_field_pointers",
+        "original_source_image_pin"
+      ],
+      "additionalProperties": false
+    },
+    "review_binding": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "const": "existing_scoped_human_cost_review_reused_with_new_signed_functional_use"
+        },
+        "original_review_id": {
+          "const": "FL02-MATERIAL-INPUT-COMMON-REVIEW-20261006-R1"
+        },
+        "original_review_decision": {
+          "const": "accepted_with_declared_limits"
+        },
+        "unchanged_cost_fields_verified": {
+          "const": true
+        },
+        "whole_record_review_migrated": {
+          "const": false
+        },
+        "new_functional_use_signature_ref": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "technical_fit_claimed": {
+          "const": false
+        }
+      },
+      "required": [
+        "state",
+        "original_review_id",
+        "original_review_decision",
+        "unchanged_cost_fields_verified",
+        "whole_record_review_migrated",
+        "new_functional_use_signature_ref",
+        "technical_fit_claimed"
+      ],
+      "additionalProperties": false
+    },
+    "release_binding": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "unissued",
+            "issued"
+          ]
+        },
+        "release_id": {
+          "const": "COL-ECO-INSTALLED-FOUR-CURRENT-1.0-R1"
+        },
+        "producer_domain": {
+          "const": "construction_options_library"
+        },
+        "producer_commit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "member_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace_contract_id": {
+          "const": "structure-mode-release-namespace-1.2.0"
+        }
+      },
+      "required": [
+        "state",
+        "release_id",
+        "producer_domain",
+        "producer_commit",
+        "member_path",
+        "namespace_contract_id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "issued"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "producer_commit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "fixture_only": {
+      "const": false
+    },
+    "formal_readiness_claimed": {
+      "const": false
+    },
+    "runtime_external_dossier_dereference_allowed": {
+      "const": false
+    },
+    "raw_whole_record_transfer_to_MAS": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "family",
+    "mode_id",
+    "workflow_path",
+    "database_version",
+    "member_record_id",
+    "canonical_slot_id",
+    "object_identity",
+    "facts",
+    "facts_sha256",
+    "source_field_pointers",
+    "provenance",
+    "review_binding",
+    "release_binding",
+    "fixture_only",
+    "formal_readiness_claimed",
+    "runtime_external_dossier_dereference_allowed",
+    "raw_whole_record_transfer_to_MAS"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:col:source-candidate:installed-service-cost-facts:member:1.0",
+  "$comment": "One exact authorized frozen-four-material functional trial only. New independent cost-fact family; no service1.1 or fixed-slot schema changes. Source-candidate labels alone grant no authority.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "member_record_id": {
+            "const": "M-EW-CORE-001"
+          }
+        },
+        "required": [
+          "member_record_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "canonical_slot_id": {
+            "const": "external_wall_core_structure"
+          },
+          "object_identity": {
+            "properties": {
+              "permanent_object_id": {
+                "const": "M-EW-CORE-001"
+              }
+            }
+          },
+          "facts": {
+            "properties": {
+              "source_position": {
+                "const": "1.012.2.25.300"
+              },
+              "amount_lexeme": {
+                "const": "158"
+              },
+              "price_date_or_year": {
+                "const": "LIVE 07/26"
+              }
+            }
+          },
+          "release_binding": {
+            "properties": {
+              "member_path": {
+                "const": "members/M-EW-CORE-001.json"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "member_record_id": {
+            "const": "M-EW-EXTF-001"
+          }
+        },
+        "required": [
+          "member_record_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "canonical_slot_id": {
+            "const": "external_wall_exterior_finish"
+          },
+          "object_identity": {
+            "properties": {
+              "permanent_object_id": {
+                "const": "M-EW-EXTF-001"
+              }
+            }
+          },
+          "facts": {
+            "properties": {
+              "source_position": {
+                "const": "1.023.1.33.070"
+              },
+              "amount_lexeme": {
+                "const": "28.2"
+              },
+              "price_date_or_year": {
+                "const": "LIVE 07/26"
+              }
+            }
+          },
+          "release_binding": {
+            "properties": {
+              "member_path": {
+                "const": "members/M-EW-EXTF-001.json"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "member_record_id": {
+            "const": "M-EW-INSL-001"
+          }
+        },
+        "required": [
+          "member_record_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "canonical_slot_id": {
+            "const": "external_wall_insulation"
+          },
+          "object_identity": {
+            "properties": {
+              "permanent_object_id": {
+                "const": "M-EW-INSL-001"
+              }
+            }
+          },
+          "facts": {
+            "properties": {
+              "source_position": {
+                "const": "1.023.2.23.050"
+              },
+              "amount_lexeme": {
+                "const": "78.8"
+              },
+              "price_date_or_year": {
+                "const": "LIVE 07/26"
+              }
+            }
+          },
+          "release_binding": {
+            "properties": {
+              "member_path": {
+                "const": "members/M-EW-INSL-001.json"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "member_record_id": {
+            "const": "M-EW-INTF-001"
+          }
+        },
+        "required": [
+          "member_record_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "canonical_slot_id": {
+            "const": "external_wall_interior_finish"
+          },
+          "object_identity": {
+            "properties": {
+              "permanent_object_id": {
+                "const": "M-EW-INTF-001"
+              }
+            }
+          },
+          "facts": {
+            "properties": {
+              "source_position": {
+                "const": "1.023.1.55.010"
+              },
+              "amount_lexeme": {
+                "const": "19"
+              },
+              "price_date_or_year": {
+                "const": "LIVE 07/26"
+              }
+            }
+          },
+          "release_binding": {
+            "properties": {
+              "member_path": {
+                "const": "members/M-EW-INTF-001.json"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evidence_pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "record_id",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_sha256",
+    "input_sha256",
+    "shared_input_sha256",
+    "session_sha256",
+    "ENV_result_sha256",
+    "source_manifest_sha256",
+    "schema_version",
+    "owner",
+    "status",
+    "operation_id",
+    "job_id",
+    "result_id",
+    "scope",
+    "method_binding",
+    "current_binding",
+    "claim_scope",
+    "inner_result_role",
+    "accepted_record"
+  ],
+  "properties": {
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "shared_input_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "session_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "ENV_result_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "mode_session_id",
+        "component_id",
+        "mode_id",
+        "path_id"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode_session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "component_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "method_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method_id",
+        "method_version",
+        "method_sha256",
+        "acceptance_record_sha256"
+      ],
+      "properties": {
+        "method_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "acceptance_record_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "current_binding": {
+      "type": "object"
+    },
+    "claim_scope": {
+      "type": "object"
+    },
+    "inner_result_role": {
+      "const": "deterministic_calculation_trace"
+    },
+    "accepted_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "schema_version": {
+          "const": "mas-env-owner-execution/1.0-source-candidate"
+        },
+        "owner": {
+          "const": "ENV"
+        },
+        "status": {
+          "const": "owner_executed"
+        }
+      }
+    },
+    {
+      "properties": {
+        "schema_version": {
+          "const": "mas-env-owner-execution-fixture/1.0"
+        },
+        "owner": {
+          "const": "VERIFY_SYNTHETIC_ENV"
+        },
+        "status": {
+          "const": "fixture_only_not_admitted"
+        }
+      }
+    }
+  ]
+}

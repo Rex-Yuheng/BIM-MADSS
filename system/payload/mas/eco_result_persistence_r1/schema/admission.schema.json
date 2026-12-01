@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact Root admission for saving one historical ECO observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "admission_id", "state", "issuer", "consumer", "base_registration_ref", "base_nonrevocation_ref", "owner_store_identity", "observation", "permitted_operations", "fixture_only", "scientific_admission_created", "authority_activated", "new_calculation_authorized"],
+  "properties": {
+    "schema_version": {"enum": ["structure-exact-eco-result-persistence-admission/1.0", "structure-exact-eco-result-persistence-admission/1.1"]},
+    "historical_binding": {"const": {
+      "admission_ref": {"path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/eco_execution_r7/persistence_r1/root_binding/ROOT_ECO_RESULT_PERSISTENCE_ADMISSION_R1.json", "bytes": 30393, "sha256": "8ba7365ade2269bef5145da2995d1db659a91c194578fb97a8dd7345777b0bf7"},
+      "delivery_ref": {"path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/eco_execution_r7/persistence_r1/root_binding/ROOT_ECO_RESULT_PERSISTENCE_DELIVERY_R1.json", "bytes": 7273, "sha256": "cbb334e9c13db26e454254a21875f98f4508946cc25c3c5905fa15011e0cecdd"},
+      "acceptance_ref": {"path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/eco_execution_r7/persistence_r1/root_binding/ACCEPTED_ROOT_ECO_RESULT_PERSISTENCE_R1.json", "bytes": 1048, "sha256": "81498af092b2f849d9e6e8f4477cbe3443eb41f1f2508fe265532867256925b4"}
+    }},
+    "admission_id": {"const": "ROOT-ECO-RESULT-PERSISTENCE-R5-20261011-R1"},
+    "state": {"const": "active_not_revoked_scoped_persistence_only"},
+    "issuer": {"type": "object", "additionalProperties": false, "required": ["domain", "thread_id", "role"], "properties": {"domain": {"const": "structure"}, "thread_id": {"const": "01a1231f-0068-7a00-b17e-4a00e7dd78ff"}, "role": {"const": "original_root"}}},
+    "consumer": {"type": "object", "additionalProperties": false, "required": ["domain", "thread_id", "source"], "properties": {"domain": {"const": "multi_agent_system"}, "thread_id": {"const": "01a1231f-1198-7da1-8706-848a8a19423c"}, "source": {"$ref": "#/$defs/projection"}}},
+    "base_registration_ref": {"$ref": "#/$defs/pin"},
+    "base_nonrevocation_ref": {"$ref": "#/$defs/pin"},
+    "owner_store_identity": {"$ref": "#/$defs/owner"},
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["result_ref", "project_context_ref", "freeze_read_ref", "dispatch_record_ref", "final_delivery_ref", "freeze_id", "saved_freeze_record_sha256", "project_context_id", "run_id", "observed_at", "result_status", "claim_ceiling"],
+      "properties": {
+        "result_ref": {"$ref": "#/$defs/pin"}, "project_context_ref": {"$ref": "#/$defs/pin"}, "freeze_read_ref": {"$ref": "#/$defs/pin"},
+        "dispatch_record_ref": {"$ref": "#/$defs/pin"}, "final_delivery_ref": {"$ref": "#/$defs/pin"},
+        "freeze_id": {"$ref": "#/$defs/sha"}, "saved_freeze_record_sha256": {"$ref": "#/$defs/sha"},
+        "project_context_id": {"type": "string", "pattern": "^project-context-sha256:[a-f0-9]{64}$"},
+        "run_id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,160}$"}, "observed_at": {"type": "string", "minLength": 1},
+        "result_status": {"const": "partial"}, "claim_ceiling": {"const": "scoped_wall_service_cost_plan_not_building_LCC_or_selection"}
+      }
+    },
+    "permitted_operations": {"const": ["save_original_eco_observation", "read_original_eco_observation"]},
+    "fixture_only": {"const": false}, "scientific_admission_created": {"const": false},
+    "authority_activated": {"const": false}, "new_calculation_authorized": {"const": false}
+  },
+  "allOf": [{"if": {"properties": {"schema_version": {"const": "structure-exact-eco-result-persistence-admission/1.1"}}},
+    "then": {"required": ["historical_binding"]}, "else": {"not": {"required": ["historical_binding"]}}}],
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "pin": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/sha"}}},
+    "scope": {"type": "object", "additionalProperties": false, "required": ["case_id", "component_id", "mode_session_id", "mode_id", "path_id"], "properties": {"case_id": {"type": "string", "minLength": 1}, "component_id": {"type": "string", "minLength": 1}, "mode_session_id": {"type": "string", "minLength": 1}, "mode_id": {"const": "material_mode"}, "path_id": {"const": "Path_A"}}},
+    "owner": {"type": "object", "additionalProperties": false, "required": ["project_id", "owner_scope", "project_scope_sha256", "database_path", "device", "inode"], "properties": {"project_id": {"type": "string", "minLength": 1}, "owner_scope": {"$ref": "#/$defs/scope"}, "project_scope_sha256": {"$ref": "#/$defs/sha"}, "database_path": {"type": "string", "minLength": 1}, "device": {"type": "integer", "minimum": 0}, "inode": {"type": "integer", "minimum": 0}}},
+    "member": {"type": "object", "additionalProperties": false, "required": ["source_path", "installed_relative_to_workspace", "git_blob", "bytes", "sha256"], "properties": {"source_path": {"type": "string", "minLength": 1}, "installed_relative_to_workspace": {"type": "string", "minLength": 1}, "git_blob": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "bytes": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/sha"}}},
+    "projection": {"type": "object", "additionalProperties": false, "required": ["commit", "tree", "members"], "properties": {"commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "tree": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "members": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/member"}}}}
+  }
+}

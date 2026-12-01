@@ -1,0 +1,27 @@
+{
+  "clean_PC_test": "NOT_PERFORMED",
+  "dotnet_scope": "Microsoft.WindowsDesktop.App x64 stable10.0; minimum comes from selected MAS.runtimeconfig.json",
+  "official_documentation": [
+    "https://learn.microsoft.com/en-us/dotnet/core/install/windows",
+    "https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution"
+  ],
+  "packages": [
+    {
+      "bytes": 60035296,
+      "kind": "dotnet",
+      "relative_path": "prerequisites/windowsdesktop-runtime-10.0.14-win-x64.exe",
+      "sha256": "91c2795a7b1e2480caa83fce9514dc2e2d21e277d9a297311faba6040bad7330",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.14/windowsdesktop-runtime-10.0.14-win-x64.exe"
+    },
+    {
+      "bytes": 1888976,
+      "kind": "webview2",
+      "relative_path": "prerequisites/MicrosoftEdgeWebview2Setup.exe",
+      "sha256": "00c6e5a7413c37753bb92e176539dbf691a101846a622e00a9faec3f23e2816b",
+      "url": "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
+    }
+  ],
+  "schema_version": "mas-desktop-installer-prerequisites/1.0",
+  "webview2_bootstrapper_network_required_when_runtime_missing": true,
+  "webview2_scope": "Microsoft Edge WebView2 Evergreen Runtime; Edge Stable is not a fallback"
+}

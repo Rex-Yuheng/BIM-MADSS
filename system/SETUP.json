@@ -1,0 +1,41 @@
+{
+  "configuration_refs": {
+    "deployment": {
+      "bytes": 939,
+      "relative_path": "standalone_r1/deployment.json",
+      "sha256": "a683b40ac6cc8b2798c73f6aab29c622cfce35ce99e10fdc0b4e6bee9c4a8b8e"
+    },
+    "lifecycle_profile": {
+      "bytes": 183272,
+      "relative_path": "standalone_r1/installation_lifecycle_profile.json",
+      "sha256": "4a64a1f0d1128c082f1150fa98723ada59cde5bdf0e86cf6f076426f8ced9f2f"
+    },
+    "runtime_profile": {
+      "bytes": 719427,
+      "relative_path": "standalone_r1/installed_ordinary_runtime_policy.json",
+      "sha256": "e05ad0e5915ced643f5031c081c974901d44cf32c8cfeb3428fb73b9a3937277"
+    },
+    "runtime_qualification": {
+      "bytes": 1006,
+      "relative_path": "standalone_r1/ordinary_runtime_qualification_selection.json",
+      "sha256": "bb03b2e780795d750d05c7a52d7fe9e5d3c78f1de8ce0c3e3d9c7cf5d82ea32d"
+    }
+  },
+  "installer_ref": {
+    "bytes": 92703,
+    "relative_path": "owner/customer_fresh_installer_r2.py",
+    "sha256": "03822e7bd09959885d6e58837002ce15582bb8afbadd205f01f1469b670f9406"
+  },
+  "manifest_ref": {
+    "bytes": 5827732,
+    "relative_path": "standalone_r1/release_artifact_manifest.json",
+    "sha256": "e7c2c9b64bbee6e6c0741a9e3480ac33c27243caef84adaa96c89e802c338797"
+  },
+  "payload_directory": "payload",
+  "schema_version": "mas-customer-setup/1.0",
+  "updater_ref": {
+    "bytes": 367283,
+    "relative_path": "owner/customer_update_installer_r1.py",
+    "sha256": "7ab924653931c20aeae077bd58ea161d5c6240635aa0a9ef2d74b73942c16b07"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": "mas-unified21-original-owner-transport/1.0",
+  "canonical_binding_path": "/canonical-material-bindings/read",
+  "canonical_capture_path": "/assessment/capture",
+  "canonical_host_binding_path": "/assessment/host-binding",
+  "scope": "Resolve the original Owner base from the validated current installation application_endpoints profile."
+}

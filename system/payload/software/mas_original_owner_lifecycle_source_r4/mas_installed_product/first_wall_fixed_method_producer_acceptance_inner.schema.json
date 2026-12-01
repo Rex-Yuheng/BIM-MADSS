@@ -1,0 +1,572 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:structure:first-wall-method-producer-acceptance-inner:1.1:source-candidate-r2",
+  "$comment": "NEW_ROOT_OWNED_SOURCE_CONTRACT R2. Directed references only: prior Root decisions and Code/runtime-only Source witness precede Method; ENV Producer references Method; the later profile and original signed17 association reference these inner records. No inner record references the later profile/schema/packet/input/reviewer association. Shape/raw joins never authenticate Root, issuer, Role, native custody, Source acceptance or permit numerical production.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/method_record"
+    },
+    {
+      "$ref": "#/$defs/producer_record"
+    }
+  ],
+  "$defs": {
+    "raw_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "member_id",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "member_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "mode_session_id",
+        "component_id",
+        "mode_id",
+        "path_id"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode_session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "component_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode_id": {
+          "const": "material_mode"
+        },
+        "path_id": {
+          "const": "Path_A"
+        }
+      }
+    },
+    "object_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_namespace_id",
+        "permanent_object_id",
+        "option_version"
+      ],
+      "properties": {
+        "authority_namespace_id": {
+          "const": "kit-col-base-v1"
+        },
+        "permanent_object_id": {
+          "enum": [
+            "M-EW-CORE-001",
+            "M-EW-EXTF-001",
+            "M-EW-INSL-001",
+            "M-EW-INTF-001"
+          ]
+        },
+        "option_version": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "material_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_identity",
+        "slot_instance_id",
+        "canonical_slot_id",
+        "native_material_id",
+        "native_material_unique_id",
+        "original_quantity_ref",
+        "original_quantity_pointer",
+        "original_quantity_number_token",
+        "quantity_grain",
+        "quantity_unit",
+        "original_source_basis_ref",
+        "original_source_basis_pointer",
+        "dataset_uuid",
+        "dataset_version",
+        "source_flow_ref",
+        "source_reference_quantity_number_token",
+        "source_reference_unit",
+        "original_intensity_number_token",
+        "source_intensity_unit",
+        "official_lcia_method_token",
+        "formal_indicator_id",
+        "source_limitations_ref",
+        "source_limitations_pointer",
+        "exact_product_or_source_volume_equivalence",
+        "layer_quantity"
+      ],
+      "properties": {
+        "object_identity": {
+          "$ref": "#/$defs/object_identity"
+        },
+        "slot_instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_slot_id": {
+          "enum": [
+            "external_wall_core_structure",
+            "external_wall_exterior_finish",
+            "external_wall_insulation",
+            "external_wall_interior_finish"
+          ]
+        },
+        "native_material_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_material_unique_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_quantity_ref": {
+          "$ref": "#/$defs/raw_ref"
+        },
+        "original_quantity_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_quantity_number_token": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+        },
+        "quantity_grain": {
+          "const": "wall_material_aggregate"
+        },
+        "quantity_unit": {
+          "const": "m3"
+        },
+        "original_source_basis_ref": {
+          "$ref": "#/$defs/raw_ref"
+        },
+        "original_source_basis_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_uuid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_flow_ref": {
+          "$ref": "#/$defs/raw_ref"
+        },
+        "source_reference_quantity_number_token": {
+          "const": "1"
+        },
+        "source_reference_unit": {
+          "const": "m3"
+        },
+        "original_intensity_number_token": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+        },
+        "source_intensity_unit": {
+          "const": "kgCO2eq/m3"
+        },
+        "official_lcia_method_token": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "formal_indicator_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "source_limitations_ref": {
+          "$ref": "#/$defs/raw_ref"
+        },
+        "source_limitations_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exact_product_or_source_volume_equivalence": {
+          "const": false
+        },
+        "layer_quantity": {
+          "type": "null"
+        }
+      }
+    },
+    "source_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_id",
+        "path",
+        "git_object_format",
+        "commit",
+        "tree",
+        "blob",
+        "bytes",
+        "sha256",
+        "raw_ref",
+        "typed_git_custody_ref",
+        "independent_source_review_ref"
+      ],
+      "properties": {
+        "workspace_id": {
+          "const": "multi_agent_system"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?![A-Za-z]:)(?![/\\\\])(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+        },
+        "git_object_format": {
+          "const": "sha1"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "minLength": 40,
+          "maxLength": 40
+        },
+        "tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "minLength": 40,
+          "maxLength": 40
+        },
+        "blob": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "minLength": 40,
+          "maxLength": 40
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "raw_ref": {
+          "$ref": "#/$defs/raw_ref"
+        },
+        "typed_git_custody_ref": {
+          "$ref": "#/$defs/raw_ref"
+        },
+        "independent_source_review_ref": {
+          "$ref": "#/$defs/raw_ref"
+        }
+      }
+    },
+    "use": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment_purpose",
+        "operation",
+        "reference_flow_use",
+        "source_intensity_unit",
+        "project_quantity_unit",
+        "output_machine_unit",
+        "precision",
+        "functional_denominator",
+        "reference_area",
+        "result_kind",
+        "predecessor_snapshot_id",
+        "delta",
+        "delta_reason",
+        "claim_kind",
+        "claim_comparability",
+        "no_LCIA_recalculation",
+        "no_density_or_count_impact_multiplier"
+      ],
+      "properties": {
+        "assessment_purpose": {
+          "const": "per_instance_wall_material_aggregate_unnormalized_screening"
+        },
+        "operation": {
+          "const": "source_intensity_times_original_native_project_volume_once"
+        },
+        "reference_flow_use": {
+          "const": "source_provenance_and_unit_applicability_only"
+        },
+        "source_intensity_unit": {
+          "const": "kgCO2eq/m3"
+        },
+        "project_quantity_unit": {
+          "const": "m3"
+        },
+        "output_machine_unit": {
+          "const": "kgCO2eq"
+        },
+        "precision": {
+          "const": "python_builtin_float_round_12"
+        },
+        "functional_denominator": {
+          "const": "not_applicable_to_this_per_instance_unnormalized_use"
+        },
+        "reference_area": {
+          "type": "null"
+        },
+        "result_kind": {
+          "const": "BASELINE"
+        },
+        "predecessor_snapshot_id": {
+          "type": "null"
+        },
+        "delta": {
+          "type": "null"
+        },
+        "delta_reason": {
+          "const": "no_accepted_predecessor"
+        },
+        "claim_kind": {
+          "const": "individual_native_source_impact"
+        },
+        "claim_comparability": {
+          "const": "not_applicable_to_this_per_instance_unnormalized_use"
+        },
+        "no_LCIA_recalculation": {
+          "const": true
+        },
+        "no_density_or_count_impact_multiplier": {
+          "const": true
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area_normalization",
+        "whole_wall_total",
+        "cross_method_comparison",
+        "delta",
+        "ranking",
+        "optimisation",
+        "selection",
+        "ECO",
+        "Path_B",
+        "exact_product_equivalence",
+        "layer_quantity_inference",
+        "professional_certification"
+      ],
+      "properties": {
+        "area_normalization": {
+          "const": false
+        },
+        "whole_wall_total": {
+          "const": false
+        },
+        "cross_method_comparison": {
+          "const": false
+        },
+        "delta": {
+          "const": false
+        },
+        "ranking": {
+          "const": false
+        },
+        "optimisation": {
+          "const": false
+        },
+        "selection": {
+          "const": false
+        },
+        "ECO": {
+          "const": false
+        },
+        "Path_B": {
+          "const": false
+        },
+        "exact_product_equivalence": {
+          "const": false
+        },
+        "layer_quantity_inference": {
+          "const": false
+        },
+        "professional_certification": {
+          "const": false
+        }
+      }
+    },
+    "method_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_kind",
+        "record_id",
+        "root_decision_ref",
+        "scope",
+        "use",
+        "prior_code_runtime_source_witness_ref",
+        "material_bindings",
+        "limits",
+        "kernel_source",
+        "fixed_exports"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "structure-first-wall-fixed-method-acceptance-inner/1.1"
+        },
+        "record_kind": {
+          "const": "independent_root_method_decision_for_exact_limited_use"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root_decision_ref": {
+          "$ref": "#/$defs/raw_ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "use": {
+          "$ref": "#/$defs/use"
+        },
+        "material_bindings": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/material_binding"
+          }
+        },
+        "limits": {
+          "$ref": "#/$defs/limits"
+        },
+        "kernel_source": {
+          "$ref": "#/$defs/source_row"
+        },
+        "fixed_exports": {
+          "const": [
+            "reconcile_quantity",
+            "calculate_indicator_impact",
+            "calculate_native_volume_intensity_impact"
+          ]
+        },
+        "prior_code_runtime_source_witness_ref": {
+          "$ref": "#/$defs/raw_ref"
+        }
+      }
+    },
+    "producer_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_kind",
+        "record_id",
+        "root_decision_ref",
+        "scope",
+        "use",
+        "prior_code_runtime_source_witness_ref",
+        "material_bindings",
+        "limits",
+        "method_acceptance_ref",
+        "producer_source",
+        "producer_dependency_source_refs",
+        "protected_export",
+        "fixed_original_caller",
+        "original_argument_contract"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "structure-first-wall-fixed-env-producer-acceptance-inner/1.1"
+        },
+        "record_kind": {
+          "const": "independent_root_ENV_producer_decision_for_exact_limited_use"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root_decision_ref": {
+          "$ref": "#/$defs/raw_ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "use": {
+          "$ref": "#/$defs/use"
+        },
+        "material_bindings": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/material_binding"
+          }
+        },
+        "limits": {
+          "$ref": "#/$defs/limits"
+        },
+        "method_acceptance_ref": {
+          "$ref": "#/$defs/raw_ref"
+        },
+        "producer_source": {
+          "$ref": "#/$defs/source_row"
+        },
+        "producer_dependency_source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/raw_ref"
+          }
+        },
+        "protected_export": {
+          "const": "produce_baseline_qualified(original_project_input_raw, *, original_attempts)"
+        },
+        "fixed_original_caller": {
+          "const": "_FirstWallOwnerBranchBody.start_first_wall"
+        },
+        "original_argument_contract": {
+          "const": [
+            "same original_project_input_raw",
+            "same original_attempts",
+            "same Scope/lease/custody",
+            "same original business3/science2/selection2",
+            "same original quantity-binding pair"
+          ]
+        },
+        "prior_code_runtime_source_witness_ref": {
+          "$ref": "#/$defs/raw_ref"
+        }
+      }
+    }
+  }
+}

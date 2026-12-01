@@ -1,0 +1,133 @@
+{
+  "type": "object",
+  "properties": {
+    "family": {
+      "const": "material_mode_installed_service_cost_facts"
+    },
+    "mode_id": {
+      "const": "material_mode"
+    },
+    "workflow_path": {
+      "const": "path_b"
+    },
+    "release_id": {
+      "const": "COL-ECO-INSTALLED-FOUR-CURRENT-1.0-R1"
+    },
+    "producer_domain": {
+      "const": "construction_options_library"
+    },
+    "producer_commit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "publication_state": {
+      "enum": [
+        "unissued_source_candidate",
+        "construction_owner_reviewed_immutable_release"
+      ]
+    },
+    "fixture_only": {
+      "const": false
+    },
+    "formal_readiness_claimed": {
+      "const": false
+    },
+    "schema_version": {
+      "const": "construction-installed-cost-member-index/1.0-source-candidate"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "member_record_id": {
+            "enum": [
+              "M-EW-CORE-001",
+              "M-EW-EXTF-001",
+              "M-EW-INSL-001",
+              "M-EW-INTF-001"
+            ]
+          },
+          "canonical_slot_id": {
+            "enum": [
+              "external_wall_core_structure",
+              "external_wall_exterior_finish",
+              "external_wall_insulation",
+              "external_wall_interior_finish"
+            ]
+          },
+          "facts_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "bytes",
+          "member_record_id",
+          "canonical_slot_id",
+          "facts_sha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "family",
+    "mode_id",
+    "workflow_path",
+    "release_id",
+    "producer_domain",
+    "producer_commit",
+    "publication_state",
+    "fixture_only",
+    "formal_readiness_claimed",
+    "schema_version",
+    "members"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:col:source-candidate:installed-service-cost-facts:index:1.0",
+  "$comment": "Independent exact four-member cost-facts transport proposal. No current qualification, issuance, namespace activation, calculation or result from this schema.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "publication_state": {
+            "const": "construction_owner_reviewed_immutable_release"
+          }
+        },
+        "required": [
+          "publication_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producer_commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          }
+        }
+      }
+    }
+  ]
+}

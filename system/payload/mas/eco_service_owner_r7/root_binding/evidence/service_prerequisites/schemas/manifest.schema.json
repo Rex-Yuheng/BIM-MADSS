@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mas:candidate:eco-service:manifest",
+  "$comment": "Inactive service family; exact owner adoption is required. Profile schema remains separately owned.",
+  "type": "object",
+  "properties": {
+    "family": {
+      "const": "material_mode_eco_service_profile"
+    },
+    "mode_id": {
+      "const": "material_mode"
+    },
+    "workflow_path": {
+      "const": "path_b"
+    },
+    "contract_epoch": {
+      "const": "mas-framework-contract-epoch/1.0"
+    },
+    "release_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producer_domain": {
+      "const": "construction_options_library"
+    },
+    "producer_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "profile_schema_version": {
+      "const": "mas-material-mode-eco-service-profile/1.1-source-candidate"
+    },
+    "fixture_only": {
+      "type": "boolean"
+    },
+    "formal_readiness_claimed": {
+      "const": false
+    },
+    "schema_version": {
+      "const": "construction-eco-service-release-manifest/1.0-source-candidate"
+    },
+    "member_index_path": {
+      "const": "service_member_index.json"
+    },
+    "member_index_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "member_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "family",
+    "mode_id",
+    "workflow_path",
+    "contract_epoch",
+    "release_id",
+    "producer_domain",
+    "producer_commit",
+    "profile_schema_version",
+    "fixture_only",
+    "formal_readiness_claimed",
+    "schema_version",
+    "member_index_path",
+    "member_index_sha256",
+    "member_count",
+    "claim_ceiling"
+  ],
+  "additionalProperties": false
+}

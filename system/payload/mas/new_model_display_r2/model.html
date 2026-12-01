@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAS · 当前外墙对照</title>
+<link rel="stylesheet" href="/model.css">
+<header><a class="brand" href="/">MAS<span>早期建筑设计评估</span></a><nav><a href="/model" aria-current="page">当前外墙</a><a href="/">项目与已保存分析</a></nav></header>
+<main>
+ <section class="intro"><div><p class="eyebrow">德国 · HOAI LPH 1–3 · PATH A</p><h1>当前外墙，独立反馈</h1><p>同一模型中的各墙保留自己的数量、材料槽位与已接受结果。</p></div><div class="actions"><button id="refresh">刷新结果（只读）</button><button id="calculate" disabled>计算所选墙</button><button id="freeze" class="primary" disabled>冻结所选墙 · Path B 输入</button></div></section>
+ <p id="notice" class="notice" role="status">正在读取已发布的墙体结果…</p>
+ <section class="wall-selection" aria-label="选择查看的墙体"><label for="wall-select">查看墙体<select id="wall-select" disabled><option>等待墙体采集</option></select></label><p id="wall-count">尚无已发布墙体。</p></section>
+ <section class="identity" aria-label="所选墙体信息"><div><span>模型</span><strong id="document">—</strong></div><div><span>墙体／类型</span><strong id="wall">—</strong></div><div><span>实际 ComponentScope</span><strong id="scope">未登记</strong></div><div><span>结果状态</span><strong id="state">等待采集</strong></div></section>
+ <p id="execution" class="caption">A 使用确定性计算；Agent 与 LLM 次数以实际执行观察为准。</p>
+ <section><div class="section-title"><div><h2>所选墙 · 五视图 · 50 年</h2><p>各视图沿用本墙已有材料范围与原始上下限。数值相同或范围退化时保留原样；Module D 单独报告。</p></div><span class="unit">kgCO₂eq</span></div><p id="base" class="caption">等待本次材料基础包。</p><div id="heatmaps" class="heatmaps"></div><p class="caption">整墙显示本墙实体边界。四槽使用本墙外表面作预览，不表示四个实际层实体。</p></section>
+ <section class="wall-comparison"><div class="section-title"><div><h2>本次墙体对照</h2><p id="comparison">各墙独立读取；不会复制首墙结果、跨墙求和或制造颜色差异。</p></div><span class="unit">同一内核 · 50 年</span></div><div class="table-wrap"><table id="comparison-table"><thead id="comparison-head"></thead><tbody id="comparison-body"></tbody></table></div></section>
+ <section><h2>所选墙 · 材料与原生数量</h2><div class="table-wrap"><table><thead><tr><th>槽位／永久编号</th><th>材料</th><th>厚度 m</th><th>面积 m²</th><th>体积 m³</th><th>本槽 Store 结果 hash</th></tr></thead><tbody id="materials"></tbody></table></div><p id="context" class="caption">项目情景尚未绑定。</p></section>
+ <section class="project-cost"><h2>项目服务费用 · 独立范围</h2><p id="eco-summary">当前新墙范围的费用绑定尚未观察。</p><p class="caption">脚手架、整墙拆除与处置、维护按其项目事件和已授权范围报告，不按墙数重复相加。缺失范围不填零。<a href="/">已保存分析</a>保留其原范围。</p></section>
+ <details><summary>全部墙 · 独立结果与完整身份</summary><div id="wall-trace"></div></details>
+ <details><summary>所选墙 · 完整数值、数量与来源</summary><pre id="provenance">尚无当前墙体结果。</pre></details>
+ <footer><span>切换墙体与刷新仅查看。模型修改后，在 Revit 选中该墙并通过当前采集入口更新；Path B 输入由明确按钮冻结。</span><span>早期筛选，不代表施工、认证或最终工程结论。</span></footer>
+</main>
+<script type="module" src="/model.mjs"></script>
+</html>

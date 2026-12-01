@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# .NET build output
+bin/
+obj/
+*.user
+
+# Node
+node_modules/
+
+# Bundled runtimes and binaries (distributed separately)
+*.exe
+*.dll
+*.pdb
+system/payload/standalone_runtime_r1/python*/
+system/payload/standalone_runtime_r1/node-*/
+
+# Licensed source data, models and run outputs (never commit)
+*.rvt
+*.rfa
+*.ifc
+*.xlsx
+*.xls
+/thesis_analysis/evidence/
+/thermal_check/**/evidence/
+/thermal_check/**/results/
+/thermal_check/**/out/
+thermal_extension/payload/mas/thermal_r1/catalogue.json
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

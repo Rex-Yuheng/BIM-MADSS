@@ -1,0 +1,4 @@
+<ViewExtensionDefinition>
+  <AssemblyPath>..\MasProjectClientLifecycle.dll</AssemblyPath>
+  <TypeName>Mas.ProjectClientLifecycle.ProjectClientViewExtension</TypeName>
+</ViewExtensionDefinition>

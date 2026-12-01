@@ -1,0 +1,148 @@
+{
+  "schema_version": "mas-unified-host-lifecycle-sources/1.0",
+  "feedback_sources": {
+    "contracts": {
+      "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/current_design_feedback_r1/contracts.py",
+      "bytes": 16644,
+      "sha256": "08b3f09e549ac665c114ffc8fb91716ccae19ca976c9878ab583ba4327a301a2"
+    },
+    "renderer": {
+      "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/current_design_feedback_r1/renderer.py",
+      "bytes": 7719,
+      "sha256": "1f3dde6bb61024169d00d73521edcdefbd9a0df0a81aed7c3ddd16a08cb22e9f"
+    },
+    "component_colour": {
+      "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/mas/component_heatmap.py",
+      "bytes": 8344,
+      "sha256": "6f22096e678d647c0f9745df13425ccc545192610818fafbfc25bf7544eb3c57"
+    }
+  },
+  "original_r13_bootstrap": {
+    "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/user_selected_wall_r13/bootstrap.py",
+    "bytes": 100959,
+    "sha256": "c5da500c6d5dc8906c2872f6b665df0369e64bad6d399a2338aa0d2a17b31fd2"
+  },
+  "original_r13_caller": {
+    "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/user_selected_wall_r13/node_caller.py",
+    "bytes": 46633,
+    "sha256": "b07cf986038f04900791e286f682f16c3c949c7862b0e555f262aa16cb752b38"
+  },
+  "module_sources": [
+    {
+      "name": "application_endpoints",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_runtime_r1/application_endpoints_r1.py",
+        "bytes": 3747,
+        "sha256": "d91e5c592db491247dcd8d217301a3009ec6c0f02f31061c140b21e9f98539fb"
+      }
+    },
+    {
+      "name": "contracts",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/contracts.py",
+        "bytes": 19106,
+        "sha256": "831f0a7e897e132197e23e0a57182ba24eb2462e0e1addd9f35179022d15ab34"
+      }
+    },
+    {
+      "name": "installation_instance",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_r1/installation_instance.py",
+        "bytes": 39665,
+        "sha256": "972079bf29300f694acbf96eb009ab6f0e19885846566495ea6c15f9f4b0d91b"
+      }
+    },
+    {
+      "name": "installed_release_artifact",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_runtime_r1/installed_release_artifact.py",
+        "bytes": 8011,
+        "sha256": "eb0147675f6166832a67eaaf4c7c8cf2701713d75f193498227609440c509773"
+      }
+    },
+    {
+      "name": "process_identity",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_r1/process_identity.py",
+        "bytes": 31509,
+        "sha256": "2cb7c83e586b49f142b1dc4e77dccdb6d63bc9d86ad29fac96f4db7d43c16dac"
+      }
+    },
+    {
+      "name": "project_clients",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_r1/project_clients.py",
+        "bytes": 48250,
+        "sha256": "cf885afefcd8344d121b86f5a094fd20555ea82f7534cc255d42ddf517581a66"
+      }
+    },
+    {
+      "name": "standalone_core",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_r1/standalone_core.py",
+        "bytes": 96796,
+        "sha256": "aeab90e599cd97e2bccbfb9465f7131c2eb9c8284fec2b189d2b1d9dd9b925e5"
+      }
+    },
+    {
+      "name": "store_continuity",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_r1/store_continuity.py",
+        "bytes": 25074,
+        "sha256": "ea3e079538279a9414af50aa753ad45c6247e810918e7ba38da65e76b1c8e598"
+      }
+    },
+    {
+      "name": "runtime_state",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_r1/runtime_state.py",
+        "bytes": 9761,
+        "sha256": "623fdfe8a157bf1830a3aea1db3d83ef841b3195acfe9ba026a688e3d0e99f56"
+      }
+    },
+    {
+      "name": "runtime_environment",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_runtime_r1/runtime_environment.py",
+        "bytes": 23914,
+        "sha256": "9f97f04119ad5f84a40ff733a8c30a61235ef5f8c7d0722ea7fdd7ab1d3629c2"
+      }
+    },
+    {
+      "name": "project_client_connection",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_r1/project_client_connection.py",
+        "bytes": 35367,
+        "sha256": "ab569b8b5c764c7b2206642bc0143d0ac8abd7a5ba1e6bf6a0b45416dcbb92da"
+      }
+    },
+    {
+      "name": "project_lifecycle",
+      "source_ref": {
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r5/project_lifecycle.py",
+        "bytes": 23626,
+        "sha256": "164d088b5d948ab16bf31f1c86ed5d5c2dc5d5e085979e32fc7ed772869b5661"
+      }
+    }
+  ],
+  "graph": {
+    "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/unified21_identity_r1/graph.dyn",
+    "workspace_guid": "952b78c8-9045-5739-9e62-47a8435fde2f",
+    "python_node_guid": "11afe0171b4f4ab8855eeb8800374b3e",
+    "caller_relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/unified21_identity_r1/node_caller.py",
+    "editable_input_node_guids": [
+      "1cf0cfb69bdf45a8819f3f63f50fc987",
+      "549238bdc81641ab89ebaf97ca55ebe4",
+      "6ac562d720ce41be8ec490b76b9e758e",
+      "a5d1c0de5e1e4c7a9f3b6a2e0c4d8f11",
+      "b66c1d32698a443a9ab3101f48950db1"
+    ],
+    "selection_preview_node_guids": [
+      "a5d1c0de5e1e4c7a9f3b6a2e0c4d8f11",
+      "b7e2f1a09c3d4e5f8a6b1c2d3e4f5a62"
+    ]
+  },
+  "registration_route": "original_project_lifecycle.connect_registered_workspace",
+  "canonical_host_binding_path": "/assessment/host-binding",
+  "connection_starts_analysis": false
+}

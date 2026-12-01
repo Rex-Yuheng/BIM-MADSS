@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:structure:construction-mode-release-envelope:1.1",
+  "title": "Formal static material release transport envelope 1.1",
+  "$ref": "formal_static_material_release_v1_0.schema.json#/$defs/release_envelope"
+}

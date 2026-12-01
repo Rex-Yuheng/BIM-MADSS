@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mas:unified-env-supplement:0.3:source-candidate",
+  "$comment": "MAS-owned Source DTO only. Structural validation neither accepts official lifecycle evidence nor supplies installed owner qualification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scope_id",
+    "session_id",
+    "workflow_path",
+    "original_input",
+    "profile",
+    "bindings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "mas-unified-env-supplement/0.3-source-candidate"
+    },
+    "scope_id": {
+      "const": "path_a_b_shared_A1A3_B4_selected_C_direct_kernel_source_candidate_v2"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workflow_path": {
+      "enum": [
+        "path_a",
+        "path_b"
+      ]
+    },
+    "original_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "included_modules",
+        "assessment_grain"
+      ],
+      "properties": {
+        "included_modules": {
+          "const": [
+            "A1-A3",
+            "B4",
+            "C3",
+            "C4"
+          ]
+        },
+        "assessment_grain": {
+          "const": "per_instance_wall_material_aggregate"
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot_instance_id",
+          "quantity_binding",
+          "identity_pointers",
+          "original_A1_A3_source_ref",
+          "object",
+          "identity_source",
+          "native_source_guard"
+        ],
+        "properties": {
+          "slot_instance_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity_binding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expected_quantity_schema_version",
+              "source_quantity_binding",
+              "reference_flow_binding"
+            ],
+            "properties": {
+              "expected_quantity_schema_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_quantity_binding": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value_pointer",
+                  "machine_unit_pointer",
+                  "occurrence_id_pointer"
+                ],
+                "properties": {
+                  "value_pointer": {
+                    "$ref": "#/$defs/pointer"
+                  },
+                  "machine_unit_pointer": {
+                    "$ref": "#/$defs/pointer"
+                  },
+                  "occurrence_id_pointer": {
+                    "$ref": "#/$defs/pointer"
+                  }
+                }
+              },
+              "reference_flow_binding": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value_pointer",
+                  "machine_unit_pointer"
+                ],
+                "properties": {
+                  "value_pointer": {
+                    "$ref": "#/$defs/pointer"
+                  },
+                  "machine_unit_pointer": {
+                    "$ref": "#/$defs/pointer"
+                  }
+                }
+              }
+            }
+          },
+          "identity_pointers": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "document_id",
+              "element_id",
+              "material_id"
+            ],
+            "properties": {
+              "document_id": {
+                "$ref": "#/$defs/pointer"
+              },
+              "element_id": {
+                "$ref": "#/$defs/pointer"
+              },
+              "material_id": {
+                "$ref": "#/$defs/pointer"
+              }
+            }
+          },
+          "original_A1_A3_source_ref": {
+            "type": "object"
+          },
+          "object": {
+            "type": "object",
+            "required": [
+              "object_sha256",
+              "record_grain",
+              "factors",
+              "replacement_schedule"
+            ],
+            "properties": {
+              "record_grain": {
+                "const": "per_instance_wall_material_aggregate"
+              },
+              "factors": {
+                "type": "object",
+                "required": [
+                  "A1-A3",
+                  "C3",
+                  "C4",
+                  "D"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "A1-A3": {
+                    "type": "object"
+                  },
+                  "C3": {
+                    "type": "object"
+                  },
+                  "C4": {
+                    "type": "object"
+                  },
+                  "D": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "identity_source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "source_ref"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "quantity_snapshot_inline",
+                  "original_instance_mapping_quantity"
+                ]
+              },
+              "source_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "role",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "role": {
+                    "enum": [
+                      "snapshot",
+                      "source_preimage"
+                    ]
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "representation_record_pointer": {
+                "$ref": "#/$defs/pointer"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "original_instance_mapping_quantity"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "representation_record_pointer"
+                  ]
+                }
+              }
+            ]
+          },
+          "native_source_guard": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "profile_ref",
+              "source_record_pin",
+              "permanent_material_id",
+              "selected_C_modules"
+            ],
+            "properties": {
+              "profile_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "role",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "role": {
+                    "const": "source_preimage"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "projection_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "role",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "role": {
+                    "const": "source_preimage"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "source_record_pin": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "permanent_material_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "selected_C_modules": {
+                "enum": [
+                  [
+                    "C3"
+                  ],
+                  [
+                    "C4"
+                  ],
+                  [
+                    "C3",
+                    "C4"
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "selected_slot_instance_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "pointer": {
+      "type": "string",
+      "pattern": "^/"
+    }
+  }
+}

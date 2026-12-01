@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Revit 2026.5 runs on .NET 10. Only the .NET 8 SDK is installed here, so the build
+       compiles against the installed .NET 10 shared runtime assemblies directly instead of
+       the .NET 8 reference pack. The add-in itself is loaded by Revit's .NET 10 runtime. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BimMasLiveLink</AssemblyName>
+    <RootNamespace>BimMasLiveLink</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <NoWarn>MSB3277;CS1701;CS1702</NoWarn>
+    <RevitDir>D:\Revit 2026</RevitDir>
+    <Net10Dir>C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.15</Net10Dir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Net10Dir)\System.*.dll" Exclude="$(Net10Dir)\System.IO.Compression.Native.dll;$(Net10Dir)\System.Private.CoreLib.dll" Private="false" />
+    <Reference Include="$(Net10Dir)\System.Private.CoreLib.dll" Private="false" />
+    <Reference Include="$(Net10Dir)\netstandard.dll" Private="false" />
+    <Reference Include="$(Net10Dir)\mscorlib.dll" Private="false" />
+    <Reference Include="$(Net10Dir)\Microsoft.Win32.Primitives.dll" Private="false" />
+    <Reference Include="RevitAPI"><HintPath>$(RevitDir)\RevitAPI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="RevitAPIUI"><HintPath>$(RevitDir)\RevitAPIUI.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

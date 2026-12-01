@@ -1,0 +1,99 @@
+{
+  "schema_version": "mas-native-payload-helper-build/1.0-source",
+  "source_only": true,
+  "build_kind": "PowerShell_net10_host_Roslyn_explicit_compilation_not_dotnet_SDK10",
+  "compiler_host": {
+    "process_path": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "PowerShell_version": "7.6.6",
+    "framework_description": ".NET 10.0.12",
+    "Roslyn_CSharp_assembly": "Microsoft.CodeAnalysis.CSharp, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+  },
+  "target_framework": ".NETCoreApp,Version=v10.0",
+  "deterministic": true,
+  "platform": "AnyCpu",
+  "assembly_name": "MAS.Revit2026.NativePayloadStorage.R5",
+  "assembly_full_name": "MAS.Revit2026.NativePayloadStorage.R5, Version=1.0.0.5, Culture=neutral, PublicKeyToken=null",
+  "namespace": "MAS.Revit2026.NativePayloadStorage.R5",
+  "type_name": "MAS.Revit2026.NativePayloadStorage.R5.PayloadString",
+  "module_version_id": "7d7d267e-7ad9-45e6-845b-c1fe7ea717bd",
+  "artifact": {
+    "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/MAS.Revit2026.NativePayloadStorage.R5.dll",
+    "bytes": 3072,
+    "sha256": "03c95762c7ce2a55b263cd97a85ecac1ccdde0774fbbd21628c19e3a4519d918"
+  },
+  "input_pins": [
+    {
+      "kind": "helper_source",
+      "origin_path": "D:\\Multi-Agent-System\\.bounded\\mas_product_integrated_closure_r1\\product_runtime_r1\\dynamo\\material_binding_capture_r5\\native\\PayloadString.cs",
+      "bytes": 1135,
+      "sha256": "528c39200219123c621d1ac3bcc5e6240ac18fa6e0edd7f0357167b53f6e79d5",
+      "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/PayloadString.cs"
+    },
+    {
+      "kind": "original_RevitAPI_metadata_reference",
+      "origin_path": "D:\\Revit 2026\\RevitAPI.dll",
+      "bytes": 35119960,
+      "sha256": "b5562d65186f0aadb5b5b578eb6f8a06d62869e6cfcde688b1248442b1939285"
+    },
+    {
+      "kind": "net10_reference_assembly",
+      "origin_path": "C:\\Program Files\\PowerShell\\7\\ref\\System.Runtime.dll",
+      "bytes": 862504,
+      "sha256": "10ceaa9b398f512b46def6fd16fb5374c82ac03a7495859adbaaa70868fe70aa"
+    },
+    {
+      "kind": "Roslyn_compiler",
+      "origin_path": "C:\\Program Files\\PowerShell\\7\\Microsoft.CodeAnalysis.dll",
+      "bytes": 8128336,
+      "sha256": "14856fd1cdb7f425323c82d276a9add64454edf0325a28b588c9825838938200"
+    },
+    {
+      "kind": "Roslyn_compiler",
+      "origin_path": "C:\\Program Files\\PowerShell\\7\\Microsoft.CodeAnalysis.CSharp.dll",
+      "bytes": 18536312,
+      "sha256": "78533cfbf2e43a374e58f05ef2c495ed56bf93eaa63be0ec3f2b35fc621d008e"
+    }
+  ],
+  "metadata_public_entry_methods": [
+    {
+      "name": "SetPayload",
+      "generic_parameters": 0,
+      "attributes": "Public, Static, HideBySig",
+      "signature_hex": "00020112290e"
+    },
+    {
+      "name": "GetPayload",
+      "generic_parameters": 0,
+      "attributes": "Public, Static, HideBySig",
+      "signature_hex": "00010e1229"
+    }
+  ],
+  "metadata_closed_generic_calls": [
+    {
+      "method": "Set",
+      "declaring_type": "Autodesk.Revit.DB.ExtensibleStorage.Entity",
+      "generic_instantiation_hex": "0a010e"
+    },
+    {
+      "method": "Get",
+      "declaring_type": "Autodesk.Revit.DB.ExtensibleStorage.Entity",
+      "generic_instantiation_hex": "0a010e"
+    }
+  ],
+  "assembly_references": [
+    {
+      "name": "System.Runtime",
+      "version": "10.0.0.0"
+    },
+    {
+      "name": "RevitAPI",
+      "version": "26.5.0.0"
+    }
+  ],
+  "build_inputs_held_with_FileShare_Read": true,
+  "helper_assembly_loaded": false,
+  "RevitAPI_assembly_loaded": false,
+  "Host_executed": false,
+  "actual_PythonNET_to_helper_binder_verified": false,
+  "real_regression": "coordinator_Revit_Manual_Run_required"
+}

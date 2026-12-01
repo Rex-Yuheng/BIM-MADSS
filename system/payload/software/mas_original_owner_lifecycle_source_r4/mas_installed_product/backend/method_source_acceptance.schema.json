@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision",
+    "method_id",
+    "method_version",
+    "method_sha256",
+    "source_refs",
+    "scope",
+    "boundaries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "mas-unified-env-method-source-acceptance/1.0-source-candidate"
+    },
+    "decision": {
+      "const": "accepted_for_source_method_only"
+    },
+    "method_id": {
+      "const": "mas_shared_env_native_volume_selected_C_50y_v1"
+    },
+    "method_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "scope": {
+      "const": {
+        "study_period_years": 50,
+        "C_module_policy": "at_least_one_applicable_module_source_resolved",
+        "replacement_source_rule": "A1-A3_plus_selected_C_modules",
+        "event_schedule_owner": "MAS",
+        "D": "separate_signed_if_declared_absence_not_blocking",
+        "quantity_grain": "wall_material_aggregate",
+        "quantity_method": "native_volume_times_intensity",
+        "ECO_dependency": false
+      }
+    },
+    "boundaries": {
+      "const": {
+        "real_COL_release_admitted": false,
+        "new_use_scientific_qualified": false,
+        "Host_qualified": false,
+        "Store_execution_authorized": false,
+        "runtime_owner_qualified": false
+      }
+    }
+  },
+  "$comment": "MAS computational aggregation method only. Source LCIA method and applicability remain independently bound in shared profile/factors and owning admitted evidence; no LCIA identity is supplied by this record."
+}

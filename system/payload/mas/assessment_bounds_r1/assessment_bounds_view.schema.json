@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mas-assessment-bounds-view/0.1-source-candidate",
+  "title": "Read-only exact-instance assessment bounds Source DTO",
+  "type": "object",
+  "required": ["schema_version", "mode_id", "context_binding", "catalogue", "component_instances", "coverage", "fixture_only", "scientific_ready", "qualification_created", "effects"],
+  "properties": {
+    "schema_version": {"const": "mas-assessment-bounds-view/0.1-source-candidate"},
+    "mode_id": {"enum": ["material_mode", "component_mode"]},
+    "workflow_path": {"type": ["string", "null"]},
+    "context_binding": {"type": ["object", "null"], "description": "Project-level context may be partial; use each instance/slot's actual owning context."},
+    "catalogue": {"type": "object", "required": ["main_components", "material_slots", "complete_options", "current_owner_binding_ref"]},
+    "component_instances": {"type": "array", "items": {"$ref": "#/$defs/instance"}},
+    "coverage": {"type": "object", "required": ["foundation", "external_wall", "internal_wall", "floor", "roof", "window"]},
+    "fixture_only": {"type": "boolean"},
+    "scientific_ready": {"const": false},
+    "qualification_created": {"const": false},
+    "current_activation_created": {"const": false},
+    "effects": {"type": "object", "additionalProperties": {"const": false}},
+    "claim_ceiling": {"type": "string"}
+  },
+  "$defs": {
+    "number": {"type": ["string", "null"], "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$"},
+    "nullableText": {"type": ["string", "null"]},
+    "metric": {
+      "type": "object",
+      "required": ["status", "actual_status", "range_status", "actual_lexeme", "lower_lexeme", "upper_lexeme", "midpoint_lexeme", "color", "marker", "unit", "reason_codes", "result_refs", "context_binding", "scientific_result_issued"],
+      "properties": {
+        "status": {"enum": ["available", "actual_only", "unavailable", "invalid_current"]},
+        "actual_status": {"enum": ["available", "unavailable", "invalid"]},
+        "range_status": {"enum": ["available", "unavailable"]},
+        "actual_lexeme": {"$ref": "#/$defs/number"},
+        "lower_lexeme": {"$ref": "#/$defs/number"},
+        "upper_lexeme": {"$ref": "#/$defs/number"},
+        "midpoint_lexeme": {"$ref": "#/$defs/number"},
+        "unit": {"$ref": "#/$defs/nullableText"},
+        "color": {"type": "string", "pattern": "^#[0-9a-f]{6}$"},
+        "marker": {"type": ["object", "null"]},
+        "reason_codes": {"type": "array", "items": {"type": "string"}},
+        "result_refs": {"type": "array", "items": {"type": "object"}},
+        "context_binding": {"type": ["object", "null"]},
+        "module_D": {"type": ["object", "null"]},
+        "module_D_netted": {"const": false},
+        "bound_kind": {"enum": ["sum_of_per_slot_extrema_envelope", "whole_complete_option_owner_pool"]},
+        "attainability_not_claimed": {"const": true},
+        "scientific_result_issued": {"const": false}
+      }
+    },
+    "metrics": {"type": "object", "required": ["ENV", "ECO"], "properties": {
+      "ENV": {"$ref": "#/$defs/metric"}, "ECO": {"$ref": "#/$defs/metric"}
+    }, "additionalProperties": false},
+    "slot": {
+      "type": "object", "required": ["slot_id", "slot_instance_id", "option_identity", "quantity_binding", "metrics", "SOC", "constraint_inputs", "data_quality_inputs"],
+      "properties": {
+        "slot_id": {"type": "string"}, "slot_instance_id": {"$ref": "#/$defs/nullableText"},
+        "option_identity": {"type": ["object", "null"]},
+        "quantity_binding": {"type": ["object", "null"]},
+        "metrics": {"$ref": "#/$defs/metrics"},
+        "SOC": {"type": "object", "required": ["status", "aggregate_score", "objective_created"], "properties": {
+          "aggregate_score": {"const": null}, "objective_created": {"const": false}
+        }},
+        "constraint_inputs": {"type": ["object", "null"]},
+        "data_quality_inputs": {"type": ["object", "null"]}
+      }
+    },
+    "instance": {
+      "type": "object", "required": ["component_id", "instance_id", "group_id", "identity_binding", "context_binding", "geometry", "slots", "component_metrics", "identity_status"],
+      "properties": {
+        "component_id": {"enum": ["foundation", "external_wall", "internal_wall", "floor", "roof", "window"]},
+        "instance_id": {"$ref": "#/$defs/nullableText"},
+        "group_id": {"$ref": "#/$defs/nullableText", "description": "Path A observed component does not invent a frozen Path B group."},
+        "identity_binding": {"type": "object", "required": ["document_id", "element_unique_id", "element_type_id", "design_option_id", "design_variant_id", "version_id"]},
+        "context_binding": {"type": ["object", "null"]},
+        "geometry": {"type": ["object", "null"], "description": "Exact observed geometry only; null is not a generated model."},
+        "slots": {"type": "array", "items": {"$ref": "#/$defs/slot"}},
+        "component_metrics": {"$ref": "#/$defs/metrics"},
+        "identity_status": {"enum": ["bound", "unavailable"]}
+      }
+    }
+  }
+}

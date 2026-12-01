@@ -1,0 +1,775 @@
+{
+  "schema_version": "mas-assessment-web-assets/1.0",
+  "web_entry": "mas/new_model_display_r5/display_server.mjs",
+  "asset_routes": [
+    {
+      "path": "/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/index.html",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/index.html",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/index.html",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/model",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/index.html",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/assessment.css",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/assessment.css",
+      "content_type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/assessment.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/assessment.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assessment-view.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/assessment-view.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/report.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/report.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/model-renderer.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/model-renderer.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/project-client-lifecycle.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/project-client-lifecycle.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/vendor/three/three.module.js",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/vendor/three/three.module.js",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/vendor/three/three.core.js",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/vendor/three/three.core.js",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/vendor/three/OrbitControls.js",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/vendor/three/OrbitControls.js",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/vendor/three/LICENSE.txt",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/vendor/three/LICENSE.txt",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/vendor/THIRD_PARTY.json",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/vendor/THIRD_PARTY.json",
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/project-data.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/project-data.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/geometry-cache.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/geometry-cache.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/material-library.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/material-library.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/project-scenario.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/project-scenario.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/downloads/material-library-format.md",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/downloads/material-library-format.md",
+      "content_type": "text/markdown; charset=utf-8"
+    },
+    {
+      "path": "/downloads/synthetic-material-example.zip",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/downloads/synthetic-material-example.zip",
+      "content_type": "application/zip"
+    },
+    {
+      "path": "/desktop-channel.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/desktop-channel.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/external-wall-example.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/external-wall-example.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/optimization-charts.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/optimization-charts.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/workbench-progress.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/workbench-progress.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/report-analysis.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/report-analysis.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/report-visuals.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/report-visuals.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/scaffold-events.mjs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "mas/new_model_display_r5/scaffold-events.mjs",
+      "content_type": "text/javascript; charset=utf-8"
+    }
+  ],
+  "api_routes": [
+    {
+      "path": "/api/assessment",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/assessment",
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/project-data/context",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/project-data/context",
+      "command_schema": "mas-project-context-save/9.0",
+      "response_schema": "mas-project-context/9.0",
+      "max_body_bytes": 8388608
+    },
+    {
+      "path_prefix": "/api/assessment/geometry/",
+      "path_suffix": ".json",
+      "identity": "sha256",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "request_path",
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path_prefix": "/api/assessment/details/",
+      "path_suffix": ".json",
+      "identity": "sha256",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "request_path",
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/project-data/files",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/project-data/files",
+      "body_kind": "multipart/form-data",
+      "max_body_bytes": 135266304,
+      "max_file_bytes": 134217728,
+      "response_schema": "mas-project-files/1.0"
+    },
+    {
+      "path": "/api/assessment/analyze",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/assessment/analyze",
+      "command_schema": "mas-canonical-assessment-analyze/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/material-pipeline/data-packages",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/material-pipeline/data-packages",
+      "command_schema": "mas-user-data-package-upload/1.2",
+      "max_body_bytes": 89482584
+    },
+    {
+      "path": "/api/material-pipeline/data-packages/recover",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/material-pipeline/data-packages/recover",
+      "command_schema": "mas-user-data-package-recovery/1.2",
+      "max_body_bytes": 4096
+    },
+    {
+      "path": "/api/material-pipeline/data-packages/capabilities",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/material-pipeline/data-packages/capabilities"
+    },
+    {
+      "path_prefix": "/api/material-pipeline/data-packages/",
+      "path_suffix": "",
+      "identity": "request_id",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "request_path"
+    },
+    {
+      "path": "/api/material-pipeline/library",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/material-pipeline/library",
+      "command_schema": "mas-material-library-control/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/material-pipeline/data-packages/library",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/material-pipeline/data-packages/library",
+      "command_schema": "mas-shared-library-command/1.2",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/material-pipeline/data-packages/library/operation",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/material-pipeline/data-packages/library/operation",
+      "command_schema": "mas-shared-library-operation-read/1.2",
+      "max_body_bytes": 32768,
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/assessment/scenario",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/assessment/scenario",
+      "command_schema": "mas-project-assessment-scenario-selection/1.0",
+      "max_body_bytes": 16384
+    },
+    {
+      "path": "/api/assessment/scenario/operation",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/assessment/scenario/operation",
+      "command_schema": "mas-project-assessment-scenario-operation/1.0",
+      "max_body_bytes": 16384
+    },
+    {
+      "path": "/api/assessment/analyze/operation",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/assessment/analyze/operation",
+      "command_schema": "mas-canonical-assessment-operation-read/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/optimization-runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/optimization-runs",
+      "response_limit_bytes": 67108864
+    },
+    {
+      "path": "/api/optimization-runs/external-wall-example",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/optimization-runs/external-wall-example",
+      "command_schema": "mas-external-wall-example-command/1.1",
+      "max_body_bytes": 1048576,
+      "response_limit_bytes": 16777216
+    },
+    {
+      "path": "/api/optimization-runs/component",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/optimization-runs/component",
+      "command_schema": "mas-component-optimization-command/1.0",
+      "max_body_bytes": 1048576,
+      "response_limit_bytes": 16777216
+    },
+    {
+      "path_prefix": "/api/optimization-runs/",
+      "path_suffix": "",
+      "identity": "optimization_run_id",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "request_path",
+      "response_limit_bytes": 67108864
+    },
+    {
+      "path": "/api/material-pipeline/lifecycle-cost/results",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/material-pipeline/lifecycle-cost/results",
+      "response_limit_bytes": 16777216
+    },
+    {
+      "path": "/api/assessment/report",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/assessment/report",
+      "command_schema": "mas-agent-report-task/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/assessment/report/read",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/assessment/report/read",
+      "command_schema": "mas-agent-report-read/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/assessment/report/operation",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/assessment/report/operation",
+      "command_schema": "mas-agent-report-operation/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 33554432
+    },
+    {
+      "path": "/api/live/revit/status",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/status"
+    },
+    {
+      "path": "/api/live/revit/open",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/open",
+      "command_schema": "mas-live-revit-command/1.0",
+      "max_body_bytes": 16384
+    },
+    {
+      "path": "/api/live/revit/new",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/new",
+      "command_schema": "mas-live-revit-command/1.0",
+      "max_body_bytes": 16384
+    },
+    {
+      "path": "/api/live/revit/show",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/show",
+      "command_schema": "mas-live-revit-command/1.0",
+      "max_body_bytes": 16384
+    },
+    {
+      "path": "/api/live/revit/selection",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/selection"
+    },
+    {
+      "path": "/api/live/revit/writeback/candidates",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/writeback/candidates",
+      "command_schema": "mas-live-revit-writeback/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 4194304
+    },
+    {
+      "path": "/api/live/revit/writeback/check",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/writeback/check",
+      "command_schema": "mas-live-revit-writeback/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 4194304
+    },
+    {
+      "path": "/api/live/revit/writeback/apply",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/writeback/apply",
+      "command_schema": "mas-live-revit-writeback/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 4194304
+    },
+    {
+      "path": "/api/live/revit/writeback/verify",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/writeback/verify",
+      "command_schema": "mas-live-revit-writeback/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 4194304
+    },
+    {
+      "path": "/api/live/revit/writeback/restore",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/writeback/restore",
+      "command_schema": "mas-live-revit-writeback/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 4194304
+    },
+    {
+      "path": "/api/live/revit/writeback/records",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/live/revit/writeback/records",
+      "command_schema": "mas-live-revit-writeback/1.0",
+      "max_body_bytes": 16384,
+      "response_limit_bytes": 4194304
+    },
+    {
+      "path": "/api/thermal/catalogue",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/thermal/catalogue",
+      "response_limit_bytes": 4194304
+    },
+    {
+      "path": "/api/thermal/evaluate",
+      "methods": [
+        "POST"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/thermal/evaluate",
+      "command_schema": "mas-thermal-command/1.0",
+      "max_body_bytes": 1048576,
+      "response_limit_bytes": 8388608
+    },
+    {
+      "path": "/api/assessment/report/overview",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "upstream": {
+        "hostname": "127.0.0.1",
+        "port": 44919
+      },
+      "upstream_path": "/api/assessment/report/overview",
+      "response_limit_bytes": 16777216
+    }
+  ]
+}

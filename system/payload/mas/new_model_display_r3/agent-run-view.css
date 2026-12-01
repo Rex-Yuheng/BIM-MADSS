@@ -1,0 +1,54 @@
+/* Successor panel only. Existing model colours remain supplied by their owner. */
+.eight-agent-run-panel .agent-run-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.eight-agent-run-panel .agent-run-actions button[hidden]{display:none}
+.eight-agent-run-panel .agent-assessment-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.eight-agent-run-panel .agent-assessment-panel{min-width:0;border:1px solid var(--line,#d5dadc);border-top:3px solid var(--interface-blue,#4664aa);background:#f5f6f7;padding:16px}
+.eight-agent-run-panel .agent-assessment-panel h4{margin:0 0 12px;font-size:15px}
+.eight-agent-run-panel .agent-assessment-panel p{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.eight-agent-run-panel .agent-assessment-panel[data-state=unavailable],.eight-agent-run-panel .agent-assessment-panel[data-state=pending],.eight-agent-run-panel .agent-assessment-panel[data-state=not_observed]{border-top-color:#8a8a8a}
+.eight-agent-run-panel .agent-assessment-panel pre{font-size:10px;max-height:280px;white-space:pre-wrap;overflow-wrap:anywhere}
+.eight-agent-run-panel .agent-run-connect{margin:16px 0;font-size:12px}
+.eight-agent-run-panel .agent-run-connect label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 10px 0 0}
+.eight-agent-run-panel .agent-run-connect input{font:12px Consolas,monospace;max-width:100%;width:270px;padding:9px;border:1px solid var(--line,#d5dadc);border-radius:4px}
+.eight-agent-run-panel .agent-run-connect input:focus-visible{outline:3px solid var(--interface-blue,#4664aa);outline-offset:3px}
+.eight-agent-run-panel #autonomous-run-trace{white-space:pre-wrap;overflow-wrap:anywhere}
+.eight-agent-run-panel #agent-run-history-notice{border-left:3px solid #8a8a8a;padding-left:10px}
+@media(max-width:900px){.eight-agent-run-panel .agent-assessment-panels{grid-template-columns:1fr}}
+@media(max-width:760px){.eight-agent-run-panel .agent-run-actions{display:block}.eight-agent-run-panel .agent-run-actions button{width:100%;margin-top:8px}}
+.agent-assessment-panels{align-items:start}.agent-assessment-panel{min-width:0}.agent-assessment-panel p,.agent-assessment-panel summary,.result-limitation{font-size:.875rem;line-height:1.65}.agent-assessment-panel h4{font-size:1rem}.agent-run-actions{display:flex;flex-wrap:wrap;gap:10px}.agent-run-connect label{display:block}.agent-run-connect input{display:block;width:100%;margin:8px 0;min-width:0}.accepted-scope-amount{font-size:1.4rem!important;font-variant-numeric:tabular-nums;font-weight:600}.cancel-action{margin-left:auto}.autonomous-run-panel .workspace-subheading{align-items:flex-start}.autonomous-run-panel .workspace-subheading>div{flex:1;min-width:0}.autonomous-run-panel .workspace-subheading>button{max-width:22rem}.autonomous-run-panel .workspace-caption,.autonomous-run-panel .workspace-notice,.autonomous-run-panel .reserved-interfaces p{font-size:.875rem}.agent-assessment-panel pre{font-size:.8rem}.autonomous-run-panel button[aria-disabled=true]:not(:disabled){border-color:#adb9bc;background:#f1f3f4;color:#5b6266}
+@media(max-width:760px){.agent-assessment-panels{grid-template-columns:minmax(0,1fr)}.agent-run-actions{flex-direction:column}.cancel-action{margin-left:0}.autonomous-run-panel .workspace-subheading>button{max-width:100%;width:100%}}
+.eight-agent-run-panel .agent-assessment-panel p,.eight-agent-run-panel .agent-assessment-panel summary{font-size:.875rem}.eight-agent-run-panel .agent-assessment-panel h4{font-size:1rem}.eight-agent-run-panel .agent-assessment-panel pre{font-size:.8rem}.eight-agent-run-panel .agent-assessment-panel .accepted-scope-amount{font-size:1.4rem}.eight-agent-run-panel .agent-run-actions .cancel-action{margin-left:auto}@media(max-width:760px){.eight-agent-run-panel .agent-assessment-panels{grid-template-columns:minmax(0,1fr)}.eight-agent-run-panel .agent-run-actions{flex-direction:column}.eight-agent-run-panel .agent-run-actions .cancel-action{margin-left:0}}
+#agent-report-summary{overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%}
+.eight-agent-run-panel .workspace-caption,.eight-agent-run-panel #agent-events-status{overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%}
+
+/* Keep task state and result state readable when zoom narrows the workspace. */
+.eight-agent-run-panel .role-status-table{width:100%;min-width:0;table-layout:fixed}
+.eight-agent-run-panel .role-status-table th{overflow-wrap:normal;word-break:normal}
+.eight-agent-run-panel .role-status-table th:nth-child(1){width:20%}
+.eight-agent-run-panel .role-status-table th:nth-child(2){width:15%}
+.eight-agent-run-panel .role-status-table th:nth-child(3){width:16%}
+.eight-agent-run-panel .role-status-table th:nth-child(4){width:27%}
+.eight-agent-run-panel .role-status-table th:nth-child(5){width:22%}
+.eight-agent-run-panel .role-status-table td:first-child{font-family:inherit}
+.eight-agent-run-panel .role-cell-label{display:none}
+.eight-agent-run-panel .role-cell-value{min-width:0;overflow-wrap:anywhere}
+@media(max-width:56rem){
+  .eight-agent-run-panel .role-status-table,
+  .eight-agent-run-panel .role-status-table tbody,
+  .eight-agent-run-panel .role-status-table tr{display:block;width:100%}
+  .eight-agent-run-panel .role-status-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .eight-agent-run-panel .role-status-table tbody tr{padding:.75rem 0;border-bottom:1px solid var(--line,#d5dadc)}
+  .eight-agent-run-panel .role-status-table td{display:grid;grid-template-columns:minmax(0,7.5rem) minmax(0,1fr);gap:.75rem;border:0;padding:.3rem 0;min-width:0}
+  .eight-agent-run-panel .role-status-table .role-cell-label{display:block;font-weight:600;overflow-wrap:normal}
+  .eight-agent-run-panel .role-status-table td[colspan]{display:block}
+}
+
+.agent-lcc-result{--ink:#163d3d;--muted:#526861;--line:#cfdbd8;--teal:#006e66;min-width:0}
+.agent-lcc-result .lcc-cost-table{width:100%;border-collapse:collapse;text-align:left;margin:16px 0}
+.agent-lcc-result .lcc-cost-table th,.agent-lcc-result .lcc-cost-table td{padding:10px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.agent-lcc-result .lcc-cost-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.agent-lcc-result .lcc-amount{font-weight:650;overflow-wrap:anywhere}
+.agent-lcc-result .lcc-combined{border-left:3px solid var(--teal);padding:12px;background:#edf5f1}
+.agent-lcc-result .lcc-total{border-top:2px solid var(--ink);margin-top:18px;padding-top:12px}
+.agent-lcc-result .lcc-missing{padding-left:18px;overflow-wrap:anywhere}
+.agent-lcc-result .lcc-event-result{border-bottom:1px solid var(--line);padding:10px 0}

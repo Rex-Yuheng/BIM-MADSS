@@ -1,0 +1,427 @@
+{
+  "$defs": {
+    "alias": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "retained_ref": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "properties": {
+                "relative_path": {
+                  "pattern": "^\\.bounded/mas_product_integrated_closure_r1/product_runtime_r1/mas/new_model_multiwall_r1/root_binding/capture_source_history/",
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "source_origin": {
+          "$ref": "#/$defs/source_origin"
+        }
+      },
+      "required": [
+        "canonical_ref",
+        "retained_ref",
+        "source_origin"
+      ],
+      "type": "object"
+    },
+    "ref": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "relative_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "relative_path",
+        "bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "source_origin": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "const": "c4cbc6d01f93413694baa173951824c9b0f52242"
+        },
+        "git_blob": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "projection_ref": {
+          "const": {
+            "bytes": 215497,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/eco_execution_r7/new_model_candidate_r1/SEALED_NEW_MODEL_COMMON_SOURCE_R10.json",
+            "sha256": "390324b8fb0ddbd913ca4e05df2099b080fc30a97e22679b8bbcd6eae7544dfc"
+          }
+        },
+        "source_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tree": {
+          "const": "8bc4067fc7d0fe6bf96ec534125d563707ee842b"
+        }
+      },
+      "required": [
+        "projection_ref",
+        "commit",
+        "tree",
+        "source_path",
+        "git_blob"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assessment_policy_ref": {
+      "const": {
+        "bytes": 48405,
+        "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/mas/new_model_multiwall_r1/root_binding/repeat_use_r1/ROOT_THREE_WALL_REPEAT_USE_POLICY_G29_R1.json",
+        "sha256": "96cbbad41f64ae740523518f643b20be25d83c4eaaa673c8e4cebf1a6144588f"
+      }
+    },
+    "collector_family": {
+      "const": "manual-revit-edit-current-wall-capture-and-owner-a/12.0",
+      "type": "string"
+    },
+    "current_binding": {
+      "const": {
+        "generation": 29,
+        "intake_ref": {
+          "bytes": 58498,
+          "id": "CANONICAL_ACTIVATION_COMPLETE.json",
+          "sha256": "d64ee2320fd46bfda43af2cd2fa21c3e18987b73b33b34972cdaa04c4e94bc40"
+        },
+        "pointer_ref": {
+          "bytes": 640,
+          "id": "current_state_pointer.json",
+          "sha256": "1f185d62b1d5c5db2e39aefd3188d6baa752a63a4f0b8f58832f0a8fe095d8f0"
+        },
+        "state_id": "state-sha256:15aa4ff9ba9b8db4efe45bcbfd7697d84eb3049fc2886cca70b59211ffc0da8e"
+      }
+    },
+    "current_capture_source_refs": {
+      "items": {
+        "$ref": "#/$defs/ref"
+      },
+      "maxItems": 29,
+      "minItems": 29,
+      "type": "array"
+    },
+    "fixture_only": {
+      "const": false
+    },
+    "historical_only_original_capture_source_refs": {
+      "const": [
+        {
+          "bytes": 16644,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/current_design_feedback_r1/contracts.py",
+          "sha256": "08b3f09e549ac665c114ffc8fb91716ccae19ca976c9878ab583ba4327a301a2"
+        },
+        {
+          "bytes": 5899,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/current_design_feedback_r1/cycle.py",
+          "sha256": "f2735defe4309b13a96ccea7142b773526ceb945ef6421b828c911bf19e6514b"
+        },
+        {
+          "bytes": 7032,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/current_design_feedback_r1/renderer.py",
+          "sha256": "419e04dad8b3ae17b6b7061c3ac91dfb58cbb7401fda30479b2c30e61c17983c"
+        },
+        {
+          "bytes": 5430,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r1/owner_content.py",
+          "sha256": "9f27f5df95677a65d5604b21a2ae7635f6c2cb86c064fefb6d1eb0e002dc5e2e"
+        },
+        {
+          "bytes": 14124,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r2/contracts.py",
+          "sha256": "4b3cbe3deb058325e9759a85a43020911eff49002ef4d6307e41e7351affee0a"
+        },
+        {
+          "bytes": 14125,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/bootstrap.py",
+          "sha256": "9cdb67b8e84fc97730a37509599f65c4821e22b558edb3eeec6732c881a0fbe4"
+        },
+        {
+          "bytes": 28169,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/host.py",
+          "sha256": "efa840434997d6eafc76ea9c665786d390d9c1d8978a42c8c73fdad5056c579e"
+        },
+        {
+          "bytes": 3917,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/BUILD_R5.json",
+          "sha256": "31880eb8651d70db45e3363aad7e7495044828759a25ef48d96eaa428898993e"
+        },
+        {
+          "bytes": 3072,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/MAS.Revit2026.NativePayloadStorage.R5.dll",
+          "sha256": "03c95762c7ce2a55b263cd97a85ecac1ccdde0774fbbd21628c19e3a4519d918"
+        },
+        {
+          "bytes": 1135,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/PayloadString.cs",
+          "sha256": "528c39200219123c621d1ac3bcc5e6240ac18fa6e0edd7f0357167b53f6e79d5"
+        },
+        {
+          "bytes": 10133,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/build_helper.ps1",
+          "sha256": "867b1644bfda9ba4f56937b5e41b53324c0810c15f30c1099fb91306e9137e31"
+        },
+        {
+          "bytes": 13051,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/READ_SOURCE_LOCK_R1.json",
+          "sha256": "7d9ff5063cf176aeca9e5ec180aff4b09e7b03e24d199f0076b23f09a73eef68"
+        },
+        {
+          "bytes": 11954,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/bootstrap.py",
+          "sha256": "7d1da805355d5e32ee32c880c1d34133118db5efbd514b39ee4eeeab388f7f77"
+        },
+        {
+          "bytes": 10013,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/bridge_cli.py",
+          "sha256": "62fbd16814b2ce3690aa8325b372525384ee07b79b41fe16ec42800cc8186e70"
+        },
+        {
+          "bytes": 6941,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/bridge_client.py",
+          "sha256": "4bbb105c5a329cd19cf6c74dc32c1465b6f81277e3b6984610972b4bfffd2ca5"
+        },
+        {
+          "bytes": 19106,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/contracts.py",
+          "sha256": "831f0a7e897e132197e23e0a57182ba24eb2462e0e1addd9f35179022d15ab34"
+        },
+        {
+          "bytes": 5951,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/feedback.py",
+          "sha256": "38aa2ff38b632080e783666c21b0def8f0b6e46e73d171df8809c862cf5bc63f"
+        },
+        {
+          "bytes": 10949,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/host_adapter.py",
+          "sha256": "372b6ea75f07d86187cf8f306769d56bf10c15eaa5066907456480e73ea58550"
+        },
+        {
+          "bytes": 18667,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/ui.py",
+          "sha256": "c1a8793b7c1248fa30518e419f6a75a186c03e6899980d5a2f6e5f681e50a5e6"
+        },
+        {
+          "bytes": 8344,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/mas/component_heatmap.py",
+          "sha256": "6f22096e678d647c0f9745df13425ccc545192610818fafbfc25bf7544eb3c57"
+        },
+        {
+          "bytes": 12162,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/mas/new_model_display_r1/projection.py",
+          "sha256": "53c9d21b7377b087c2403b7dc24d40c2995d30637ece699c3d5aa0f875fad1a9"
+        },
+        {
+          "bytes": 28226,
+          "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/mas/path_b_start_freeze_r1/inputs.py",
+          "sha256": "83fcbc373303afb41c92e303fa6e61a897f2c4307b19eadc286b97ca90bbb9a2"
+        }
+      ]
+    },
+    "historical_source_aliases": {
+      "items": {
+        "$ref": "#/$defs/alias"
+      },
+      "maxItems": 22,
+      "type": "array"
+    },
+    "issuer": {
+      "const": {
+        "owner": "structure_control_plane",
+        "role": "Root",
+        "thread_id": "01a1231f-0068-7a00-b17e-4a00e7dd78ff"
+      }
+    },
+    "permitted_use": {
+      "const": {
+        "current": [
+          "new_capture",
+          "current_design_execute"
+        ],
+        "historical": [
+          "read_original_accepted_publication"
+        ]
+      }
+    },
+    "retained_capture_execute_authorization": {
+      "const": {
+        "capture_pin": {
+          "bytes": 183338,
+          "sha256": "facb693144c2114a8405d81b5ba2cdd746db03c30ee205548d87ef4bfb93d060"
+        },
+        "capture_source_refs": [
+          {
+            "bytes": 16644,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/current_design_feedback_r1/contracts.py",
+            "sha256": "08b3f09e549ac665c114ffc8fb91716ccae19ca976c9878ab583ba4327a301a2"
+          },
+          {
+            "bytes": 9405,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/current_design_feedback_r1/cycle.py",
+            "sha256": "249f2ecd5e6f7f718103a894df68ac5d6a412c4dc8374ba2424d2bc3e1e7cd65"
+          },
+          {
+            "bytes": 7610,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/current_design_feedback_r1/renderer.py",
+            "sha256": "9f447c8f9bf3e57df90fd575312c8f903e3b0d249c13bb6c44acfc189b25e11e"
+          },
+          {
+            "bytes": 5430,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r1/owner_content.py",
+            "sha256": "9f27f5df95677a65d5604b21a2ae7635f6c2cb86c064fefb6d1eb0e002dc5e2e"
+          },
+          {
+            "bytes": 14124,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r2/contracts.py",
+            "sha256": "4b3cbe3deb058325e9759a85a43020911eff49002ef4d6307e41e7351affee0a"
+          },
+          {
+            "bytes": 14125,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/bootstrap.py",
+            "sha256": "9cdb67b8e84fc97730a37509599f65c4821e22b558edb3eeec6732c881a0fbe4"
+          },
+          {
+            "bytes": 28169,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/host.py",
+            "sha256": "efa840434997d6eafc76ea9c665786d390d9c1d8978a42c8c73fdad5056c579e"
+          },
+          {
+            "bytes": 3917,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/BUILD_R5.json",
+            "sha256": "31880eb8651d70db45e3363aad7e7495044828759a25ef48d96eaa428898993e"
+          },
+          {
+            "bytes": 3072,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/MAS.Revit2026.NativePayloadStorage.R5.dll",
+            "sha256": "03c95762c7ce2a55b263cd97a85ecac1ccdde0774fbbd21628c19e3a4519d918"
+          },
+          {
+            "bytes": 1135,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/PayloadString.cs",
+            "sha256": "528c39200219123c621d1ac3bcc5e6240ac18fa6e0edd7f0357167b53f6e79d5"
+          },
+          {
+            "bytes": 10133,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_binding_capture_r5/native/build_helper.ps1",
+            "sha256": "867b1644bfda9ba4f56937b5e41b53324c0810c15f30c1099fb91306e9137e31"
+          },
+          {
+            "bytes": 6941,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/bridge_client.py",
+            "sha256": "4bbb105c5a329cd19cf6c74dc32c1465b6f81277e3b6984610972b4bfffd2ca5"
+          },
+          {
+            "bytes": 19106,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/contracts.py",
+            "sha256": "831f0a7e897e132197e23e0a57182ba24eb2462e0e1addd9f35179022d15ab34"
+          },
+          {
+            "bytes": 5996,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/feedback.py",
+            "sha256": "7b3ca1909d7cb1eee1c6cc42cac82840ff88da95d34c37bf44d0095ffa01caf8"
+          },
+          {
+            "bytes": 10949,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/host_adapter.py",
+            "sha256": "372b6ea75f07d86187cf8f306769d56bf10c15eaa5066907456480e73ea58550"
+          },
+          {
+            "bytes": 8344,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/mas/component_heatmap.py",
+            "sha256": "6f22096e678d647c0f9745df13425ccc545192610818fafbfc25bf7544eb3c57"
+          },
+          {
+            "bytes": 12162,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/mas/new_model_display_r1/projection.py",
+            "sha256": "53c9d21b7377b087c2403b7dc24d40c2995d30637ece699c3d5aa0f875fad1a9"
+          },
+          {
+            "bytes": 28226,
+            "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/mas/path_b_start_freeze_r1/inputs.py",
+            "sha256": "83fcbc373303afb41c92e303fa6e61a897f2c4307b19eadc286b97ca90bbb9a2"
+          },
+          {
+            "bytes": 27727,
+            "relative_path": ".bounded/mas_seven_agent_production_bridge_20261012_r1/native_edit_bridge_delta_r1/user_entry_r10/bootstrap.py",
+            "sha256": "4952bc8a4cd02ab18ffc4303c0c1129420ac970ab3a94d6c1e3208dcc5cb2412"
+          },
+          {
+            "bytes": 13052,
+            "relative_path": ".bounded/mas_seven_agent_production_bridge_20261012_r1/native_edit_bridge_delta_r1/source/material_library_read_bridge_r2/READ_SOURCE_LOCK_R2.json",
+            "sha256": "6a2acfe2c9ee76688f72be0cdd513c278f2909b9c5757d869592951c7cddac66"
+          },
+          {
+            "bytes": 10116,
+            "relative_path": ".bounded/mas_seven_agent_production_bridge_20261012_r1/native_edit_bridge_delta_r1/source/material_library_read_bridge_r2/bridge_cli.py",
+            "sha256": "764d6956872babffb400f97d90979e2a7c2812e25813248f275709493ddcc07b"
+          },
+          {
+            "bytes": 33119,
+            "relative_path": ".bounded/mas_seven_agent_production_bridge_20261012_r1/native_edit_bridge_delta_r1/user_entry_r10/node_caller.py",
+            "sha256": "af2bd13c65bdd7216dcacf264975d528a27847e3de2071dd8dd042a902dd2cd5"
+          }
+        ],
+        "collector_family": "manual-revit-edit-current-wall-capture-and-owner-a/10.0",
+        "new_capture_allowed": false,
+        "permitted_use": [
+          "current_design_execute"
+        ],
+        "preparation_sha256": "6ff8fb86e4125c4d4ca984da9763f83c3d269a1469468946c307d8a343d5ce1c",
+        "scientific_admission_created": false
+      }
+    },
+    "runtime_vector_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "schema_version": {
+      "const": "structure-mas-current-capture-source-binding/1.2"
+    },
+    "scientific_admission_created": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "issuer",
+    "current_binding",
+    "fixture_only",
+    "scientific_admission_created",
+    "assessment_policy_ref",
+    "runtime_vector_ref",
+    "current_capture_source_refs",
+    "historical_only_original_capture_source_refs",
+    "historical_source_aliases",
+    "permitted_use",
+    "collector_family",
+    "retained_capture_execute_authorization"
+  ],
+  "title": "Root current capture source binding while retaining assessment policy f3",
+  "type": "object"
+}

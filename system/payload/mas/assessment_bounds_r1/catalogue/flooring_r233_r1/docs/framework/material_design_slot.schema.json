@@ -1,0 +1,207 @@
+{
+  "$comment": "Used thin films may have null thickness if their declared quantity basis is known; physical input gates remain mandatory. Zero alone never implies absence. This schema creates no release.",
+  "$id": "urn:structure:material-design-slot:1.1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "use_state": {
+            "const": "intentionally_unused"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "explicit_unused_intent": {
+            "const": true
+          },
+          "material_identity": {
+            "type": "null"
+          },
+          "thickness_m": {
+            "const": 0
+          }
+        },
+        "required": [
+          "explicit_unused_intent"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "use_state": {
+            "const": "used"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "explicit_unused_intent": {
+            "const": false
+          },
+          "material_identity": {
+            "additionalProperties": false,
+            "properties": {
+              "authority_namespace_id": {
+                "minLength": 1,
+                "not": {
+                  "pattern": "^[Ll][Aa][Tt][Ee][Ss][Tt]$"
+                },
+                "type": "string"
+              },
+              "option_version": {
+                "minLength": 1,
+                "not": {
+                  "pattern": "^[Ll][Aa][Tt][Ee][Ss][Tt]$"
+                },
+                "type": "string"
+              },
+              "permanent_object_id": {
+                "minLength": 1,
+                "not": {
+                  "pattern": "^[Ll][Aa][Tt][Ee][Ss][Tt]$"
+                },
+                "type": "string"
+              }
+            },
+            "required": [
+              "authority_namespace_id",
+              "permanent_object_id",
+              "option_version"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "quantity_basis"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "use_state": {
+            "enum": [
+              "unknown",
+              "not_applicable"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "explicit_unused_intent": {
+            "const": false
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "explicit_unused_intent": {
+      "type": "boolean"
+    },
+    "fixed": {
+      "type": "boolean"
+    },
+    "material_identity": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "authority_namespace_id": {
+              "minLength": 1,
+              "not": {
+                "pattern": "^[Ll][Aa][Tt][Ee][Ss][Tt]$"
+              },
+              "type": "string"
+            },
+            "option_version": {
+              "minLength": 1,
+              "not": {
+                "pattern": "^[Ll][Aa][Tt][Ee][Ss][Tt]$"
+              },
+              "type": "string"
+            },
+            "permanent_object_id": {
+              "minLength": 1,
+              "not": {
+                "pattern": "^[Ll][Aa][Tt][Ee][Ss][Tt]$"
+              },
+              "type": "string"
+            }
+          },
+          "required": [
+            "authority_namespace_id",
+            "permanent_object_id",
+            "option_version"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quantity_basis": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "slot_instance_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "slot_role": {
+      "enum": [
+        "foundation_loadbearing_structure",
+        "foundation_insulation",
+        "foundation_flooring",
+        "external_wall_interior_finish",
+        "external_wall_core_structure",
+        "external_wall_insulation",
+        "external_wall_exterior_finish",
+        "internal_wall_finish_side_a",
+        "internal_wall_core_structure",
+        "internal_wall_finish_side_b",
+        "floor_upper_finish",
+        "floor_screed_load_distribution",
+        "floor_insulation",
+        "floor_loadbearing_structure",
+        "floor_underside_finish",
+        "roof_interior_finish",
+        "roof_loadbearing_structure",
+        "roof_insulation",
+        "roof_weatherproofing_covering",
+        "window_glazing"
+      ]
+    },
+    "thickness_m": {
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "use_state": {
+      "enum": [
+        "used",
+        "intentionally_unused",
+        "unknown",
+        "not_applicable"
+      ]
+    }
+  },
+  "required": [
+    "slot_instance_id",
+    "slot_role",
+    "use_state",
+    "fixed",
+    "material_identity",
+    "thickness_m"
+  ],
+  "title": "Material proposal slot identity with Flooring; explicit absence is not runtime admission",
+  "type": "object"
+}

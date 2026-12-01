@@ -1,0 +1,411 @@
+{
+  "Uuid": "a716a4ded56556488860fef9f7c2c553",
+  "IsCustomNode": false,
+  "Description": "Manual · selected BasicWall · explicit admitted material_mode package · preview/confirm · native capture · normal Path A · three-wall five-view comparison. Source/mechanism; new Host UI unvalidated.",
+  "Name": "MAS_Selected_Wall_Material_Client_R1_UNVALIDATED",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "fb5a64e5e792452585595e4b0c4678f3",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "8ed8ee0538f04bcfbd86081f1765445c",
+          "Name": "",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "DesignScript",
+      "Code": "false;"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# Ordinary Manual user entry. The installed graph locates its own Source.\nimport hashlib, os, stat, types\nfrom pathlib import Path\nEXPECTED_SHA = '30acdda42b0a23d81355515871da480a7474a12e8ac05ddfb4a224052b43c41e'\nEXPECTED_BYTES = 11954\nEXPECTED_RELATIVE = '.bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/material_library_client_r1/bootstrap.py'\nEXPECTED_GRAPH = \"MAS_Selected_Wall_Material_Client_R1_UNVALIDATED.dyn\"\nif IN[0] is not True:\n    OUT = [[], \"NOT_STARTED | Manual / bewusst aktivieren\", {\"status\":\"NOT_STARTED\"}]\nelse:\n    operation_result = None\n    try:\n        import clr\n        clr.AddReference(\"DynamoRevitDS\")\n        from Dynamo.Applications import DynamoRevit\n        model = DynamoRevit.RevitDynamoModel\n        if model is None or model.CurrentWorkspace is None:\n            raise ValueError(\"CLIENT_CURRENT_DYNAMO_WORKSPACE_REQUIRED\")\n        graph = Path(str(model.CurrentWorkspace.FileName))\n        if not graph.is_absolute() or graph.name != EXPECTED_GRAPH:\n            raise ValueError(\"CLIENT_OPEN_INSTALLED_NAMED_GRAPH_REQUIRED\")\n        path = graph.parent / \"bootstrap.py\"\n        root = path.parents[5]\n        if path.relative_to(root).as_posix() != EXPECTED_RELATIVE:\n            raise ValueError(\"CLIENT_FIXED_INSTALLED_SOURCE_LOCATION_REQUIRED\")\n        for part in (path, *path.parents):\n            s = part.lstat()\n            if part.is_symlink() or getattr(s,\"st_file_attributes\",0) & 0x400:\n                raise ValueError(\"CLIENT_SOURCE_REPARSE_REFUSED\")\n        before = path.lstat()\n        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:\n            raise ValueError(\"CLIENT_SOURCE_SINGLE_HARDLINK_REQUIRED\")\n        signature = lambda s:(s.st_dev,s.st_ino,s.st_nlink,s.st_size,s.st_mtime_ns)\n        with path.open(\"rb\") as held:\n            raw = held.read()\n            if len(raw)!=EXPECTED_BYTES or hashlib.sha256(raw).hexdigest()!=EXPECTED_SHA:\n                raise ValueError(\"CLIENT_FIXED_BOOTSTRAP_BYTES_SHA_REQUIRED\")\n            def guard():\n                if signature(before)!=signature(os.fstat(held.fileno())) or signature(before)!=signature(path.lstat()):\n                    raise ValueError(\"CLIENT_GRAPH_RETAINED_BOOTSTRAP_CHANGED\")\n            guard.source_fd = held.fileno()\n            guard.source_ref = {\"relative_path\":EXPECTED_RELATIVE,\"bytes\":EXPECTED_BYTES,\"sha256\":EXPECTED_SHA}\n            module = types.ModuleType(\"mas_selected_wall_client_entry_r1\")\n            module.__file__ = str(path)\n            exec(compile(raw,str(path),\"exec\"),module.__dict__)\n            OUT = module.in_dynamo(enabled=True,source_guard=guard)\n            operation_result = OUT[2]\n            guard()\n    except Exception as error:\n        import traceback\n        OUT = [[],\"Selected-wall entry unavailable: \"+str(error),{\"status\":\"unavailable\",\"reason\":str(error),\n            \"traceback\":traceback.format_exc(),\"clear_previous_heatmap\":True,\n            \"operation_returned_before_source_failure\":operation_result}]\n",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "1a68b58dfc3f44ee926b1d6ed56a784c",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "8ce61ca23790468f8ac6c08450346986",
+          "Name": "IN[0]",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "cd066d3b5d665c47acc6f86a25dc0876",
+          "Name": "IN[1]",
+          "Description": "Manual invocation nonce; no scientific input or authorization",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e7fe655e347c4ed2bc3f32450f9ab91a",
+          "Name": "OUT",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "运行嵌入 Python 脚本。"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "c793c9488ca245f1a276a20bcfe2b0a3",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "2461a7226a6a406bbe22be8f2f18794c",
+          "Name": "data",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4428054639ee454abf88b7a287a519c1",
+          "Name": "",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "DesignScript",
+      "Code": "data[0];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "815361a016984415999db20494fbbf96",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "2d61a3629cf042cb9489e40b34c40207",
+          "Name": "data",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "be25932697014414bef645b76946945f",
+          "Name": "",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "DesignScript",
+      "Code": "data[1];"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 550.0,
+      "WatchHeight": 320.0,
+      "Id": "03572767fe354bdfa8a8a27405b85425",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "dc52f18e10794803b4548679d349f37f",
+          "Name": "",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "50c097151e4f42d59fc59ba44983659f",
+          "Name": "",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Current exact owner/input metadata"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "ee4219611d174c06b5f3333329415df6",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "8c6dccc1c0654431891a36f37cae1db7",
+          "Name": "data",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "5b3b7cda60ca4bbda77aa17e0ef08a4e",
+          "Name": "",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "DesignScript",
+      "Code": "data[2];"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 550.0,
+      "WatchHeight": 320.0,
+      "Id": "5eec0c0b1eb9474b987d892c83dab017",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "d2021f9074a5405582df866526b40886",
+          "Name": "",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "d9744bc781ca44bc98231da61970f7fa",
+          "Name": "",
+          "Description": "Current-design Manual input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Current exact owner/input metadata"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "9c48b3d49fd85ef58189ed81324d508c",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a0180be330115b08835418bf2d122d09",
+          "Name": "",
+          "Description": "Manual invocation nonce",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Changed integer dependency for one explicit Manual invocation",
+      "Code": "0;"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "8ed8ee0538f04bcfbd86081f1765445c",
+      "End": "8ce61ca23790468f8ac6c08450346986",
+      "Id": "e88151924cae401181e4393cbbddbd12",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e7fe655e347c4ed2bc3f32450f9ab91a",
+      "End": "2461a7226a6a406bbe22be8f2f18794c",
+      "Id": "16d0cc6373cd4337a82db1713ec81cc0",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e7fe655e347c4ed2bc3f32450f9ab91a",
+      "End": "2d61a3629cf042cb9489e40b34c40207",
+      "Id": "6a0fd77d77ee400e83c97b4a99f1e7e0",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e7fe655e347c4ed2bc3f32450f9ab91a",
+      "End": "8c6dccc1c0654431891a36f37cae1db7",
+      "Id": "e4658cdcc1f74d50ad13dd545eeb6dbc",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "be25932697014414bef645b76946945f",
+      "End": "dc52f18e10794803b4548679d349f37f",
+      "Id": "b6671709b59141f29accc5e643716c97",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "5b3b7cda60ca4bbda77aa17e0ef08a4e",
+      "End": "d2021f9074a5405582df866526b40886",
+      "Id": "2175b6abd1b64b10bb1eae8e7131757b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a0180be330115b08835418bf2d122d09",
+      "End": "cd066d3b5d665c47acc6f86a25dc0876",
+      "Id": "37bcbfdbd18e5de6bd84d649fbb3db9f",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Thumbnail": "",
+  "GraphDocumentationURL": "",
+  "ExtensionWorkspaceData": [],
+  "Author": "MAS owner engineering",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterName": "None",
+    "LinterWarnings": []
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.7.0.11777",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "背景预览(_B)",
+      "EyeX": 15.0,
+      "EyeY": 70.0,
+      "EyeZ": 70.0,
+      "LookX": 0.0,
+      "LookY": -70.0,
+      "LookZ": -70.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "fb5a64e5e792452585595e4b0c4678f3",
+        "Name": "1 显式启用 false → true；Manual 每次运行请求一次当前 Path A",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0.0,
+        "Y": 0.0
+      },
+      {
+        "Id": "1a68b58dfc3f44ee926b1d6ed56a784c",
+        "Name": "5 CPython3 当前墙完整重采集 → 正常 API prepare/execute/read",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 700.0,
+        "Y": 160.0
+      },
+      {
+        "Id": "c793c9488ca245f1a276a20bcfe2b0a3",
+        "Name": "6 完整墙＋四外表面代表视图；灰色表示 unavailable",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1200.0,
+        "Y": -100.0
+      },
+      {
+        "Id": "815361a016984415999db20494fbbf96",
+        "Name": "7 精确 V/L/H、颜色与边界说明",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 1200.0,
+        "Y": 100.0
+      },
+      {
+        "Id": "03572767fe354bdfa8a8a27405b85425",
+        "Name": "8 当前结果说明（无旧结果回填）",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 1500.0,
+        "Y": 100.0
+      },
+      {
+        "Id": "ee4219611d174c06b5f3333329415df6",
+        "Name": "9 原快照、capture/owner pins、同包身份与实际 effects",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 1200.0,
+        "Y": 500.0
+      },
+      {
+        "Id": "5eec0c0b1eb9474b987d892c83dab017",
+        "Name": "10 当前原字节与 owner 元数据",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 1500.0,
+        "Y": 500.0
+      },
+      {
+        "Id": "9c48b3d49fd85ef58189ed81324d508c",
+        "Name": "Manual trigger nonce: increment before a new Manual Run",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0.0,
+        "Y": 140.0
+      }
+    ],
+    "Annotations": [],
+    "X": 0.0,
+    "Y": 0.0,
+    "Zoom": 0.65
+  }
+}

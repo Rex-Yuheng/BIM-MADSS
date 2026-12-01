@@ -1,0 +1,26 @@
+{
+  "application_endpoints": {
+    "current_owner": {
+      "host": "127.0.0.1",
+      "port": 35949
+    },
+    "schema_version": "mas-local-application-endpoints/1.0"
+  },
+  "fixture_only": false,
+  "owner_cold_start_binding": {
+    "active_project_locator": "installation/active-project.json",
+    "initialization_receipt_locator": "installation/initialized.json",
+    "lifecycle_profile_ref": {
+      "bytes": 183272,
+      "relative_path": "standalone_r1/installation_lifecycle_profile.json",
+      "sha256": "4a64a1f0d1128c082f1150fa98723ada59cde5bdf0e86cf6f076426f8ced9f2f"
+    },
+    "ordinary_runtime_profile_ref": {
+      "bytes": 719427,
+      "relative_path": "standalone_r1/installed_ordinary_runtime_policy.json",
+      "sha256": "e05ad0e5915ced643f5031c081c974901d44cf32c8cfeb3428fb73b9a3937277"
+    },
+    "schema_version": "mas-owner-cold-start-binding/1.2"
+  },
+  "schema_version": "mas-standalone-fixed-deployment/1.2"
+}

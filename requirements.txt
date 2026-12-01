@@ -1,0 +1,11 @@
+# Python packages of the MAS back end, with the versions used in the thesis tests
+pymoo==0.6.2
+numpy==2.5.3
+scipy==1.18.1
+moocore==0.3.2
+shapely==2.2.0
+ifcopenshell==0.9.0
+pydantic==2.14.0
+fastapi==0.143.0
+uvicorn==0.54.0
+matplotlib==3.11.2

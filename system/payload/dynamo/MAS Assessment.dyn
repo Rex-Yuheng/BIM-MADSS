@@ -1,0 +1,650 @@
+{
+  "Uuid": "952b78c8-9045-5739-9e62-47a8435fde2f",
+  "IsCustomNode": false,
+  "Description": "Manual Run connects the current Revit document to MAS desktop and reads saved ENV geometry in Dynamo. Open MAS desktop to review scope, confirm facade quantities, accept the model, or run an assessment.",
+  "Name": "MAS Assessment",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "1cf0cfb69bdf45a8819f3f63f50fc987",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "23b433de6b6e4c22b7427f516e041bb5",
+          "Name": "string",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Ready: use Manual Run to open native MAS tools. Preview and Analyze remain explicit native actions.",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "549238bdc81641ab89ebaf97ca55ebe4",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "f49890fae469422192433b2b39f6ab76",
+          "Name": "string",
+          "Description": "Installer-managed validation input",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Installer-managed validation input. No user edits are needed.",
+      "Code": "\"installed\";"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "b66c1d32698a443a9ab3101f48950db1",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "542f911774a04e85a03809ac1ac592a7",
+          "Name": "string",
+          "Description": "Installer-managed validation input",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Installer-managed validation input. No user edits are needed.",
+      "Code": "\"045c76646df7803a8c16c7ab0e4e8734b060020d8fd4bf5924592025f37c3041\";"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "6ac562d720ce41be8ec490b76b9e758e",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "3aeebadbd4b7472ab3e70e15abdaa130",
+          "Name": "string",
+          "Description": "Installer-managed validation input",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Installer-managed validation input. No user edits are needed.",
+      "Code": "\"{}\";"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "EXPECTED_RELATIVE = '.bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/unified21_identity_r1/bootstrap.py'\nGRAPH_RELATIVE = '.bounded/mas_product_integrated_closure_r1/product_runtime_r1/dynamo/unified21_identity_r1/graph.dyn'\nBOOTSTRAP_HASH_INPUT_NODE = 'b66c1d32698a443a9ab3101f48950db1'\n# Explicit engineering operation. Source and local issued inputs stay held.\nimport hashlib, json, os, stat, types\nfrom pathlib import Path\nimport traceback\nimport uuid\n\ndef connection_failure(error):\n    \"\"\"Keep the CLR invocation chain and the Python frames without frame locals.\"\"\"\n    result, pending, seen = [], [error], set()\n    while pending and len(result) < 12:\n        exc = pending.pop()\n        if exc is None or id(exc) in seen:\n            continue\n        seen.add(id(exc))\n        clr_type = getattr(exc, 'GetType', None)\n        frames = traceback.extract_tb(getattr(exc, '__traceback__', None), limit=-12)\n        result.append({\n            'type': str(clr_type().FullName) if callable(clr_type) else type(exc).__name__,\n            'message': str(getattr(exc, 'Message', None) or exc)[:2048],\n            'python_frames': [[frame.filename, frame.lineno, frame.name] for frame in frames],\n            'managed_stack': str(getattr(exc, 'StackTrace', None) or '')[:8192],\n        })\n        pending.extend([getattr(exc, '__cause__', None) or getattr(exc, '__context__', None),\n                        getattr(exc, 'InnerException', None)])\n    return result\n\ndef connection_log(stage, error=None, detail=None):\n    \"\"\"Record before OUT conversion. Diagnostic I/O must not change the operation.\"\"\"\n    try:\n        record = {'run': diagnostic_id, 'pid': os.getpid(), 'stage': stage}\n        if error is not None:\n            record['exceptions'] = connection_failure(error)\n        if detail is not None:\n            record['detail'] = str(detail)[:2048]\n        message = json.dumps(record, ensure_ascii=True, separators=(',', ':'))\n        try:\n            from Dynamo.Applications import DynamoRevit\n            DynamoRevit.RevitDynamoModel.Logger.Log('MAS connection ' + message)\n        except Exception:\n            if error is not None or detail is not None:\n                import tempfile\n                with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', prefix='MAS-Dynamo-connection-',\n                                                 suffix='.json', delete=False) as log:\n                    log.write(message)\n    except Exception:\n        pass\n\nEXPECTED_SHA = '045c76646df7803a8c16c7ab0e4e8734b060020d8fd4bf5924592025f37c3041'\nEXPECTED_BYTES = 137165\noperation = \"model_tools\" if IN[0] is True else \"not_started\" if IN[0] is False else str(IN[0])\nif operation == \"not_started\":\n    OUT = [[], [\"NOT_STARTED | select an operation and use Manual Run\"], {\"status\": \"NOT_STARTED\"}]\nelse:\n    operation_result = None\n    diagnostic_id = uuid.uuid4().hex\n    stage = 'graph_entry'\n    try:\n        connection_log(stage)\n        if str(IN[2]) != EXPECTED_SHA:\n            raise ValueError(\"FIXED_BOOTSTRAP_SHA_REQUIRED\")\n        import clr\n        clr.AddReference(\"DynamoRevitDS\")\n        from Dynamo.Applications import DynamoRevit\n        workspace = DynamoRevit.RevitDynamoModel.CurrentWorkspace\n        graph_path = Path(str(workspace.FileName))\n        if not graph_path.is_absolute():\n            raise ValueError(\"INSTALLED_GRAPH_ABSOLUTE_PATH_REQUIRED\")\n        if graph_path.name == \"MAS Assessment.dyn\" and graph_path.parent.name == \"dynamo\":\n            runtime_root = graph_path.parent.parent\n        elif graph_path.name == \"graph.dyn\" and graph_path.parent.name == \"unified21_identity_r1\" and graph_path.parent.parent.name == \"dynamo\":\n            runtime_root = graph_path.parent.parent.parent\n        else:\n            raise ValueError(\"SELECTED_PUBLIC_OR_EXISTING_GRAPH_PATH_REQUIRED\")\n        stage = 'verify_bootstrap'\n        path = runtime_root / \"dynamo/unified21_identity_r1/bootstrap.py\"\n        if str(IN[1]) != \"installed\" and Path(str(IN[1])) != path:\n            raise ValueError(\"INSTALLED_GRAPH_BOOTSTRAP_LOCATION_MISMATCH\")\n        for part in (path, *path.parents):\n            value = part.lstat()\n            if part.is_symlink() or getattr(value, \"st_file_attributes\", 0) & 0x400:\n                raise ValueError(\"SOURCE_REPARSE_REFUSED\")\n        signature = lambda s: (s.st_dev, s.st_ino, s.st_nlink, s.st_size, s.st_mtime_ns)\n        before = path.lstat()\n        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:\n            raise ValueError(\"SOURCE_SINGLE_HARDLINK_REQUIRED\")\n        held=path.open(\"rb\")\n        guard=None\n        try:\n            source = held.read()\n            if len(source) != EXPECTED_BYTES or hashlib.sha256(source).hexdigest() != EXPECTED_SHA:\n                raise ValueError(\"BOOTSTRAP_ORIGINAL_BYTES_SHA_MISMATCH\")\n            def guard(_held=held,_before=before,_path=path,_signature=signature):\n                if _signature(_before) != _signature(os.fstat(_held.fileno())) or _signature(_before) != _signature(_path.lstat()):\n                    raise ValueError(\"RETAINED_BOOTSTRAP_PATH_OR_FILE_CHANGED\")\n            guard.source_fd = held.fileno()\n            guard.source_ref = {\"relative_path\": EXPECTED_RELATIVE, \"bytes\": len(source), \"sha256\": EXPECTED_SHA}\n            guard.runtime_root = runtime_root\n            guard.release_source=held.close\n            guard()\n            module = types.ModuleType(\"mas_new_project_material_entry_r5\")\n            module.__file__ = str(path)\n            exec(compile(source, str(path), \"exec\"), module.__dict__)\n            guard.loaded_bootstrap = module\n            stage = 'open_connection'\n            guard.connection_log = connection_log\n            OUT = module.run(operation=operation, request_json=str(IN[3]), source_guard=guard)\n            operation_result = OUT[2] if len(OUT) == 3 else OUT[1]\n            guard()\n            connection_log('return_to_dynamo')\n        finally:\n            if guard is None or not getattr(guard,'persistent_source_owned',False):held.close()\n    except Exception as error:\n        connection_log(stage, error)\n        OUT = [[], [\"ENTRY unavailable: \" + str(error)], {\"status\": \"unavailable\", \"reason\": str(error),\n            \"traceback\": traceback.format_exc(), \"native_error_effects\": getattr(error, \"effects\", None), \"operation_returned_before_source_failure\": operation_result, \"model_changes_committed\": operation_result.get(\"model_changes_committed\", \"unknown_if_operation_started\") if isinstance(operation_result, dict) else \"unknown_if_operation_started\", \"old_capture_reused\": False}]\n",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "11afe0171b4f4ab8855eeb8800374b3e",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "de52c46e131a4e2897ddccc2280df459",
+          "Name": "IN[0]",
+          "Description": "Explicit new-project engineering input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f49c4fbb327a4f9a8531c5b531499e76",
+          "Name": "IN[1]",
+          "Description": "Explicit new-project engineering input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d564d9e245614d479077da0f89b7da0a",
+          "Name": "IN[2]",
+          "Description": "Explicit new-project engineering input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "a487da720f7e4437bf3a465e9bee9dad",
+          "Name": "IN[3]",
+          "Description": "Explicit new-project engineering input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "b7d10b4a672643a38d7a57be173762ad",
+          "Name": "OUT",
+          "Description": "Explicit new-project engineering input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Explicit Manual Run opens the native action/scope UI. Capture and analysis require the user-selected preview action."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "788dc7abae9748769baa044153839aa6",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "3cce84c39b6945e7b956c7f9b9b56315",
+          "Name": "data",
+          "Description": "data",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "6e280d8344454bca83f898710e2e9e11",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(data, 0)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Extracts the returned operation status.",
+      "Code": "data[1];"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 420.0,
+      "WatchHeight": 200.0,
+      "Id": "c0a2f65365e64f2dbdc294cce011451c",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "b45e231d2a3743778b70469804d76c2a",
+          "Name": "",
+          "Description": "Explicit new-project engineering input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "8ca5b2c54317461d8f31d5e10cb6a165",
+          "Name": "",
+          "Description": "Explicit new-project engineering input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Displays the returned operation status."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "2fad76a7a4824efc83942bffab68d459",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "ba6f81bbc48c453dab737e3e6c11dd07",
+          "Name": "data",
+          "Description": "data",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "45653a5106504f07a26bded63189ebe5",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(data, 1)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Extracts the returned operation result and its references.",
+      "Code": "data[2];"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "4502b88ff744487a8b38fee7e2b5025e",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "986aecf5397949d1a6ae3dd12e4ada7a",
+          "Name": "",
+          "Description": "Explicit new-project engineering input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "9aa4fe14b6584271bedbe2dff985228c",
+          "Name": "",
+          "Description": "Explicit new-project engineering input/output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Displays the returned operation result. The graph does not automatically save the RVT file."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "a5d1c0de5e1e4c7a9f3b6a2e0c4d8f11",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c1d2e3f4a5b64c7d8e9f0a1b2c3d4e51",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "UniqueId of the element selected in Revit; set by the MAS Live Link.",
+      "Code": "\"\";"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "b7e2f1a09c3d4e5f8a6b1c2d3e4f5a62",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "d2e3f4a5b6c74d8e9f0a1b2c3d4e5f62",
+          "Name": "uid",
+          "Description": "uid",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e3f4a5b6c7d84e9f0a1b2c3d4e5f6a73",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "The selected Revit element, shown in the Dynamo preview.",
+      "Code": "Revit.Elements.ElementSelector.ByUniqueId(List.FilterByBoolMask([uid], [uid != \"\"])[\"in\"], true);"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "23b433de6b6e4c22b7427f516e041bb5",
+      "End": "de52c46e131a4e2897ddccc2280df459",
+      "Id": "e181ad885aa34753b70a1230f9c928e2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f49890fae469422192433b2b39f6ab76",
+      "End": "f49c4fbb327a4f9a8531c5b531499e76",
+      "Id": "ee98b1c829da466797b8da3265ae0ba6",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "542f911774a04e85a03809ac1ac592a7",
+      "End": "d564d9e245614d479077da0f89b7da0a",
+      "Id": "4986ca885d2a42e9b5309246ea37078b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "3aeebadbd4b7472ab3e70e15abdaa130",
+      "End": "a487da720f7e4437bf3a465e9bee9dad",
+      "Id": "5b8b492bb9a94f79800ef13b44d60e9d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "b7d10b4a672643a38d7a57be173762ad",
+      "End": "3cce84c39b6945e7b956c7f9b9b56315",
+      "Id": "29320e1ed3264c95aacf89fe5ef37f70",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "b7d10b4a672643a38d7a57be173762ad",
+      "End": "ba6f81bbc48c453dab737e3e6c11dd07",
+      "Id": "353e852640fb403fa4ccbd9c5be73962",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "6e280d8344454bca83f898710e2e9e11",
+      "End": "b45e231d2a3743778b70469804d76c2a",
+      "Id": "581812dde8b44e25bd4b276b427a0b88",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "45653a5106504f07a26bded63189ebe5",
+      "End": "986aecf5397949d1a6ae3dd12e4ada7a",
+      "Id": "d908de518e044dc2a4ddbbcecd916d58",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c1d2e3f4a5b64c7d8e9f0a1b2c3d4e51",
+      "End": "d2e3f4a5b6c74d8e9f0a1b2c3d4e5f62",
+      "Id": "f4a5b6c7d8e94f0a1b2c3d4e5f6a7b84",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [
+    {
+      "Name": "current_wall_capture.py",
+      "ReferenceType": "External",
+      "Nodes": [
+        "0487d22fe1cc400fa27f53b71134fa33"
+      ]
+    }
+  ],
+  "EnableLegacyPolyCurveBehavior": true,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "39e8ddfe-c47e-496a-9fd7-9541867b8712",
+      "Name": "Properties",
+      "Version": "3.7",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "b9e5756e-32dd-4e15-a153-ad6d5a5bbc0a",
+      "Name": "Generative Design",
+      "Version": "9.3",
+      "Data": {}
+    }
+  ],
+  "Author": "MAS",
+  "Linting": {
+    "activeLinter": "无",
+    "activeLinterId": "44a6c316-2915-4943-83ab-28745922ec60",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.7.0.11777",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": 15.0,
+      "EyeY": 70.0,
+      "EyeZ": 70.0,
+      "LookX": 0.0,
+      "LookY": -70.0,
+      "LookZ": -70.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "1cf0cfb69bdf45a8819f3f63f50fc987",
+        "Name": "Ready | Manual Run opens MAS tools",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0.0,
+        "Y": 0.0
+      },
+      {
+        "Id": "549238bdc81641ab89ebaf97ca55ebe4",
+        "Name": "Managed runtime locator | read only",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0.0,
+        "Y": 160.0
+      },
+      {
+        "Id": "b66c1d32698a443a9ab3101f48950db1",
+        "Name": "Managed Source validation | read only",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0.0,
+        "Y": 300.0
+      },
+      {
+        "Id": "6ac562d720ce41be8ec490b76b9e758e",
+        "Name": "Managed request | read only",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0.0,
+        "Y": 440.0
+      },
+      {
+        "Id": "11afe0171b4f4ab8855eeb8800374b3e",
+        "Name": "Open native MAS actions",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 780.0,
+        "Y": 190.0
+      },
+      {
+        "Id": "788dc7abae9748769baa044153839aa6",
+        "Name": "Saved assessment values and status",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 1160.0,
+        "Y": 0.0
+      },
+      {
+        "Id": "c0a2f65365e64f2dbdc294cce011451c",
+        "Name": "Saved assessment values",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 1640.0,
+        "Y": 0.0
+      },
+      {
+        "Id": "2fad76a7a4824efc83942bffab68d459",
+        "Name": "Saved component, slot and snapshot details",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 1160.0,
+        "Y": 340.0
+      },
+      {
+        "Id": "4502b88ff744487a8b38fee7e2b5025e",
+        "Name": "Saved formal details",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 1640.0,
+        "Y": 340.0
+      },
+      {
+        "Id": "a5d1c0de5e1e4c7a9f3b6a2e0c4d8f11",
+        "Name": "Revit selection | set by MAS",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0.0,
+        "Y": 740.0
+      },
+      {
+        "Id": "b7e2f1a09c3d4e5f8a6b1c2d3e4f5a62",
+        "Name": "Selected element | preview",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 780.0,
+        "Y": 740.0
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "32bb8a267ebe4c02846f58012e533bdd",
+        "Title": "1 · Inputs",
+        "DescriptionText": "Run switch and the read-only MAS runtime, source and request locators",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "1cf0cfb69bdf45a8819f3f63f50fc987",
+          "549238bdc81641ab89ebaf97ca55ebe4",
+          "b66c1d32698a443a9ab3101f48950db1",
+          "6ac562d720ce41be8ec490b76b9e758e"
+        ],
+        "HasNestedGroups": false,
+        "Left": -40,
+        "Top": -100,
+        "Width": 700,
+        "Height": 680,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -10,
+        "InitialHeight": 590,
+        "TextblockHeight": 75.0,
+        "Background": "#FFC1D676"
+      },
+      {
+        "Id": "41e487d996d84e44b66cdb1de1ae5e5a",
+        "Title": "2 · MAS native actions",
+        "DescriptionText": "Captures the Revit model for MAS and serves its capture requests",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "11afe0171b4f4ab8855eeb8800374b3e"
+        ],
+        "HasNestedGroups": false,
+        "Left": 740,
+        "Top": 90,
+        "Width": 340,
+        "Height": 300,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 180,
+        "InitialHeight": 210,
+        "TextblockHeight": 75.0,
+        "Background": "#FFB9F9E1"
+      },
+      {
+        "Id": "2f2dca57ceef47e9bbb1545c993ad39e",
+        "Title": "3 · Saved results",
+        "DescriptionText": "Assessment values, status and formal details read back from MAS",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "788dc7abae9748769baa044153839aa6",
+          "c0a2f65365e64f2dbdc294cce011451c",
+          "2fad76a7a4824efc83942bffab68d459",
+          "4502b88ff744487a8b38fee7e2b5025e"
+        ],
+        "HasNestedGroups": false,
+        "Left": 1120,
+        "Top": -100,
+        "Width": 1060,
+        "Height": 760,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -10,
+        "InitialHeight": 670,
+        "TextblockHeight": 75.0,
+        "Background": "#FFA4E1FF"
+      },
+      {
+        "Id": "c5fc4c40462b4e5a94be7d1eb23212e9",
+        "Title": "4 · Revit selection preview",
+        "DescriptionText": "Element selected in Revit or from MAS, shown in the Dynamo preview",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "a5d1c0de5e1e4c7a9f3b6a2e0c4d8f11",
+          "b7e2f1a09c3d4e5f8a6b1c2d3e4f5a62"
+        ],
+        "HasNestedGroups": false,
+        "Left": -40,
+        "Top": 640,
+        "Width": 1600,
+        "Height": 280,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 730,
+        "InitialHeight": 190,
+        "TextblockHeight": 75.0,
+        "Background": "#FFFFB8D8"
+      }
+    ],
+    "X": 60.0,
+    "Y": 160.0,
+    "Zoom": 0.62
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "library": "Three.js",
+  "version": "0.186.0",
+  "tag": "r186",
+  "license": "MIT",
+  "license_path": "vendor/three/LICENSE.txt",
+  "no_CDN": true,
+  "assets": [
+    {
+      "path": "vendor/three/three.module.js",
+      "bytes": 662772,
+      "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea",
+      "source_url": "https://raw.githubusercontent.com/mrdoob/three.js/r186/build/three.module.js",
+      "modification": "Unmodified upstream bytes."
+    },
+    {
+      "path": "vendor/three/three.core.js",
+      "bytes": 1458113,
+      "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6",
+      "source_url": "https://raw.githubusercontent.com/mrdoob/three.js/r186/build/three.core.js",
+      "modification": "Unmodified upstream bytes."
+    },
+    {
+      "path": "vendor/three/OrbitControls.js",
+      "bytes": 40767,
+      "sha256": "30386f7141d5ce5d5e0a3ab643e4eb16265f4564466108105ce449857f62fdda",
+      "source_url": "https://raw.githubusercontent.com/mrdoob/three.js/r186/examples/jsm/controls/OrbitControls.js",
+      "modification": "One import specifier changed from 'three' to './three.module.js' for local browser modules."
+    },
+    {
+      "path": "vendor/three/LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "source_url": "https://raw.githubusercontent.com/mrdoob/three.js/r186/LICENSE",
+      "modification": "Unmodified upstream bytes."
+    }
+  ]
+}

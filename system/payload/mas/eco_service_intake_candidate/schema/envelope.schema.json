@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mas:candidate:eco-service:envelope",
+  "$comment": "Inactive service family; exact owner adoption is required. Profile schema remains separately owned.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "construction-mode-release-envelope/1.0"
+    },
+    "mode_id": {
+      "const": "material_mode"
+    },
+    "release_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producer_domain": {
+      "const": "construction_options_library"
+    },
+    "producer_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "source_manifest_schema_version": {
+      "const": "construction-eco-service-release-manifest/1.0-source-candidate"
+    },
+    "source_manifest_path": {
+      "const": "release_manifest.json"
+    },
+    "source_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_index_path": {
+      "const": "service_member_index.json"
+    },
+    "source_index_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "member_set_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "member_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fixture_only": {
+      "type": "boolean"
+    },
+    "publication_state": {
+      "enum": [
+        "synthetic_control_gate_non_evidence",
+        "construction_owner_reviewed_immutable_release"
+      ]
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode_id",
+    "release_id",
+    "producer_domain",
+    "producer_commit",
+    "source_manifest_schema_version",
+    "source_manifest_path",
+    "source_manifest_sha256",
+    "source_index_path",
+    "source_index_sha256",
+    "member_set_sha256",
+    "member_count",
+    "fixture_only",
+    "publication_state",
+    "claim_ceiling"
+  ],
+  "additionalProperties": false
+}

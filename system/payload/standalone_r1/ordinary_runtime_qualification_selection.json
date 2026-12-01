@@ -1,0 +1,20 @@
+{
+  "root_source": {
+    "commit": "621889968842f7867e0bb3b8374e7ca9e0616d63",
+    "members": [
+      {
+        "bytes": 143653,
+        "git_blob": "c324672f9506ab5c75d771cdf49b48deb79673fd",
+        "installed_relative_to_workspace": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_r1/installed_ordinary_runtime_qualification.json",
+        "sha256": "c215ccb8e74e1ac7a1bdf852e22a39a93cb01d92a46f24b1e67716769919b7a0",
+        "source_path": "_bounded_work/U21M/installed_ordinary_runtime_qualification_g30_r1/g33d8-optimization-predecessor-f32ae197397c/ROOT_ACTUAL_INSTALLED_ORDINARY_RUNTIME_QUALIFICATION_R1.json"
+      }
+    ],
+    "tree": "513e2fc75cf3f31809e86d47fcf6158e7642ca64"
+  },
+  "runtime_qualification_ref": {
+    "bytes": 143653,
+    "relative_path": ".bounded/mas_product_integrated_closure_r1/product_runtime_r1/standalone_r1/installed_ordinary_runtime_qualification.json",
+    "sha256": "c215ccb8e74e1ac7a1bdf852e22a39a93cb01d92a46f24b1e67716769919b7a0"
+  }
+}

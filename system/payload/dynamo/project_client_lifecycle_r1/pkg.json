@@ -1,0 +1,12 @@
+{
+  "name": "MAS Project Client Lifecycle",
+  "version": "1.0.0",
+  "description": "Connects the installed MAS workspace without running its Manual graph.",
+  "license": "Proprietary",
+  "dependencies": [],
+  "host_dependencies": ["Revit"],
+  "engine": "dynamo",
+  "engine_version": "3.7.0.11777",
+  "contains_binaries": true,
+  "node_libraries": []
+}

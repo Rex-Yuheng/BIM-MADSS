@@ -1,0 +1,1948 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mas:proposed:material-mode:eco-service-profile:1.1",
+  "$comment": "Source candidate only: not adopted, activated, issued or admitted. Scaffolding rules await user review.",
+  "title": "Proposed independent ECO service subject, review and immutable-release binding",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "mas-material-mode-eco-service-profile/1.1-source-candidate"
+    },
+    "mode_id": {
+      "const": "material_mode"
+    },
+    "workflow_path": {
+      "const": "path_b"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "eco_service_object"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^ECO-SERVICE-[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "content_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "service_type": {
+          "enum": [
+            "scaffolding",
+            "whole_wall_demolition",
+            "disposal",
+            "maintenance"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "event_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "included_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "excluded_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "unknown_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "overlap_scopes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "with_subject_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "status": {
+                "enum": [
+                  "unresolved",
+                  "disjoint_supported",
+                  "already_included_do_not_add"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            },
+            "required": [
+              "with_subject_id",
+              "scope_ids",
+              "status",
+              "evidence_refs"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "disjoint_supported"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence_refs": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/pin"
+                      },
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "position_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "position_text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation_scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Mittel": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+              },
+              "native_unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "currency": {
+                "const": "EUR"
+              },
+              "net_basis": {
+                "const": "net"
+              },
+              "VAT_included": {
+                "const": false
+              },
+              "VAT_rate_percent": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+              },
+              "price_date_or_year": {
+                "type": "string",
+                "minLength": 1
+              },
+              "region": {
+                "type": "string",
+                "minLength": 1
+              },
+              "installed_service_boundary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "included_scopes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "excluded_scopes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "unknown_scopes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "source_pins": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/pin"
+                },
+                "minItems": 1
+              },
+              "source_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trace_fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "position_id",
+              "position_text",
+              "operation_scope",
+              "Mittel",
+              "native_unit",
+              "currency",
+              "net_basis",
+              "VAT_included",
+              "VAT_rate_percent",
+              "price_date_or_year",
+              "region",
+              "installed_service_boundary",
+              "included_scopes",
+              "excluded_scopes",
+              "unknown_scopes",
+              "source_pins",
+              "source_id",
+              "source_type",
+              "source_reference"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "quantity_measurement_rule_reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "whole_wall": {
+          "type": "object",
+          "properties": {
+            "applies": {
+              "type": "boolean"
+            },
+            "coverage_kind": {
+              "enum": [
+                "not_applicable",
+                "complete_composite",
+                "nonoverlapping_itemized",
+                "unresolved"
+              ]
+            },
+            "physical_part_scope_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "coverage_evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pin"
+              }
+            },
+            "independent_service_subject": {
+              "const": true
+            },
+            "material_permanent_identity_reused": {
+              "const": false
+            },
+            "component_mode_option_created": {
+              "const": false
+            },
+            "triggered_by_single_material_replacement": {
+              "const": false
+            }
+          },
+          "required": [
+            "applies",
+            "coverage_kind",
+            "physical_part_scope_ids",
+            "coverage_evidence_refs",
+            "independent_service_subject",
+            "material_permanent_identity_reused",
+            "component_mode_option_created",
+            "triggered_by_single_material_replacement"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "coverage_kind": {
+                    "enum": [
+                      "complete_composite",
+                      "nonoverlapping_itemized"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "physical_part_scope_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true,
+                    "minItems": 1
+                  },
+                  "coverage_evidence_refs": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/pin"
+                    },
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "shared_service": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "not_applicable",
+                "draft_pending_user_rule_review"
+              ]
+            },
+            "physical_service_identity_reference": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "proposed_event_scope_reference": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/pin"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "proposed_sharing_rule_reference": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/pin"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "proposed_allocation_rule_reference": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/pin"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "proposed_allocation_basis": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "rule_adopted": {
+              "const": false
+            },
+            "allocation_performed": {
+              "const": false
+            }
+          },
+          "required": [
+            "status",
+            "physical_service_identity_reference",
+            "proposed_event_scope_reference",
+            "proposed_sharing_rule_reference",
+            "proposed_allocation_rule_reference",
+            "proposed_allocation_basis",
+            "rule_adopted",
+            "allocation_performed"
+          ],
+          "additionalProperties": false
+        },
+        "maintenance_cycle": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "not_applicable",
+                "unavailable",
+                "source_supported",
+                "project_assumption_only",
+                "defined_by_referenced_rule"
+              ]
+            },
+            "source_cycle": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "source_reference": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/pin"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "source_reference"
+              ],
+              "additionalProperties": false
+            },
+            "project_assumption_cycle": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "source_reference": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/pin"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "source_reference"
+              ],
+              "additionalProperties": false
+            },
+            "assumption_reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "replacement_lifetime_used_as_maintenance_cycle": {
+              "const": false
+            }
+          },
+          "required": [
+            "status",
+            "source_cycle",
+            "project_assumption_cycle",
+            "assumption_reason",
+            "replacement_lifetime_used_as_maintenance_cycle"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "source_supported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "source_cycle": {
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "source_reference": {
+                        "$ref": "#/$defs/pin"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "project_assumption_only"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "project_assumption_cycle": {
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "assumption_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "maintenance_rule": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "basis": {
+                  "enum": [
+                    "unavailable",
+                    "native_price_position",
+                    "referenced_existing_ratio_or_formula_rule"
+                  ]
+                },
+                "rule_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "rule_reference": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/pin"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "formula_text_as_declared": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "parameters": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value_as_declared": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "origin": {
+                        "enum": [
+                          "source_rule",
+                          "project_assumption",
+                          "unresolved"
+                        ]
+                      },
+                      "source_reference": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/pin"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "assumption_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value_as_declared",
+                      "unit",
+                      "origin",
+                      "source_reference",
+                      "assumption_reason"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "origin": {
+                              "const": "source_rule"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "value_as_declared": {
+                              "type": "string",
+                              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                            },
+                            "source_reference": {
+                              "$ref": "#/$defs/pin"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "origin": {
+                              "const": "project_assumption"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "value_as_declared": {
+                              "type": "string",
+                              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                            },
+                            "assumption_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "original_approval_coverage": {
+                  "type": "object",
+                  "properties": {
+                    "receipt_refs": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/pin"
+                      }
+                    },
+                    "declared_subject_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1
+                    },
+                    "declared_version": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1
+                    },
+                    "declared_content_sha256": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "covered_fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "scope_limits": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "verification_status": {
+                      "const": "not_verified_by_this_source"
+                    }
+                  },
+                  "required": [
+                    "receipt_refs",
+                    "declared_subject_id",
+                    "declared_version",
+                    "declared_content_sha256",
+                    "covered_fields",
+                    "scope_limits",
+                    "verification_status"
+                  ],
+                  "additionalProperties": false
+                },
+                "formula_execution_performed": {
+                  "const": false
+                }
+              },
+              "required": [
+                "basis",
+                "rule_id",
+                "version",
+                "rule_reference",
+                "formula_text_as_declared",
+                "parameters",
+                "original_approval_coverage",
+                "formula_execution_performed"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "basis": {
+                        "const": "referenced_existing_ratio_or_formula_rule"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "rule_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "version": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "rule_reference": {
+                        "$ref": "#/$defs/pin"
+                      }
+                    }
+                  }
+                }
+              ],
+              "$comment": "An existing approved ratio/formula may be referenced directly within its original covered scope. No independent SIRADOS maintenance position or new cycle is required for that route. References and declarations are not verified/admitted by this Source."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scaffolding_rule_draft": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "pending_user_rule_review"
+                },
+                "adopted": {
+                  "const": false
+                },
+                "prior_rule_reference": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/pin"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "proposed_operation_scope": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "proposed_event_scope": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "proposed_sharing_scope": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "proposed_allocation_scope": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "source_included_period": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                    },
+                    "unit": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1
+                    },
+                    "source_reference": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/pin"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "source_reference"
+                  ],
+                  "additionalProperties": false
+                },
+                "source_additional_period": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                    },
+                    "unit": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1
+                    },
+                    "source_reference": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/pin"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "source_reference"
+                  ],
+                  "additionalProperties": false
+                },
+                "execute_rule": {
+                  "const": false
+                }
+              },
+              "required": [
+                "status",
+                "adopted",
+                "prior_rule_reference",
+                "proposed_operation_scope",
+                "proposed_event_scope",
+                "proposed_sharing_scope",
+                "proposed_allocation_scope",
+                "source_included_period",
+                "source_additional_period",
+                "execute_rule"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permitted_use": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "service_type",
+        "description",
+        "operation_scope",
+        "event_scope",
+        "included_scopes",
+        "excluded_scopes",
+        "unknown_scopes",
+        "overlap_scopes",
+        "positions",
+        "quantity_measurement_rule_reference",
+        "whole_wall",
+        "shared_service",
+        "maintenance_cycle",
+        "maintenance_rule",
+        "scaffolding_rule_draft",
+        "permitted_use",
+        "warnings"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "service_type": {
+                "const": "scaffolding"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scaffolding_rule_draft": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": "pending_user_rule_review"
+                  },
+                  "adopted": {
+                    "const": false
+                  },
+                  "prior_rule_reference": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/pin"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "proposed_operation_scope": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "proposed_event_scope": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "proposed_sharing_scope": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "proposed_allocation_scope": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "source_included_period": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "source_reference": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/pin"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit",
+                      "source_reference"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "source_additional_period": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "source_reference": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/pin"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit",
+                      "source_reference"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "execute_rule": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "status",
+                  "adopted",
+                  "prior_rule_reference",
+                  "proposed_operation_scope",
+                  "proposed_event_scope",
+                  "proposed_sharing_scope",
+                  "proposed_allocation_scope",
+                  "source_included_period",
+                  "source_additional_period",
+                  "execute_rule"
+                ],
+                "additionalProperties": false
+              },
+              "shared_service": {
+                "properties": {
+                  "status": {
+                    "const": "draft_pending_user_rule_review"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "scaffolding_rule_draft": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "service_type": {
+                "enum": [
+                  "whole_wall_demolition",
+                  "disposal"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "whole_wall": {
+                "properties": {
+                  "applies": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "service_type": {
+                "const": "maintenance"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "maintenance_rule": {
+                "type": "object",
+                "properties": {
+                  "basis": {
+                    "enum": [
+                      "unavailable",
+                      "native_price_position",
+                      "referenced_existing_ratio_or_formula_rule"
+                    ]
+                  },
+                  "rule_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "rule_reference": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/pin"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "formula_text_as_declared": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "parameters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "value_as_declared": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                        },
+                        "unit": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "minLength": 1
+                        },
+                        "origin": {
+                          "enum": [
+                            "source_rule",
+                            "project_assumption",
+                            "unresolved"
+                          ]
+                        },
+                        "source_reference": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/pin"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "assumption_reason": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value_as_declared",
+                        "unit",
+                        "origin",
+                        "source_reference",
+                        "assumption_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "origin": {
+                                "const": "source_rule"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value_as_declared": {
+                                "type": "string",
+                                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                              },
+                              "source_reference": {
+                                "$ref": "#/$defs/pin"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "origin": {
+                                "const": "project_assumption"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value_as_declared": {
+                                "type": "string",
+                                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                              },
+                              "assumption_reason": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "original_approval_coverage": {
+                    "type": "object",
+                    "properties": {
+                      "receipt_refs": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/pin"
+                        }
+                      },
+                      "declared_subject_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "declared_version": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "declared_content_sha256": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "covered_fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "scope_limits": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "verification_status": {
+                        "const": "not_verified_by_this_source"
+                      }
+                    },
+                    "required": [
+                      "receipt_refs",
+                      "declared_subject_id",
+                      "declared_version",
+                      "declared_content_sha256",
+                      "covered_fields",
+                      "scope_limits",
+                      "verification_status"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "formula_execution_performed": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "basis",
+                  "rule_id",
+                  "version",
+                  "rule_reference",
+                  "formula_text_as_declared",
+                  "parameters",
+                  "original_approval_coverage",
+                  "formula_execution_performed"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "basis": {
+                          "const": "referenced_existing_ratio_or_formula_rule"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "rule_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "version": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "rule_reference": {
+                          "$ref": "#/$defs/pin"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "$comment": "An existing approved ratio/formula may be referenced directly within its original covered scope. No independent SIRADOS maintenance position or new cycle is required for that route. References and declarations are not verified/admitted by this Source."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "maintenance_rule": {
+                      "properties": {
+                        "basis": {
+                          "const": "native_price_position"
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "positions": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "properties": {
+              "maintenance_rule": {
+                "type": "null"
+              },
+              "positions": {
+                "minItems": 1
+              },
+              "maintenance_cycle": {
+                "properties": {
+                  "status": {
+                    "const": "not_applicable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "maintenance_cycle": {
+                "properties": {
+                  "status": {
+                    "const": "defined_by_referenced_rule"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "service_type": {
+                "const": "maintenance"
+              },
+              "maintenance_rule": {
+                "type": "object",
+                "properties": {
+                  "basis": {
+                    "const": "referenced_existing_ratio_or_formula_rule"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "review_binding": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "unsigned",
+            "signed",
+            "rejected"
+          ]
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": "mas-material-mode-eco-service-profile/1.1-source-candidate"
+            },
+            "profile_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "profile_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode_id": {
+              "const": "material_mode"
+            },
+            "workflow_path": {
+              "const": "path_b"
+            },
+            "subject_id": {
+              "type": "string",
+              "pattern": "^ECO-SERVICE-[A-Za-z0-9][A-Za-z0-9._-]*$"
+            },
+            "subject_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "schema_version",
+            "profile_id",
+            "profile_version",
+            "mode_id",
+            "workflow_path",
+            "subject_id",
+            "subject_version",
+            "content_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "source_conversion": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "passed",
+                "failed"
+              ]
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pin"
+              }
+            }
+          },
+          "required": [
+            "status",
+            "evidence_refs"
+          ],
+          "additionalProperties": false
+        },
+        "official_environment": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "not_applicable"
+              ]
+            },
+            "scope_reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pin"
+              }
+            }
+          },
+          "required": [
+            "status",
+            "scope_reason",
+            "evidence_refs"
+          ],
+          "additionalProperties": false
+        },
+        "reviewed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "final_decision": {
+          "enum": [
+            null,
+            "accepted",
+            "rejected"
+          ]
+        },
+        "reviewer_identity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "review_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "signature_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "binding",
+        "source_conversion",
+        "official_environment",
+        "reviewed_fields",
+        "final_decision",
+        "reviewer_identity",
+        "review_time",
+        "signature_ref"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "signed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "final_decision": {
+                "const": "accepted"
+              },
+              "reviewer_identity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "review_time": {
+                "type": "string",
+                "minLength": 1
+              },
+              "signature_ref": {
+                "$ref": "#/$defs/pin"
+              },
+              "reviewed_fields": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "source_conversion": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "evidence_refs": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/pin"
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "official_environment": {
+                "properties": {
+                  "status": {
+                    "const": "not_applicable"
+                  },
+                  "scope_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "release_binding": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "unissued",
+            "issued"
+          ]
+        },
+        "release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "member_record_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "producer_domain": {
+          "const": "construction_options_library"
+        },
+        "producer_commit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "member_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "transport_envelope_schema": {
+          "const": "construction-mode-release-envelope/1.0"
+        },
+        "namespace_contract_id": {
+          "const": "structure-mode-release-namespace-1.2.0"
+        }
+      },
+      "required": [
+        "state",
+        "release_id",
+        "member_record_id",
+        "producer_domain",
+        "producer_commit",
+        "member_path",
+        "transport_envelope_schema",
+        "namespace_contract_id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "issued"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "release_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "member_record_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "producer_commit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "member_path": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "Release membership is a proposed binding, not proof of issuance. The complete member byte hash and manifest byte hash belong to the external immutable transport envelope/index and consumer request; embedding them here would create circular hashes."
+    },
+    "fixture_only": {
+      "type": "boolean"
+    },
+    "formal_readiness_claimed": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode_id",
+    "workflow_path",
+    "profile_id",
+    "profile_version",
+    "subject",
+    "content",
+    "review_binding",
+    "release_binding",
+    "fixture_only",
+    "formal_readiness_claimed"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
