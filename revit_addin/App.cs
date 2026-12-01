@@ -799,6 +799,13 @@ namespace BimMasLiveLink
                         return new { status = "error", message = "A target .rvt path is required." };
                     var template = root.TryGetProperty("template", out var t) ? t.GetString() : null;
                     return Wait(Enqueue("new " + path, app => CreateProject(app, path, template)), 600);
+                case "create_sample":
+                    // Synthetic sample for the public release: a new project with the listed MAS library
+                    // materials and, when the spec has a wall type, four walls of that type; saved to "out".
+                    if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+                        return new { status = "error", message = "Sample spec not found: " + path };
+                    var sampleOut = root.TryGetProperty("out", out var so) ? so.GetString() : null;
+                    return Wait(Enqueue("create sample", app => SampleBuilder.Create(app, path, sampleOut)), 600);
                 case "material_payloads":
                     // Library materials with their MAS payload and visible metadata (for version sync).
                     return Wait(Enqueue("material payloads", app => MaterialPayloads(app.ActiveUIDocument?.Document)), 300);

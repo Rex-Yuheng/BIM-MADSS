@@ -25,6 +25,7 @@ The code accompanies a master's thesis at the Karlsruhe Institute of Technology 
 |---|---|
 | `system/` | Installer scripts, MAS back end (`payload/mas`), web client pages, Dynamo graphs. Includes the thermal check (`payload/mas/thermal_r1`) with the U-value search constraint. Version used for the tests of the thesis. |
 | `revit_addin/` | Source of the Revit 2026 connection add-in (C#, .NET 8), including the write-back of a selected candidate to the model. |
+| `samples/` | Format guide for the three data packages and the Revit material library, and the tools that build a Revit material library and test model from a material package. The synthetic sample files themselves are attached to the release. |
 | `thermal_check/` | MATLAB scripts that recompute U-values and the LCC re-discounting (scenarios and g/d grid) independently, and the tool that builds the thermal-conductivity catalogue from a material package. |
 | `thesis_analysis/` | Scripts that recompute the robustness summaries (five NSGA-II seeds, five random-sampling rounds) and the convergence check (NSGA-II up to 10 generations against random sampling with the same budget) from exported run files or a run store. `run_scripts/` holds the PowerShell and Node.js drivers used to start the series in the MAS client and capture screenshots; they were written for the earlier set-up page with one evaluation-limit field. `matlab_verify/` holds the independent MATLAB recomputation of the thesis results (GWP, LCC, scaffolding, colour position, alternative search with four seeds, U values), one script per block. |
 
@@ -39,14 +40,19 @@ The code accompanies a master's thesis at the Karlsruhe Institute of Technology 
 
 ## Getting started
 
-1. Install the Python packages: `pip install -r requirements.txt`.
-2. Build the Revit add-in in `revit_addin/` with `dotnet build -c Release` and register it in Revit.
-3. Run `system/Setup MAS.cmd`. The installer uses `C:\BIM-MAS` as its default folder. It expects the bundled runtimes (embedded Python, Node.js, desktop shell), which are distributed separately and are not part of this repository.
-4. Import your material, removal and scaffolding packages in the client, bind them to a project, open the Revit model and start an assessment.
+The release `thesis-2026-12-01` provides a ready installer (`BIM-MADSS_Setup.zip`) with the bundled runtimes and the Revit add-in, and a sample zip with synthetic data packages and Revit files.
+
+1. Unpack the installer to a short folder such as `C:\BIM-MADSS_Setup` and run `Setup MAS.cmd`. Some bundled paths are long, so a deep folder can exceed the Windows path limit of 260 characters unless long paths are enabled. The default install folder is `%LOCALAPPDATA%\MAS`.
+2. Close Revit and run `revit_addin\Install-RevitAddin.ps1` from the installer zip with PowerShell 7. Then open a Revit model and run the installed MAS graph in Dynamo once. The MAS client opens.
+3. Load a material, a removal and disposal and a scaffolding package in step 1 of the client, then follow steps 2 to 4 and start an assessment.
+
+`samples/README.md` walks through a full run with the synthetic samples and describes how to convert your own data into the three package formats and into a Revit material library.
+
+To build from source instead, install the Python packages (`pip install -r requirements.txt`), build the add-in in `revit_addin/` with `dotnet build -c Release`, and run `system/Setup MAS.cmd`. The bundled runtimes (embedded Python, Node.js, desktop shell) are only in the installer zip.
 
 ## Data
 
-No source data are included.
+No source data are included. The installer is an empty shell, and the samples contain invented values only.
 
 * Cost and technical records from SIRADOS are licensed and cannot be published. Material packages have to be built from your own sources with the conversion rules described in the thesis. Rule keys in the code refer to SIRADOS item numbers only.
 * The thermal-conductivity catalogue is derived from a material package and is therefore not included. `thermal_check/_tools/build_catalogue.py` rebuilds it.
