@@ -32,13 +32,13 @@ R = mv_row(R, 'HV reference point cost (1.1 x worst usable, preliminary series)'
 
 % ---- thesis values (s505), columns = seeds 42 5 123 579 ----------------------------------------------
 N = struct('stop', [8 10 10 NaN], 'distinct', [570 631 636 NaN], 'thick', [239 299 271 NaN], 'thickp', [41.93 47.39 42.61 NaN], ...
-    'miss', [11 9 10 NaN], 'usable', [320 323 355 NaN], 'gwp', [51.60 51.60 51.21 NaN], 'cost', [NaN NaN NaN NaN], ...
+    'miss', [11 9 10 NaN], 'usable', [320 323 355 NaN], 'gwp', [51.60 51.60 51.21 NaN], 'cost', [134.80 133.10 153.40 NaN], ...
     'nd', [6 5 6 NaN], 'hvw', [86385 86631 83747 NaN], 'hve', [6900 6967 6048 NaN]);
 Q = struct('distinct', [570 631 636 NaN], 'thick', [434 485 503 NaN], 'thickp', [76.14 76.86 79.09 NaN], ...
-    'miss', [13 18 13 NaN], 'usable', [123 128 120 NaN], 'gwp', [51.19 51.05 54.90 NaN], 'cost', [NaN NaN NaN NaN], ...
+    'miss', [13 18 13 NaN], 'usable', [123 128 120 NaN], 'gwp', [51.19 51.05 54.90 NaN], 'cost', [149.70 147.30 167.90 NaN], ...
     'nd', [4 3 3 NaN], 'hvw', [84130 84344 79373 NaN], 'hve', [6037 5937 4749 NaN]);
 X = struct('ratio', [2.60 2.52 2.96 NaN], 'gw', [2.68 2.71 5.51 NaN], 'ge', [14.30 17.35 27.35 NaN], ...
-    'union', [7 5 6 NaN], 'unionN', [6 4 6 NaN], 'randDom', [NaN 2 3 NaN], 'gap', [NaN NaN NaN NaN]);
+    'union', [7 5 6 NaN], 'unionN', [6 4 6 NaN], 'randDom', [NaN 2 3 NaN], 'gap', [NaN 14.20 NaN NaN]);
 
 stat = struct();
 for s = 1:ns
@@ -75,12 +75,12 @@ for s = 1:ns
     R = mv_row(R, [tag ' random pairwise front = saved frontier keys (1 = yes)'], 1, double(isequal(sort(B.keys(fb)), sort(B.front(:)))), 0);
     base = B.base;
     R = mv_row(R, [tag ' NSGA-II lowest GWP'], N.gwp(s), min(A.O(:, 1)), 2, 'kg/m2 BE');
-    R = mv_row(R, [tag ' NSGA-II lowest initial installation cost'], NaN, min(A.O(:, 2)), 2, 'EUR/m2 BE');
+    R = mv_row(R, [tag ' NSGA-II lowest initial installation cost'], N.cost(s), min(A.O(:, 2)), 2, 'EUR/m2 BE');
     R = mv_row(R, [tag ' NSGA-II non-dominated candidates'], N.nd(s), sum(fa), 0);
     R = mv_row(R, [tag ' NSGA-II HV fixed reference'], N.hvw(s), mv_hv(A.O(fa, :), REFW), 0);
     R = mv_row(R, [tag ' NSGA-II HV existing-construction reference'], N.hve(s), mv_hv(A.O(fa, :), base), 0);
     R = mv_row(R, [tag ' random lowest GWP'], Q.gwp(s), min(B.O(:, 1)), 2, 'kg/m2 BE');
-    R = mv_row(R, [tag ' random lowest initial installation cost'], NaN, min(B.O(:, 2)), 2, 'EUR/m2 BE');
+    R = mv_row(R, [tag ' random lowest initial installation cost'], Q.cost(s), min(B.O(:, 2)), 2, 'EUR/m2 BE');
     R = mv_row(R, [tag ' random non-dominated candidates'], Q.nd(s), sum(fb), 0);
     R = mv_row(R, [tag ' random HV fixed reference'], Q.hvw(s), mv_hv(B.O(fb, :), REFW), 0);
     R = mv_row(R, [tag ' random HV existing-construction reference'], Q.hve(s), mv_hv(B.O(fb, :), base), 0);
@@ -89,7 +89,7 @@ for s = 1:ns
     R = mv_row(R, [tag ' HV gain NSGA-II over random, fixed reference'], X.gw(s), 100 * (hwA / hwB - 1), 2, '%');
     R = mv_row(R, [tag ' HV gain NSGA-II over random, existing reference'], X.ge(s), 100 * (heA / heB - 1), 2, '%');
     gap = min(B.O(:, 2)) - min(A.O(:, 2));
-    R = mv_row(R, [tag ' lowest cost: random minus NSGA-II'], NaN, gap, 2, 'EUR/m2 BE');
+    R = mv_row(R, [tag ' lowest cost: random minus NSGA-II'], X.gap(s), gap, 2, 'EUR/m2 BE');
     U = [A.O; B.O]; fu = mv_nd(U); nA = size(A.O, 1);
     R = mv_row(R, [tag ' union front size'], X.union(s), sum(fu), 0);
     R = mv_row(R, [tag ' union front points from NSGA-II'], X.unionN(s), sum(fu(1:nA)), 0);
@@ -106,13 +106,13 @@ for s = 1:ns
     if s == 1
         % seed 42 random: the lowest-GWP and the lowest-cost candidates (5.4.2)
         [~, i1] = min(B.O(:, 1)); [~, i2] = min(B.O(:, 2));
-        R = mv_row(R, 'seed 42 random lowest-GWP candidate: its cost', NaN, B.O(i1, 2), 2, 'EUR/m2 BE');
+        R = mv_row(R, 'seed 42 random lowest-GWP candidate: its cost', 205.40, B.O(i1, 2), 2, 'EUR/m2 BE');
         R = mv_row(R, 'seed 42 random lowest-cost candidate: its GWP', 58.25, B.O(i2, 1), 2, 'kg/m2 BE');
         % existing construction and tables 29/30
         R = mv_row(R, 'existing construction GWP (HV reference point)', 99.60, base(1), 2, 'kg/m2 BE');
-        R = mv_row(R, 'existing construction initial installation cost', NaN, base(2), 2, 'EUR/m2 BE');
-        T30 = [51.60 -48.19 NaN NaN; 51.63 -48.16 NaN NaN; 51.97 -47.82 NaN NaN; ...
-               52.29 -47.50 NaN NaN; 52.35 -47.44 NaN NaN; 52.93 -46.86 NaN NaN];
+        R = mv_row(R, 'existing construction initial installation cost', 278.70, base(2), 2, 'EUR/m2 BE');
+        T30 = [51.60 -48.19 157.00 -43.67; 51.63 -48.16 145.20 -47.90; 51.97 -47.82 142.30 -48.94; ...
+               52.29 -47.50 141.60 -49.19; 52.35 -47.44 135.30 -51.45; 52.93 -46.86 134.80 -51.63];
         T29 = {'EW-EXTF-016 (5)', 'EW-INSL-001 (120)', 'EW-CORE-004 (365)', 'EW-INTF-064 (15)'; ...
                'EW-EXTF-016 (5)', 'EW-INSL-002 (130)', 'EW-CORE-004 (365)', 'EW-INTF-004 (5)'; ...
                'EW-EXTF-016 (5)', 'EW-INSL-001 (120)', 'EW-CORE-004 (365)', 'EW-INTF-011 (15)'; ...
@@ -140,22 +140,22 @@ for s = 1:ns
     if s == 2
         [~, i1] = min(B.O(:, 1));
         R = mv_row(R, 'seed 5 random lowest-GWP candidate GWP', 51.05, B.O(i1, 1), 2, 'kg/m2 BE');
-        R = mv_row(R, 'seed 5 random lowest-GWP candidate cost', NaN, B.O(i1, 2), 2, 'EUR/m2 BE');
+        R = mv_row(R, 'seed 5 random lowest-GWP candidate cost', 200.40, B.O(i1, 2), 2, 'EUR/m2 BE');
         idx = find(fa); [~, j] = min(A.O(idx, 1)); i = idx(j);
         R = mv_row(R, 'seed 5 candidate 45 (lowest-GWP front point) GWP', 51.60, A.O(i, 1), 2, 'kg/m2 BE');
-        R = mv_row(R, 'seed 5 candidate 45 cost', NaN, A.O(i, 2), 2, 'EUR/m2 BE');
+        R = mv_row(R, 'seed 5 candidate 45 cost', 206.80, A.O(i, 2), 2, 'EUR/m2 BE');
         R = mv_row(R, 'seed 5 candidate 45 GWP change', -48.19, 100 * (A.O(i, 1) / base(1) - 1), 2, '%');
-        R = mv_row(R, 'seed 5 candidate 45 cost change', NaN, 100 * (A.O(i, 2) / base(2) - 1), 2, '%');
+        R = mv_row(R, 'seed 5 candidate 45 cost change', -25.80, 100 * (A.O(i, 2) / base(2) - 1), 2, '%');
         R = mv_row(R, 'seed 5 candidate 45 total thickness', 515, A.thick(i), 1, 'mm', strjoin(A.comp{i}, ' | '));
-        R = mv_row(R, 'candidate 45 minus candidate 86 cost', NaN, A.O(i, 2) - NaN, 2, 'EUR/m2 BE');  % candidate 86 cost not shipped
+        R = mv_row(R, 'candidate 45 minus candidate 86 cost', 49.80, A.O(i, 2) - 157.00, 2, 'EUR/m2 BE');
         R = mv_row(R, 'seed 5 vs seed 42 HV difference', 0.28, 100 * (hwA / stat(1).hvA - 1), 2, '%');
     end
     if s == 3
         idx = find(fa); [~, j] = min(A.O(idx, 1)); i = idx(j);
         R = mv_row(R, 'seed 123 candidate 234 (lowest-GWP front point) GWP', 51.21, A.O(i, 1), 2, 'kg/m2 BE');
-        R = mv_row(R, 'seed 123 candidate 234 cost', NaN, A.O(i, 2), 2, 'EUR/m2 BE');
+        R = mv_row(R, 'seed 123 candidate 234 cost', 162.20, A.O(i, 2), 2, 'EUR/m2 BE');
         R = mv_row(R, 'seed 123 candidate 234 GWP change', -48.58, 100 * (A.O(i, 1) / base(1) - 1), 2, '%');
-        R = mv_row(R, 'seed 123 candidate 234 cost change', NaN, 100 * (A.O(i, 2) / base(2) - 1), 2, '%');
+        R = mv_row(R, 'seed 123 candidate 234 cost change', -41.80, 100 * (A.O(i, 2) / base(2) - 1), 2, '%');
         R = mv_row(R, 'seed 123 candidate 234 total thickness', 503, A.thick(i), 1, 'mm', strjoin(A.comp{i}, ' | '));
         R = mv_row(R, 'seed 123 HV below seed 42', -3.06, 100 * (hwA / stat(1).hvA - 1), 2, '%');
         R = mv_row(R, 'seed 123 HV below seed 5', -3.33, 100 * (hwA / stat(2).hvA - 1), 2, '%');
@@ -172,7 +172,7 @@ rng = @(v) [min(v) max(v)];
 pairs = {'random outside-thickness share', [76.14 79.09], [stat.thickR]; ...
          'NSGA-II outside-thickness share', [41.93 47.39], [stat.thickN]; ...
          'usable ratio NSGA-II / random', [2.52 2.96], [stat.ratio]; ...
-         'lowest cost gap random - NSGA-II', [NaN NaN], [stat.gap]; ...
+         'lowest cost gap random - NSGA-II', [14.20 14.90], [stat.gap]; ...
          'NSGA-II share of usable with GWP < 60', [46.20 50.63], [stat.share60N]; ...
          'random share of usable with GWP < 60', [3.13 5.00], [stat.share60R]; ...
          'Spearman GWP-cost, random usable (average ranks)', [0.34 0.42], [stat.spearR]; ...

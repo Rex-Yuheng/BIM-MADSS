@@ -21,7 +21,7 @@ cf = f.cashflow_result.cashflows; if isstruct(cf), cf = num2cell(cf); end
 sc = cf(cellfun(@(c) strcmp(c.category, 'scaffolding'), cf));
 g = 0.03; d = 0.03;
 ev = struct('name', {'construction', 'exterior finish replacement'}, 'year', {0, 45}, 'weeks', {4, 2}, ...
-    'thesis', {[NaN NaN NaN NaN], [NaN NaN NaN NaN]});  % thesis amounts not shipped (they would reveal unit prices)
+    'thesis', {[4805.21 1256.75 3234.28 9296.24], [4805.21 628.37 3234.28 8667.86]});
 R = [];
 R = mv_row(R, 'de-duplicated facade area', 924.08, A, 2, 'm2');
 R = mv_row(R, 'unit price setup (from your scaffolding package)', NaN, ps, 2, 'EUR/m2');
@@ -40,8 +40,8 @@ for e = ev
     end
     R = mv_row(R, sprintf('table 26 %s present value', e.name), e.thesis(4), pv, 2, 'EUR');
 end
-R = mv_row(R, 'table 26 total present value', NaN, tot, 2, 'EUR');
-R = mv_row(R, 'difference of the two events (2 rental weeks)', NaN, 2 * A * pr, 2, 'EUR');
+R = mv_row(R, 'table 26 total present value', 17964.10, tot, 2, 'EUR');
+R = mv_row(R, 'difference of the two events (2 rental weeks)', 628.37, 2 * A * pr, 2, 'EUR');
 R = mv_row(R, 'max |MATLAB line - saved system cash flow|', 0, maxSys, 6, 'EUR');
 mv_write(R, 'check_lcc_scaffold', struct('area_m2', A, 'rates', [ps pr pd]));
 end

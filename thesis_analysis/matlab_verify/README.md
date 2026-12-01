@@ -29,4 +29,4 @@ Each script writes `out/<script>/<script>_rows.csv`: item, thesis value, MATLAB 
 
 ## Result (thesis version s505)
 
-All checked values match except seven small differences (four sums of rounded values, one percentage rounded down instead of up, one front span taken from rounded end values, and one statement about the generation in which NSGA-II first exceeds random sampling). Cost values (LCC items, scaffolding, candidate costs) are not shipped as expected values: they come from commercial price data that cannot be published. Those rows report the value computed from your own data packages with status "new".
+All checked values match except seven small differences (four sums of rounded values, one percentage rounded down instead of up, one front span taken from rounded end values, and one statement about the generation in which NSGA-II first exceeds random sampling). Unit prices of the commercial price source are not shipped; those rows report the value read from your own data packages.

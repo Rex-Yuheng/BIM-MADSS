@@ -43,14 +43,13 @@ phases = ["construction", "replacement", "maintenance", "end_of_life"];
 
 pv = @(g, d) k0 .* ((1 + g) ./ (1 + d)) .^ year;
 cent = @(x) round(x * 100) / 100;
-% Expected values are not shipped (they come from commercial price data): NaN = not compared, only reported.
-eqx = @(x, e) isnan(e) || cent(x) == cent(e);
 
 % ---- 1. scenarios ---------------------------------------------------------------------------------------
 S = struct('name', {'Baseline (current)', 'BNB 2015', 'Low rate', 'High rate', 'No growth'}, ...
            'g', {0.03, 0.02, 0.02, 0.02, 0.00}, 'd', {0.03, 0.015, 0.01, 0.04, 0.03}, ...
-           'expected', {NaN, NaN, NaN, NaN, NaN}, ...
-           'mas', {NaN, NaN, NaN, NaN, NaN}, ...
+           'expected', {1693476.70, 1985419.39, 2357889.47, 1029125.14, 862007.08}, ...
+           'mas', {1693476.6993119171, 1985419.3917742265, 2357889.4707418205, 1029125.1441474616, ...
+                   862007.07769567008}, ...
            'mas_run', {'t21/t40 baseline', 't26 (s1_bnb_2_1.5)', 't23 (s2_low_2_1)', 't24 (s3_high_2_4)', ...
                        't25 (s4_nogrowth_0_3)'});
 ok = true;
@@ -58,7 +57,7 @@ fprintf('\n%-20s %6s %6s %16s %16s %16s  %s\n', 'Scenario', 'g', 'd', 'MATLAB', 
 for s = 1:numel(S)
     v = sum(pv(S(s).g, S(s).d));
     S(s).matlab = v;
-    S(s).match = eqx(v, S(s).expected) && eqx(v, S(s).mas);
+    S(s).match = cent(v) == cent(S(s).expected) && cent(v) == cent(S(s).mas);
     ok = ok && S(s).match;
     fprintf('%-20s %5.1f%% %5.1f%% %16.2f %16.2f %16.2f  %s\n', S(s).name, 100 * S(s).g, 100 * S(s).d, v, ...
         S(s).expected, S(s).mas, string(S(s).match));
@@ -66,16 +65,16 @@ end
 
 % ---- 2. baseline cost items and phases ------------------------------------------------------------------
 v0 = pv(0.03, 0.03);
-expItems = NaN(1, 5);
-expPhases = NaN(1, 4);
+expItems = [563597.07, 110165.72, 28644.67, 17964.10, 973105.15];
+expPhases = [572893.31, 148900.63, 28644.67, 943038.10];
 fprintf('\nBaseline cost items (g = d = 3 %%):\n');
 for k = 1:numel(items)
-    x = sum(v0(item == items(k))); m = eqx(x, expItems(k)); ok = ok && m;
+    x = sum(v0(item == items(k))); m = cent(x) == expItems(k); ok = ok && m;
     fprintf('  %-30s %14.2f  expected %14.2f  %s\n', items(k), x, expItems(k), string(m));
 end
 fprintf('Baseline life-cycle phases:\n');
 for k = 1:numel(phases)
-    x = sum(v0(phase == phases(k))); m = eqx(x, expPhases(k)); ok = ok && m;
+    x = sum(v0(phase == phases(k))); m = cent(x) == expPhases(k); ok = ok && m;
     fprintf('  %-30s %14.2f  expected %14.2f  %s\n', phases(k), x, expPhases(k), string(m));
 end
 
@@ -92,11 +91,11 @@ end
 diagOk = true;
 for a = 1:numel(gs)
     b = find(abs(ds - gs(a)) < 1e-12);
-    if ~isempty(b), diagOk = diagOk && cent(G(a, b)) == cent(sum(v0)); end
+    if ~isempty(b), diagOk = diagOk && cent(G(a, b)) == 1693476.70; end
 end
-gridOk = diagOk;
+gridOk = cent(mn) == 698798.88 && cent(mx) == 5101973.73 && diagOk;
 ok = ok && gridOk;
-fprintf('\nGrid 9 x 9: min %.2f (g %.1f %%, d %.1f %%), max %.2f (g %.1f %%, d %.1f %%), all g = d cells equal the baseline: %s\n', ...
+fprintf('\nGrid 9 x 9: min %.2f (g %.1f %%, d %.1f %%), max %.2f (g %.1f %%, d %.1f %%), all g = d cells 1,693,476.70: %s\n', ...
     mn, 100 * gs(a1), 100 * ds(b1), mx, 100 * gs(a2), 100 * ds(b2), string(diagOk));
 
 % ---- outputs ------------------------------------------------------------------------------------------------
