@@ -25,7 +25,7 @@ The files are in `BIM-MADSS_Samples.zip`, attached to the GitHub release `thesis
 3. Step 1 (Data packages): load the three sample zips, one per package kind (Materials, Removal and disposal, Scaffolding). The status reads "3 of 3 loaded".
 4. Step 2 (Economic scenario): keep the defaults or enter your own rates.
 5. Step 3 (Facades and scaffolding): read the facades, confirm the preview and choose kit `LK4-W09` or `LK3-W06`.
-6. Step 4 (Model): read the model, confirm the preview and lock it. Then start a Full assessment, and optionally an optimization of the external wall. The sample library has only a few material options with complete data, so a search finds few usable combinations and pauses early. The search itself and the Pareto front work the same as with a full library.
+6. Step 4 (Model): read the model, confirm the preview and lock it. Then start a Full assessment, and optionally a search for alternative assemblies for one external wall. The sample library has only a few material options with complete data, so the search finds few usable combinations and pauses early. The search itself and the Pareto front work the same as with a full library.
 
 The thermal check needs the thermal-conductivity catalogue, which is empty in the public build. U-values are therefore reported as unavailable and the U-value search constraint cannot be switched on. `thermal_check/_tools/build_catalogue.py` builds the catalogue from your own material package.
 
